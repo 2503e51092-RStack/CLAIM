@@ -42,7 +42,7 @@ See `CITATION.cff` or cite the archived release directly:
   publisher    = {Zenodo},
   version      = {2.6.1},
   doi          = {10.5281/zenodo.25120855},
-  url          = {{https://doi.org/10.5281/zenodo.25120855}}
+  url          = {https://doi.org/10.5281/zenodo.25120855}
 }
 ```
 
