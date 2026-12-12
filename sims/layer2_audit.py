@@ -133,12 +133,16 @@ def stage_analyze(a):
             if kind == "pair":
                 tie = np.abs(X) < 1e-12; pred = X > 0; w = (pred == first).astype(float); w[tie] = np.nan; return w
             m = (med_res if resid else med_raw)[h]; return ((X > m) == first).astype(float)
+        if not hv: continue
         for h in hv:
-            w_tr = wins("train", h["hid"]); h["train_acc"] = float(np.nanmean(w_tr)); h["tie_rate"] = float(np.isnan(w_tr).mean())
+            w_tr = wins("train", h["hid"]); nn = int((~np.isnan(w_tr)).sum())
+            h["train_nn"] = nn
+            h["train_acc"] = float(np.nanmean(w_tr)) if nn > 0 else np.nan
+            h["tie_rate"] = float(np.isnan(w_tr).mean())
         # pooled stats
         recs = []
         for h in hv:
-            hid = h["hid"]; rec = dict(task=task, arm=h["arm"], seed=h["seed"], hid=hid, statement=h["statement"], train_acc=h["train_acc"], tie_rate=h["tie_rate"])
+            hid = h["hid"]; rec = dict(task=task, arm=h["arm"], seed=h["seed"], hid=hid, statement=h["statement"], train_acc=h["train_acc"], tie_rate=h["tie_rate"], train_nn=h["train_nn"])
             for nm, idx, s in (("cal", cal_i, "test"), ("test", tst_i, "test"), ("ood", np.arange(info["ood"]["n"]), "ood")):
                 w = wins(s, hid, True, idx); fl = flags[s][idx]; ok = ~np.isnan(w)
                 rec[f"{nm}_n_raw"] = int(ok.sum()); rec[f"{nm}_k_raw"] = int(np.nansum(w))
@@ -149,8 +153,9 @@ def stage_analyze(a):
         D = pd.DataFrame(recs)
         # selection: top-3 per call by train accuracy (ties dropped, need >=50 non-tied train pairs)
         D["call"] = D.hid.str.rsplit("|", n=1).str[0]
-        D["rank_in_call"] = D.groupby("call")["train_acc"].rank(ascending=False, method="first")
-        D["selected"] = D.rank_in_call <= 3
+        eligible = D["train_nn"] >= 50
+        D["rank_in_call"] = D[eligible].groupby("call")["train_acc"].rank(ascending=False, method="first")
+        D["selected"] = eligible & (D["rank_in_call"] <= 3)
         for arm in ARMS:
             g = D[D.arm == arm]
             for defn, gg in (("strict", g), ("selected", g[g.selected])):
@@ -164,7 +169,7 @@ def stage_analyze(a):
                 p_ch = np.where(kn > 0, binom.sf(kn - 1, nn, 0.5), 1.0)
                 acc_pool = (gg.cal_k_raw.values + gg.test_k_raw.values) / np.maximum(gg.cal_n_raw.values + gg.test_n_raw.values, 1)
                 rows.append(dict(task=task, arm=arm, definition=defn, m=m, mean_pooled_acc=float(acc_pool.mean()),
-                                 naive_vs_chance=int(((p_ch <= 0.05) & (kn / nn > 0.5)).sum()), naive_point_gt_055=int((kn / nn > 0.55).sum()),
+                                 naive_vs_chance=int(((p_ch <= 0.05) & (np.where(nn > 0, kn / np.maximum(nn, 1), 0.0) > 0.5)).sum()), naive_point_gt_055=int((np.where(nn > 0, kn / np.maximum(nn, 1), 0.0) > 0.55).sum()),
                                  claim_cal=int(cl.sum()), claim_in_domain=int(ind.sum()), claim_cross_domain=int(cr.sum()),
                                  ood_fail_among_in_domain=int((ind & ~cr).sum())))
                 if defn == "selected":

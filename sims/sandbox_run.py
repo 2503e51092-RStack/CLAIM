@@ -12,6 +12,7 @@ for n in ast.walk(tree):
     if isinstance(n, ast.ImportFrom) and (n.module or "").split(".")[0] not in ALLOWED: sys.exit(3)
     if isinstance(n, ast.Name) and n.id in FORBID: sys.exit(3)
     if isinstance(n, ast.Attribute) and n.attr.startswith("__"): sys.exit(3)
+    if isinstance(n, ast.Attribute) and n.attr in {"format", "format_map"}: sys.exit(3)
 real_import = builtins.__import__
 def _imp(name, *a, **k):
     if name.split(".")[0] not in ALLOWED: raise ImportError(name)

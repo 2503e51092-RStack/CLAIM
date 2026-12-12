@@ -249,7 +249,7 @@ def discover_variants(datasets_root) -> list[Path]:
                 if p.is_dir() and _is_leaf_variant(p):
                     # Avoid double-counting nested leaves: keep only leaves with no
                     # leaf ancestor already collected (rglob order is deterministic).
-                    if not any(str(p).startswith(str(q) + "/") for q in out if str(q).startswith(str(top))):
+                    if not any(Path(q) in p.parents for q in out if str(q).startswith(str(top))):
                         out.append(p)
     # Deduplicate, sorted by relative path
     uniq = sorted(set(out), key=lambda p: str(p.relative_to(synth)) if p.is_relative_to(synth) else str(p))
