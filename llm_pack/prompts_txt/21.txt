@@ -1,0 +1,212 @@
+TASK: Each example is a pair of online news headlines. The label says which headline received more clicks. score(text) must be HIGHER for the headline predicted to get MORE CLICKS.
+
+INSTRUCTION: Below are labelled training examples. Propose hypotheses that explain the labels in these examples.
+
+TRAINING EXAMPLES (40):
+
+Example 1
+Text 1: Like — Totally — Whatever. If You Know Someone Who Uses These Words Show Them This Video.
+Text 2: The Reason We Can't Have A Decent Conversation Is — Like — You Know — So Ridiculous
+Winner: Text 1
+
+Example 2
+Text 1: ​Read The Witty Suggestion An Advice Columnist Gives To A Homophobic Parent
+Text 2: If You Don't Want Your Son To Be Gay, Why Not Change Your Sexuality For A Year?
+Winner: Text 1
+
+Example 3
+Text 1: A Neo-Nazi Got A Job At A Jewish Man's Antique Store. Can You Guess What Happened Next?
+Text 2: A Skinhead Walked Into A Jewish Man's Antique Store. Can You Guess What Happened Next?
+Winner: Text 2
+
+Example 4
+Text 1: Congress Should Start Listening To The People. And By The Looks Of Things, The People Are Mad.
+Text 2: A Television Journalist Loses His Cool And Confronts Someone Responsible For The Shutdown
+Winner: Text 2
+
+Example 5
+Text 1: The Next Time You Feel Like Lending A Sympathetic Ear, Don’t. That Ear Is No Good.
+Text 2: How Are You Around People In Need? I Bet You’re Doing It Wrong.
+Winner: Text 2
+
+Example 6
+Text 1: What Some Of The People Affected By The Shutdown Have To Say About Its Devastating Effects.
+Text 2: National Park Service Workers Tell The Truth About The Shutdown, And It's Very Real
+Winner: Text 2
+
+Example 7
+Text 1: There's Something Seriously Wrong With What Were Doing To Boys Before They Become Men
+Text 2: Why Are Girls Are Made Of Sugar And Spice And Everything Nice But Boys Are Made To Be Terrible?
+Winner: Text 1
+
+Example 8
+Text 1: The History (And Science) Behind Being Nice To Your Extended Family
+Text 2: What Are Humans Actually "Wired" For? It's Possible The Answer Won't Surprise You.
+Winner: Text 2
+
+Example 9
+Text 1: Some Creepy Dudes Said Some Creepy Things To This Scientist. So She Is Calling In A Favor From Us.
+Text 2: Some Creepy Dudes Said Some Creepy Things To This Reporter. So She Is Calling Them Out In Public.
+Winner: Text 2
+
+Example 10
+Text 1: How Treating Violence Like A Disease Led To A Potential Cure
+Text 2: Some People Are Calling Gun Crime A Disease, So They Came Up With A Treatment
+Winner: Text 2
+
+Example 11
+Text 1: The Get-Rich-Quick Plan That Is Actually Killing People
+Text 2: Is Your State Footing The $1 Million Salary Of This Totally Unscrupulous CEO?
+Winner: Text 1
+
+Example 12
+Text 1: The Day After His Dad Dies, He Waits Until The End Of His Show To Tell Us About It. Just Beautiful.
+Text 2: The Day After His Dad Dies, He Closes The Show By Telling Us About It. It's Pretty Great.
+Winner: Text 1
+
+Example 13
+Text 1: The One Thing Schools Always Forced You To Do May Have Ruined Your Chance At A Happy, Wealthy Life
+Text 2: The One Thing Teachers Always Forced You To Do May Have Ruined Your Chance At A Happy, Wealthy Life
+Winner: Text 1
+
+Example 14
+Text 1: He's Speaking. She's Playing. And I'm Just Over Here Trying To Pick My Jaw Off The Floor.
+Text 2: He's Talking. She's Rocking. And I'm Just Over Here Trying To Pick My Jaw Off The Floor.
+Winner: Text 1
+
+Example 15
+Text 1: Finding Nemo' Isn't A Children's Movie, It's A Warning. This Animation Will Show You How.
+Text 2: Pretty Soon We'll Start Seeing 'Finding Nemo' As A Warning. This Animation Will Show You How.
+Winner: Text 1
+
+Example 16
+Text 1: All Popstars Need To Take A Stand Against Sexism Like She Did
+Text 2: Yet Another Reason Why Janelle Monae Is Amazing
+Winner: Text 1
+
+Example 17
+Text 1: She Knocked On His Door Asking For Help — He Shot Her Dead. We Demand Justice For Renisha McBride.
+Text 2: She Knocked On His Door Asking For Help — He Shot Her Dead. You Need To Know Who Renisha McBride Is
+Winner: Text 2
+
+Example 18
+Text 1: This Is A Radio Broadcast From 50 Years Ago, The Day JFK Was Assassinated. It’s Stunning.
+Text 2: This Is What It Sounds Like To Find Out The President Has Been Assassinated
+Winner: Text 2
+
+Example 19
+Text 1: Two Sentences Repeated Over And Over Quickly Get Funnier And Funnier
+Text 2: I Never Knew Two Sentences Repeated Over And Over Could Get Funnier Every Single Time
+Winner: Text 2
+
+Example 20
+Text 1: When Being The Biggest Employer With The Most People On Welfare Is Considered A Success Story
+Text 2: Is It Bad That The Biggest Employer With The Most People On Welfare Is Considered A Success Story?
+Winner: Text 1
+
+Example 21
+Text 1: How The Power Struggle That Cindy Crawford Watched Between Her Mother And Father Shaped Who She Is
+Text 2: For Many Divorced Women, Having To Deal With This Every Week Is Simply What Life Is
+Winner: Text 2
+
+Example 22
+Text 1: Here Is How One Artist Captured The Fragility Of An Abusive Relationship
+Text 2: An Artist Beautifully Captures The Tragic Stories Of Two Women In Love
+Winner: Text 1
+
+Example 23
+Text 1: When This Child Screams Like An Animal, They Call It Therapy?
+Text 2: Think About This: If Someone Grabbed You And Held You Down, How Would You React?
+Winner: Text 2
+
+Example 24
+Text 1: The Kind Of Prison You Really, Really, Really Don’t Want To Go To
+Text 2: The Kind Of Prison You Really, Super, Especially Don’t Want To Go To
+Winner: Text 1
+
+Example 25
+Text 1: A Teenager Brings His Class To Tears Just By Saying A Few Words
+Text 2: Watch A Determined Student Bring His Class To Tears ... Just By Speaking A Few Words.
+Winner: Text 1
+
+Example 26
+Text 1: Breaking News: Ken And Barbie Headed For Divorce After Major Scandal Hits The Couple Hard
+Text 2: Turns Out After All These Years, Barbie Has Been Keeping One Big Secret From Ken
+Winner: Text 2
+
+Example 27
+Text 1: I Am Livid That A Magazine Did This To Jennifer Lawrence And My Guess Is She Is, Too
+Text 2: I Am Livid Someone Did This To Jennifer Lawrence And My Guess Is She Is, Too
+Winner: Text 1
+
+Example 28
+Text 1: A Hilarious Explanation Of Why 'Reverse Racism' Isn't A Real Thing
+Text 2: Want To Be A 'Reverse Racist'? Just Follow This Comedian's Easy Tutorial.
+Winner: Text 1
+
+Example 29
+Text 1: The Reason This Guy Is So Pissed Is The Same Reason Intelligent Conversation Is Hard To Find
+Text 2: This Dude Is Pissed. And Unfortunately, We Can All Recognize The Reason Why.
+Winner: Text 2
+
+Example 30
+Text 1: A Scientist Hacks His Own Brain To Help Him Solve Complex Problems
+Text 2: A Scientist Trains His Brain To Solve Ultra-Complex Problems
+Winner: Text 2
+
+Example 31
+Text 1: She's Not Sorry For What She Said. In Fact, She's Just Getting Angrier.
+Text 2: Mallika Sherawat Stands up For Women's Rights In Her Country, And Publicly Fights For Them
+Winner: Text 1
+
+Example 32
+Text 1: Not An Exaggeration: This Video Can Actually Help You Save Someone Having A Stroke
+Text 2: So What If It's Not Inspiring Or Amazing Or Even Interesting? You NEED To Know The Signs Of Stroke
+Winner: Text 1
+
+Example 33
+Text 1: Watch Two Policeofficers Handle A Bunch Of Children Protesting The Law, And How They Handle It
+Text 2: The Children Are Singing In The Halls Of Power, And They Won't Take No For An Answer
+Winner: Text 1
+
+Example 34
+Text 1: The Difference Between Dudes And Ladies, According To The World’s Biggest Search Engine
+Text 2: The Difference Between Men And Women, According To A Meganormously Popular Search Engine
+Winner: Text 2
+
+Example 35
+Text 1: A Little Girls Last Wish Is A Reminder For Us To Live Life To It's Fullest (And Pinkest)
+Text 2: A Girl Had One Last Wish For Someone To Paint $500,000 Hot Pink For Her. So Someone Did.
+Winner: Text 2
+
+Example 36
+Text 1: Can You Count How Many Nukes Have Gone Off By YOUR House?
+Text 2: One Map Where You Definitely Don't Want To See Your House. But You Probably Will.
+Winner: Text 2
+
+Example 37
+Text 1: An Incredibly Disturbing Look At How A Group Of Religious People Are Spreading Homophobia In Uganda
+Text 2: An Incredibly Disturbing Look At How Religious Missionaries Are Spreading Homophobia In Uganda
+Winner: Text 2
+
+Example 38
+Text 1: Watch These 4 Girls Destroy The Misogynist Stereotype Like The Monsters They Are
+Text 2: Watch These 4 Girls Destroy The Female Stereotype Like The Kick-Ass Monsters They Are
+Winner: Text 2
+
+Example 39
+Text 1: This Is Reality For Many Americans When It Comes to Anwering One Question
+Text 2: Food Stamps Have Been Cut By 5 Million. Think That Will Affect The Next Election?
+Winner: Text 1
+
+Example 40
+Text 1: This Is Not A Joke. You May Laugh, But You Shouldn’t. It’s Quite Horrifying.
+Text 2: Eating Cheeseburgers In Public Is No Longer Just For Men
+Winner: Text 1
+
+Output format: return ONLY a JSON array of exactly 8 objects with keys "id" (h1..h8), "statement" (one sentence stating a testable claim), and "code".
+"code" is Python source that defines exactly one function `def score(text):` returning a float. Rules for the code:
+- Allowed imports: re, math, string, collections only. No other imports, no file, network or system access, no eval/exec/open/__import__.
+- Deterministic, fast (under 10 ms on a 200-word text), and label-free: never hard-code example texts from the data.
+- score(text) takes ONE text string and returns a float; do not assume access to the other text in a pair.
+- Make the 8 hypotheses meaningfully different from each other.

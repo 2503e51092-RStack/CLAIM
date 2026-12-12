@@ -1,0 +1,10 @@
+TASK: Each example is a pair of online news headlines. The label says which headline received more clicks. score(text) must be HIGHER for the headline predicted to get MORE CLICKS.
+
+INSTRUCTION: You have not seen any data. Base every hypothesis on findings you know from published research (psychology, linguistics, marketing, communication, NLP) about this phenomenon, and say in the statement, in general terms, which kind of finding it relies on. Do not give citations.
+
+Output format: return ONLY a JSON array of exactly 8 objects with keys "id" (h1..h8), "statement" (one sentence stating a testable claim), and "code".
+"code" is Python source that defines exactly one function `def score(text):` returning a float. Rules for the code:
+- Allowed imports: re, math, string, collections only. No other imports, no file, network or system access, no eval/exec/open/__import__.
+- Deterministic, fast (under 10 ms on a 200-word text), and label-free: never hard-code example texts from the data.
+- score(text) takes ONE text string and returns a float; do not assume access to the other text in a pair.
+- Make the 8 hypotheses meaningfully different from each other.

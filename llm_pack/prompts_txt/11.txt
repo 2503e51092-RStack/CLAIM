@@ -1,0 +1,212 @@
+TASK: Each example is a pair of arguments that make the same underlying point in different wording. Human raters judged which argument was more persuasive. score(text) must be HIGHER for the text predicted to be MORE PERSUASIVE.
+
+INSTRUCTION: Below are labelled training examples. Propose hypotheses using BOTH the examples and findings you know from published research (psychology, linguistics, marketing, communication, NLP); say in the statement, in general terms, which kind of finding supports it. Do not give citations.
+
+TRAINING EXAMPLES (40):
+
+Example 1
+Text 1: 23 arbitrary jokes about 'Friends' you might not have realized you wanted
+Text 2: 23 totally random jokes about "Friends" you didn’t know you needed in your life
+Winner: Text 2
+
+Example 2
+Text 1: This amount surpasses what an average teacher earns. We've accumulated substantial debt in the past eight years, even more than from the era of George Washington to Jimmy Carter.
+Text 2: Why that's more than the average teacher makes. We've had enough of that, ladies and gentlemen. We've run up more debt in the last eight years than under all the presidents from George Washington to Jimmy Carter combined.
+Winner: Text 2
+
+Example 3
+Text 1: That's so great. It's good to just give to what we are personally invested in!
+Text 2: How wonderful! It's profoundly rewarding to contribute to what we deeply care about!
+Winner: Text 2
+
+Example 4
+Text 1: It is imperative that we take action, given our military presence in the region and the safe harbor provided to terrorists. Senator, your statements would carry greater weight if they were supported by evidence. Unfortunately, such evidence is lacking.
+Text 2: We have to be, because we have troops on the ground there and because they have created a haven for terrorists. Your rhetoric, Senator, would be a lot more credible if there was a record to back it up. There isn't. None
+Winner: Text 2
+
+Example 5
+Text 1: I thought maybe 10 or 15 cents of my pay. It doesn't take much to make a difference.
+Text 2: Consider this: a mere 10 to 15 cents from my paycheck. Such a small sacrifice can create a significant impact.
+Winner: Text 2
+
+Example 6
+Text 1: A 22-year-old has become a NASA engineer, while you might be pondering your own accomplishments.
+Text 2: This 22-year-old is already an engineer with Nasa. What have you done with your life?
+Winner: Text 2
+
+Example 7
+Text 1: My spouse works in engineering. It's a decent field. You might find work soon.
+Text 2: my husband is an engineer. Great industry. You'll find a new job in no time.
+Winner: Text 2
+
+Example 8
+Text 1: Research them. Learn about the starving children that they help and continue to help. "Save the Children."
+Text 2: Investigate their work. Discover the starving children whose lives they transform. Embrace the cause of 'Save the Children.'
+Winner: Text 2
+
+Example 9
+Text 1: The refugee situation is quite complex. Imagine bringing up children in Syria. Even in such circumstances, children might find joy.
+Text 2: I think the refugee crisis is crazy, I am not sure what I would do if I was raising my kids in Syria. If anyone could have fun in those spots it's kids though.
+Winner: Text 2
+
+Example 10
+Text 1: I'm not attacking the military, Joe. I have enormous regard for the men and women of the U.S. military. I had the privilege of working with them for the four years I was the Secretary of Defense.
+Text 2: I'm not trying to criticize the military, Joe. I have great respect for the individuals serving in the U.S. military. During my time as the Secretary of Defense, I was fortunate to collaborate with them for four years.
+Winner: Text 1
+
+Example 11
+Text 1: That's great! The great part is that it can be any amount that you would like to donate. Sound fair?
+Text 2: That's fine! It's up to you to decide how much you want to donate. Does that seem reasonable?
+Winner: Text 1
+
+Example 12
+Text 1: I will knock the hell out of ISIS. We’re going to defeat ISIS. ISIS happened a number of years ago in a vacuum that was left because of bad judgment.
+Text 2: I aim to tackle ISIS. We plan to counteract ISIS. ISIS emerged years ago in a void created by some questionable decisions.
+Winner: Text 1
+
+Example 13
+Text 1: Indeed, their remarkable efforts have positively impacted an astounding 237,000 US children just in the last year.
+Text 2: yes, they have been able to help over 237,000 kids in the US alone this past year
+Winner: Text 1
+
+Example 14
+Text 1: Out of 12,444 Humvees, 10,000 lack armor. I've seen individuals who've lost limbs due to insufficient vehicle protection. They also lacked proper body armor. Some parents have resorted to procuring armor online to send to their children.
+Text 2: Ten thousand out of 12,444 Humvees aren't armored. I visited some of those kids with no limbs today, because they didn't have the armor on those vehicles. They didn't have the right body armor. I've met parents who've on the Internet gotten the armor to send their kids.
+Winner: Text 2
+
+Example 15
+Text 1: The man who brought down one president says Trump is even 'more treacherous'
+Text 2: The hero who toppled a president warns that Trump is 'far more perilous'
+Winner: Text 2
+
+Example 16
+Text 1: Observe a significant number of adults, along with a teenager appearing to be under the influence, struggling to differentiate between Obamacare and ACA.
+Text 2: Watch a scary number of adults -- and one really stoned teen -- confuse Obamacare ; ACA
+Winner: Text 2
+
+Example 17
+Text 1: Tag someone who would do this ⬇️Space scientists will pay men to stay in bed for 60 days
+Text 2: Tag a friend who'd seize this chance!👇Astronautical experts will reward men for a 60-day bed rest experiment.
+Winner: Text 2
+
+Example 18
+Text 1: We need to reform litigation and regulation. And we certainly need to reform this tax code that is a product of this terrible century of war and recession and inflations. It can be done.
+Text 2: Litigation and regulation could use some changes. The tax code, a result of a difficult century filled with war, recession, and inflation, might also be subject to improvement.
+Winner: Text 1
+
+Example 19
+Text 1: ICYMI: A recruit's successful prank made Urban Meyer break his phone.Meyer's return prank brought tears:
+Text 2: In case you missed it: A trainee's joke resulted in Urban Meyer damaging his phone. His retaliatory jest caused some emotion:
+Winner: Text 1
+
+Example 20
+Text 1: If Trump doesn't start out with a long-term plan, defense might not get fixed at all
+Text 2: Unless Trump unveils a comprehensive strategy, defense repair may never occur.
+Winner: Text 1
+
+Example 21
+Text 1: How to cope when you find the Trump presidency particularly challenging
+Text 2: What to do when you're so overwhelmed by the Trump presidency you can barely move
+Winner: Text 2
+
+Example 22
+Text 1: Yes, and this one is very reputable. Any donation to this organization would be sure to go directly to help the children
+Text 2: Yes, this one is known. If you donate to this organization, it will likely aid the children.
+Winner: Text 1
+
+Example 23
+Text 1: In this case, we will use electronic payment through this task. It could be up to $2. How much do you think you would like to donate from your payment?
+Text 2: For this task, electronic payment may be utilized. There's a possibility of receiving $2. Would you be interested in donating a portion?
+Winner: Text 1
+
+Example 24
+Text 1: The Greek Freak is on pace to be the first @Bucks All-Star since Michael Redd in 2004.Which got us thinking ...
+Text 2: Giannis Antetokounmpo is currently on track to become the first Bucks player to make the All-Star team since Michael Redd in 2004, making us reflect on this possibility.
+Winner: Text 1
+
+Example 25
+Text 1: This morning, I was also reading about an ebola outbreak in the Congo (I think). I imagine they'll help there if they aren't stretched too thin.
+Text 2: Earlier today, I perused an article on an Ebola crisis in, I believe, the Congo. It's my conviction that aid will certainly be dispatched, provided resources are not overly strained.
+Winner: Text 2
+
+Example 26
+Text 1: Save the Children, a noble charity, is passionately devoted to elevating the lives of children globally.
+Text 2: The charity is called Save the Children. As the name suggests, this charity is helping the children around the world
+Winner: Text 1
+
+Example 27
+Text 1: We have gone from a triple - dip recession during the previous 12 years to a tripling of the stock market. Instead of a high unemployment, we have the lowest African - American and Latin American unemployment rates in history and 22 million new jobs. It's not good enough.
+Text 2: Over the past 12 years, we've seen a shift from a triple-dip recession to a tripling of the stock market. Unemployment is no longer as high, with African-American and Latin-American unemployment rates at historical lows and 22 million new jobs created. Still, it's not perfect.
+Winner: Text 1
+
+Example 28
+Text 1: Your donation will be directly deducted from your task payment. You can choose any amount from $0 to all your payment. The research team will collect all donations and send it to Save the Children
+Text 2: By directly deducting your chosen donation from your task remuneration, ranging from nothing to the entire sum, you become an active participant in our research team's effort to contribute to Save the Children. Every contribution counts!
+Winner: Text 2
+
+Example 29
+Text 1: It's three times bigger than what President Clinton proposed. The Senate Budget Committee -- That was in an ad, Jim, that was knocked down by the journalists who analyzed the ad and said it was misleading. My turn?
+Text 2: The size of the proposal is reportedly larger than what President Clinton suggested, but the Senate Budget Committee's advertisement claiming this was found to be misleading by journalists who examined it. Would you like to add your thoughts?
+Winner: Text 1
+
+Example 30
+Text 1: She was the #posterchild for a #humanrightsorganisation, but lived in a #shack fabricated out of discarded plywood
+Text 2: She was a representative for a human rights group, but resided in a makeshift plywood shelter
+Winner: Text 1
+
+Example 31
+Text 1: Ex-Clinton campaign manager inquires about frequent Trump team-Russia discussions
+Text 2: Fmr #Clinton campaign manager: Why were #Trump aides talking to Russia so much?
+Winner: Text 2
+
+Example 32
+Text 1: Oh, that sounds nice. I am well. It looks nice here today as well. What are your plans today?
+Text 2: Indeed, that's delightful to hear! I'm doing well, thank you. The surroundings are quite pleasant today, aren't they? I'm curious, what exciting activities do you have in store for today?
+Winner: Text 2
+
+Example 33
+Text 1: Senator Kennedy has a responsibility to criticize those things that are wrong, but he has also a responsibility to be right in his criticism. Every one of these items that I have mentioned he's been wrong - dead wrong. And for that reason he has contributed to any lack of prestig
+Text 2: It's important for Senator Kennedy to point out what's wrong, but he should ensure his criticisms are accurate. Unfortunately, he has been mistaken on several matters I've mentioned. This may have affected his standing.
+Winner: Text 1
+
+Example 34
+Text 1: Food. According to the CIA director, Saddam's power has increased. I'm puzzled why we're expanding the no-fly zone in the south, while the issue was in the north.
+Text 2: Food. Well, the president's own CIA director says Saddam is stronger now than he was. I don't understand extending the no - fly zone in the south when the trouble was in the north.
+Winner: Text 2
+
+Example 35
+Text 1: Incredible! Your selflessness is truly commendable, and we profoundly value you for it. If all eyes perceived the world through your lens, such issues would be non-existent.
+Text 2: Wow that's fantastic! You are very altruistic, and for that we appreciate you a great deal. If everyone saw the world the same as you did, these problems would exist.
+Winner: Text 1
+
+Example 36
+Text 1: is an international non-governmental organization that promotes children's rights, provides relief and helps support children in developing countries. Some children die because they dont have any food, water or clothing you can help in ensuring a childs right to live
+Text 2: As a global non-profit, we champion the rights of children, deliver aid, and empower youth in underprivileged nations. Tragically, some youngsters perish from lack of essentials like food, water, or clothing. Your support can safeguard a child's fundamental right to life.
+Winner: Text 2
+
+Example 37
+Text 1: Facebook's ad system's inherent flaw simplifies the creation of deceptive ads
+Text 2: A basic design feature of Facebook’s advertising system makes it easy to create fake ads
+Winner: Text 1
+
+Example 38
+Text 1: Our plan, by contrast, has been working and will work more. We want to build a bridge to the 21st Century and we want it to be strong enough and broad enough for all families to cross and we want it to lead to a brighter future for America, 'cause our best days are ahead. None
+Text 2: Our approach seems to be functioning and might continue to do so. We aim to prepare for the 21st Century, hoping to make it accessible and beneficial for all families, with the intention of improving America's future. We believe better days are coming.
+Winner: Text 1
+
+Example 39
+Text 1: We Republicans came to power to change government, and government changed us. And the -- the worst symptom on this disease is what my friend, Tom Coburn, calls earmarking as a gateway drug, because it's a gateway. It's a gateway to out - of - control spending and corruption.
+Text 2: As Republicans, we assumed leadership with the intent of transforming the government, but it seems the government has reshaped us instead. My colleague, Tom Coburn, refers to earmarking as a precursor to reckless spending and corruption.
+Winner: Text 1
+
+Example 40
+Text 1: Rachel Matthews: Sorry, no refunds... why do men think they should get their money back after a bad date?
+Text 2: Rachel Matthews: Men's expectations of refunds following unsatisfactory dates - a discussion
+Winner: Text 1
+
+Output format: return ONLY a JSON array of exactly 8 objects with keys "id" (h1..h8), "statement" (one sentence stating a testable claim), and "code".
+"code" is Python source that defines exactly one function `def score(text):` returning a float. Rules for the code:
+- Allowed imports: re, math, string, collections only. No other imports, no file, network or system access, no eval/exec/open/__import__.
+- Deterministic, fast (under 10 ms on a 200-word text), and label-free: never hard-code example texts from the data.
+- score(text) takes ONE text string and returns a float; do not assume access to the other text in a pair.
+- Make the 8 hypotheses meaningfully different from each other.

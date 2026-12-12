@@ -1,0 +1,19 @@
+cluster,task,n,muse,gemini,arms,acc_min,acc_max,example_statement
+deceptive_reviews#1,deceptive_reviews,20,9,11,ABCD,0.656,0.666,"Deceptive reviews use a higher proportion of first-person singular pronouns, relying on linguistic findings that deceptive writers use more self-focus"
+deceptive_reviews#4,deceptive_reviews,7,6,1,ABCD,0.672,0.698,"Deceptive reviews contain fewer concrete specifics such as numbers, prices, dates, and durations than truthful reviews."
+deceptive_reviews#3,deceptive_reviews,2,2,0,A,0.646,0.658,"Deceptive hotel reviews contain fewer concrete, specific details such as numbers, prices, and named room or facility features than truthful reviews."
+deceptive_reviews#2,deceptive_reviews,1,0,1,A,0.644,0.644,"Deceptive reviews feature higher self-reference ('I', 'my', 'me', 'we', 'our') as writers invent personal backstories."
+persuasive_pairs#5,persuasive_pairs,5,5,0,ABD,0.688,0.696,"More persuasive arguments use more emotionally charged language, including affective and evaluative words."
+persuasive_pairs#1,persuasive_pairs,2,1,1,A,0.648,0.65,"Arguments that cite authority, expertise, or evidence sources are more persuasive than unsupported opinions."
+persuasive_pairs#3,persuasive_pairs,2,2,0,B,0.664,0.668,"Drawing on research on emotional arousal and affect, arguments that use emotionally evocative words are predicted to be more persuasive than flat, pur"
+persuasive_pairs#4,persuasive_pairs,2,2,0,AD,0.706,0.708,"Texts with stronger emotional intensity and affective language are more persuasive, consistent with psychology and marketing findings on emotion and a"
+persuasive_pairs#8,persuasive_pairs,2,0,2,CD,0.678,0.684,"Consistent with psycholinguistic research on affective intensity and moral framing—and exemplified by winning texts using 'illegal, unethical, and imm"
+persuasive_pairs#9,persuasive_pairs,2,0,2,CD,0.694,0.704,"More persuasive texts replace neutral, clinical verbs and nouns with vivid, emotionally charged intensifiers and evaluative words."
+persuasive_pairs#10,persuasive_pairs,1,0,1,D,0.686,0.686,"Consistent with research on language intensity and vividness in persuasion—and demonstrated by training winners using 'knock the hell out of', 'dead w"
+persuasive_pairs#11,persuasive_pairs,1,0,1,A,0.666,0.666,"Arguments that appeal to moral values such as fairness, duty, honor, and compassion are judged more persuasive than purely transactional phrasing."
+persuasive_pairs#12,persuasive_pairs,1,0,1,B,0.654,0.654,"Aligned with moral-foundations and affective-framing studies in political and charitable persuasion, arguments invoking care, harm-prevention, and mor"
+persuasive_pairs#13,persuasive_pairs,1,0,1,A,0.652,0.652,Arguments that maintain clean sentence capitalization and punctuation conventions project competence and are rated more persuasive.
+persuasive_pairs#14,persuasive_pairs,1,0,1,C,0.65,0.65,More persuasive texts feature higher density of descriptive adjectives and adverbs that amplify stakes and moral evaluation.
+persuasive_pairs#2,persuasive_pairs,1,1,0,B,0.674,0.674,"Drawing on research on loss aversion and framing, arguments that emphasize losses, risks, or costs of inaction are predicted to be more persuasive tha"
+persuasive_pairs#6,persuasive_pairs,1,0,1,B,0.652,0.652,"Based on empirical pragmatics and politeness research on conversational involvement, arguments employing direct speech acts such as questions and impe"
+persuasive_pairs#7,persuasive_pairs,1,0,1,B,0.678,0.678,"Consistent with discourse-processing research on punctuation-guided prosody, arguments using colons, dashes, and exclamation marks to structure emphas"

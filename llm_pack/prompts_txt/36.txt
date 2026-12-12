@@ -1,0 +1,212 @@
+TASK: Each example is a pair of tweets. The label says which tweet was retweeted more. score(text) must be HIGHER for the tweet predicted to get MORE RETWEETS.
+
+INSTRUCTION: Below are labelled training examples. Propose hypotheses using BOTH the examples and findings you know from published research (psychology, linguistics, marketing, communication, NLP); say in the statement, in general terms, which kind of finding supports it. Do not give citations.
+
+TRAINING EXAMPLES (40):
+
+Example 1
+Text 1: Video (should play worldwide) of David Tennant interview on Channel Four News tonight http://t.co/oLlsgmVH3u #RSCRichardII
+Text 2: David Tennant interview by @katierazz on @Channel4News about #RSCRichardII http://t.co/oLlsgmVH3u
+Winner: Text 1
+
+Example 2
+Text 1: #RoboCop wreaks havoc for justice in new teaser http://t.co/RetYBsZTs4
+Text 2: Can't wait 'til tomorrow for the brand-new #RoboCop trailer? Watch a sneak peek now: http://t.co/RetYBsZTs4
+Winner: Text 1
+
+Example 3
+Text 1: Her, @TheRealSuki takes a look at the five things to look out for in this Lakers' season: http://t.co/YGhSMzRPhl
+Text 2: Of course, more than anything, health is going to be the biggest issue for the Lakers this season: http://t.co/YGhSMzRPhl
+Winner: Text 2
+
+Example 4
+Text 1: Amazon #AppStream is a low-latency service that streams resource intensive applications & games from cloud http://t.co/Bu7uqa6ggw #reinvent
+Text 2: Announcing Amazon #WorkSpaces is a fully managed desktop computing service in the cloud. http://t.co/Bu7uqa6ggw #aws #reinvent
+Winner: Text 2
+
+Example 5
+Text 1: Boost to 90 and play immediately. http://t.co/ULjdmzHQTi
+Text 2: World of Warcraft: Warlords of Draenor Announced http://t.co/ULjdmzHQTi
+Winner: Text 2
+
+Example 6
+Text 1: Berkeley HS students return to class following evacuation. http://t.co/rpJUgjvZ8F #chsnews
+Text 2: Berkeley HS evacuated for 'suspicious smell', officials say. http://t.co/rpJUgjvZ8F #chsnews
+Winner: Text 2
+
+Example 7
+Text 1: It gets intense tonight when I take on HS dropouts who think they know everything. Dream School @ 10p on Sundance. http://t.co/FfO4tQsPF3
+Text 2: Tonight is the night that I get my hands on the students if dream school MEDICINE OR MANICURE is the question 10pm http://t.co/FfO4tQsPF3
+Winner: Text 1
+
+Example 8
+Text 1: I put up a new video this afternoon and it's me & my bestie @koreykuhl dancing to One Direction. Literally. http://t.co/kjVJS6Z8ck
+Text 2: NEW VIDEO: "The 1D TWERK-OUT Challenge" (ft. @koreykuhl): http://t.co/kjVJS6Z8ck - go watch, push LIKE & leave it some love!
+Winner: Text 2
+
+Example 9
+Text 1: Is there such a thing as #ThePerfectLap in an #F1 car? McLaren's engineers give their view. Tweet us your thoughts... http://t.co/VHCZGRI3wn
+Text 2: Martin Whitmarsh: "We run a simulation 6.5m times to get a statistical model of the outcome of a race" #ThePerfectLap http://t.co/VHCZGRI3wn
+Winner: Text 2
+
+Example 10
+Text 1: You can download #Move here: http://t.co/UvgEJiywUD #XFactor
+Text 2: For our money, this is @LittleMixOffic's best single yet. Go on girls! Download Move: http://t.co/UvgEJiywUD #XFactor
+Winner: Text 2
+
+Example 11
+Text 1: BREAKING NEWS: Reports of multiple people stabbed in Brooklyn http://t.co/K9POdk7GlR #BreakingNews
+Text 2: BREAKING NEWS UPDATE: 3 dead, 3 injured after stabbing in Sunset Park. Tune in after the game for the latest. http://t.co/K9POdk7GlR
+Winner: Text 1
+
+Example 12
+Text 1: The number of Maori achieving formal qualifications at university has increased more than 50 percent since 2006: http://t.co/E4HoUsUjHI
+Text 2: Almost one out of eight people living in New Zealand is Asian, up from about one in 11 in 2006: http://t.co/E4HoUsUjHI #Census2013
+Winner: Text 1
+
+Example 13
+Text 1: He loves me or he loves me not. https://t.co/r2X2QF8OGt
+Text 2: Like poppin pain pills in the middle if the night.... https://t.co/r2X2QF8OGt
+Winner: Text 1
+
+Example 14
+Text 1: If you haven't, please read my view of N-word: http://t.co/YTBjUi1SAQ
+Text 2: One white guy's view of the N-word (mine): http://t.co/YTBjUi1SAQ
+Winner: Text 1
+
+Example 15
+Text 1: “They would rape you, they would harass you, and they would kidnap you if you drive a car,” she was warned: http://t.co/4O3wBJhtbz
+Text 2: Riding Shotgun With The Woman Driving Change in Saudi Arabia: http://t.co/4O3wBJhtbz
+Winner: Text 1
+
+Example 16
+Text 1: You Going To Jail Today!!! George Zimmerman Assaulted Pregnant Girlfriend With Double Barrel Shotgun http://t.co/QMLm7TKs2l
+Text 2: UPDATE: Sluggin' Scumbag George Zimmerman Arrested For Attacking Pregnant Girlfriend In Florida http://t.co/QMLm7TKs2l
+Winner: Text 1
+
+Example 17
+Text 1: Obituary: A look at the life of Doris Lessing http://t.co/aexKObm1HS #r4today
+Text 2: "Doris Lessing was a great original, she had a huge range of imagination over 50 books." - Claire Tomalin http://t.co/aexKObm1HS #r4today
+Winner: Text 2
+
+Example 18
+Text 1: Student athletes who get concussions know to sit out of practice. Turns out they should sit out of schoolwork too. http://t.co/hipK2agR7s
+Text 2: Student-athletes who suffer concussions need a time-out from the classroom too, doctors now say. via @LATMelissaHealy http://t.co/hipK2agR7s
+Winner: Text 2
+
+Example 19
+Text 1: Even by Walmart standards this is shameless: http://t.co/LG7W62wLdg
+Text 2: Unbelievable: Cleveland Wal-Mart Holds Food Drive For Its Own Employees http://t.co/LG7W62wLdg via @allisonkilkenny
+Winner: Text 2
+
+Example 20
+Text 1: Parents need a better yardstick to make informed decisions about schools, say @edu_historian/Anil Nathan @EdWeekComm: http://t.co/b2vPKlvyPt
+Text 2: In today's @EdWeekComm, @edu_historian & Anil Nathan offer ideas about how to measure school quality: http://t.co/b2vPKlvyPt
+Winner: Text 1
+
+Example 21
+Text 1: George Zimmerman Faces Judge After Domestic Violence Arrest [LIVE] http://t.co/NkYbajky9G
+Text 2: #Breaking: George Zimmerman -- Ordered to Give Up Guns ... And Stay Away from GF http://t.co/NkYbajky9G
+Winner: Text 2
+
+Example 22
+Text 1: Apple Reports Q4 2013 Year-End Results: $7.5 Billion Profit on $37.5 Billion in Revenue http://t.co/DMP7HyY7SU
+Text 2: The fiscal Q4 2013 earnings call will begin momentarily. We will have live coverage at: http://t.co/DMP7HyY7SU
+Winner: Text 1
+
+Example 23
+Text 1: Outkast May Reunite At Coachella 2014!! http://t.co/sZoNGKLDQ1 RT!
+Text 2: It's been confirmed that #Outkast are going on a 2014 reunion tour! http://t.co/sZoNGKLDQ1 RT!
+Winner: Text 2
+
+Example 24
+Text 1: The grading, judging, and ranking of schools has spiraled out of control, says Craig Hochbein in today's @EdWeekComm: http://t.co/DMZShVNzVQ
+Text 2: In today's @EdWeekComm, Craig Hochbein explains how to make school grading systems more meaningful & fair: http://t.co/DMZShVNzVQ
+Winner: Text 1
+
+Example 25
+Text 1: #Pens Pascal Dupuis was mic'd for #InTheRoom when he took care of his own dental work. MUST WATCH: http://t.co/EKO23pM5B8
+Text 2: For the night crowd, #Pens Pascal Dupuis mic'd up, pulling out his own tooth. #man #hockey http://t.co/EKO23pM5B8
+Winner: Text 1
+
+Example 26
+Text 1: #Taeyang Reveals Fourth Teaser Pic and "Ringa Linga" Release Dates http://t.co/2XB3xhwulc
+Text 2: Taeyang Counts Down to MV Release with New Teaser Photo http://t.co/2XB3xhwulc
+Winner: Text 2
+
+Example 27
+Text 1: #BREAKING: TSA employee shot at LAX terminal 3 checkpoint http://t.co/hk2z6Gh8Zh
+Text 2: #BREAKING: Suspect in custody, LAX reports; watch live press conference at 11:30 a.m. PT http://t.co/hk2z6Gh8Zh
+Winner: Text 1
+
+Example 28
+Text 1: Ban Ki-moon message for #UNday: "In a world that is more connected, we must be more united." http://t.co/glIZBenaiy #HappyBirthdayUN
+Text 2: On #UNDay, Ban Ki-moon says millions of people depend on UN humanitarian personnel for life-saving assistance. http://t.co/glIZBenaiy
+Winner: Text 1
+
+Example 29
+Text 1: Hey, McDonald's customers who like ketchup: They're about to dump Heinz because it's now run by Burger King's ex-CEO. http://t.co/2iAlsX6hby
+Text 2: Major ketchup news! McDonalds is dumping Heinz, because it's now run by the exec who used to run Burger King http://t.co/2iAlsX6hby
+Winner: Text 2
+
+Example 30
+Text 1: Do you think axing the carbon tax will reduce costs? Have your say http://t.co/5XgT40zQ28
+Text 2: No big savings to come from repeal of carbon tax, Australian Industry Group warns: http://t.co/5XgT40zQ28
+Winner: Text 2
+
+Example 31
+Text 1: It's live. http://t.co/LogNqnuTnX Coming in November. Follow @OKDOTHIS #OKDOTHIS
+Text 2: Huge thanks to @THEHAWKINPARIS for creating and providing the music for the @OKDOTHIS video. http://t.co/LogNqnuTnX #OKDOTHIS
+Winner: Text 1
+
+Example 32
+Text 1: Deadline passes for man who bought winning Powerball ticket in SoCal http://t.co/IEcStJG2R4 $465K prize now goes to CA public schools
+Text 2: If this man doesn't come forward by 5pm, he's out $465,539. Bought Powerball ticket 6 months ago http://t.co/IEcStJG2R4
+Winner: Text 1
+
+Example 33
+Text 1: Big Papi is called "Cooperstown" in his clubhouse. But does he belong in Cooperstown? http://t.co/haEEcmtTmz
+Text 2: vote exactly split among 357 commenters (1 person wasnt sure) on my Papi/Cooperstown piece. http://t.co/haEEcmtTmz
+Winner: Text 1
+
+Example 34
+Text 1: AMAZING video! http://t.co/57psF7GWBG thanks @BOYDERyo @BrainBangley ..i love this cuz its funny but mocks white people -- not HIP HOP!
+Text 2: someone show this to @rickyrozay !! http://t.co/57psF7GWBG @SPIFFTvFilms @BOYDERyo
+Winner: Text 2
+
+Example 35
+Text 1: Why You Should Keep Business and Personal Expenses Separate http://t.co/o83fGuvXNG
+Text 2: Mixing business expenses with personal can get messy fast. See why your expenses should be kept separate http://t.co/o83fGuvXNG
+Winner: Text 2
+
+Example 36
+Text 1: #Breaking: Rep. Trey Radel pleads guilty to cocaine possession http://t.co/pXUN5HumuE
+Text 2: Rep. @treyradel will be on supervised probation for a year after pleading guilty to cocaine possession http://t.co/pXUN5HumuE
+Winner: Text 2
+
+Example 37
+Text 1: Whoa. Starting next year, Conde Nast will no longer offer internships: http://t.co/MdA5XNlIfD
+Text 2: Dreaming about an internship at Vogue or W magazine? Sorry! Condé Nast is eliminating its entire internship program: http://t.co/MdA5XNlIfD
+Winner: Text 2
+
+Example 38
+Text 1: ***Dropping in 45 mins!*** @1omarion -- #CarePackage2 -- http://t.co/V96W599LEW powered by @DatPiff
+Text 2: Download the new mixtape from @1omarion -- #CarePackage2 now! http://t.co/V96W599LEW exclusively on @DatPiff
+Winner: Text 2
+
+Example 39
+Text 1: http://t.co/L1w8EUGl7Q RT @naomiBBK: @JmeBBK go to bed
+Text 2: http://t.co/L1w8EUGl7Q RT @jackdickson: @JmeBBK can you beat survival on your own
+Winner: Text 1
+
+Example 40
+Text 1: "Rated #1 Stand Bag for 2014" ... http://t.co/jhBDja7bkD The @WilsonGolf Nexus Congrats!
+Text 2: Who Makes The Best Stand/Carry Golf Bag? FIND OUT: http://t.co/jhBDja7bkD
+Winner: Text 1
+
+Output format: return ONLY a JSON array of exactly 8 objects with keys "id" (h1..h8), "statement" (one sentence stating a testable claim), and "code".
+"code" is Python source that defines exactly one function `def score(text):` returning a float. Rules for the code:
+- Allowed imports: re, math, string, collections only. No other imports, no file, network or system access, no eval/exec/open/__import__.
+- Deterministic, fast (under 10 ms on a 200-word text), and label-free: never hard-code example texts from the data.
+- score(text) takes ONE text string and returns a float; do not assume access to the other text in a pair.
+- Make the 8 hypotheses meaningfully different from each other.

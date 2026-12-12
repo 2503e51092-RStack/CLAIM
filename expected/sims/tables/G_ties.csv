@@ -1,0 +1,25 @@
+tie_rate,p_true_among_decided,method,claim_rate_in_domain
+0.0,0.55,drop ties,0.0014
+0.0,0.55,ties = coin flip,0.0014
+0.0,0.55,ties = loss,0.0014
+0.1,0.55,drop ties,0.00155
+0.1,0.55,ties = coin flip,0.001
+0.1,0.55,ties = loss,0.0
+0.3,0.55,drop ties,0.0017
+0.3,0.55,ties = coin flip,0.0008
+0.3,0.55,ties = loss,0.0
+0.5,0.55,drop ties,0.0004
+0.5,0.55,ties = coin flip,0.00055
+0.5,0.55,ties = loss,0.0
+0.0,0.7,drop ties,0.85075
+0.0,0.7,ties = coin flip,0.85075
+0.0,0.7,ties = loss,0.85075
+0.1,0.7,drop ties,0.7848
+0.1,0.7,ties = coin flip,0.69685
+0.1,0.7,ties = loss,0.21795
+0.3,0.7,drop ties,0.6337
+0.3,0.7,ties = coin flip,0.29805
+0.3,0.7,ties = loss,5e-05
+0.5,0.7,drop ties,0.141
+0.5,0.7,ties = coin flip,0.05675
+0.5,0.7,ties = loss,0.0

@@ -1,0 +1,212 @@
+TASK: Each example is a pair of tweets. The label says which tweet was retweeted more. score(text) must be HIGHER for the tweet predicted to get MORE RETWEETS.
+
+INSTRUCTION: Below are labelled training examples. Propose hypotheses that explain the labels in these examples.
+
+TRAINING EXAMPLES (40):
+
+Example 1
+Text 1: Why You Should Keep Business and Personal Expenses Separate http://t.co/o83fGuvXNG
+Text 2: Mixing business expenses with personal can get messy fast. See why your expenses should be kept separate http://t.co/o83fGuvXNG
+Winner: Text 2
+
+Example 2
+Text 1: DETAILS: No confirmation yet as to why the NSA's website continues to be down, over five hours after the fact http://t.co/gLdBPfsGxv
+Text 2: DEVELOPING: National Security Agency's website suddenly went offline Friday afternoon Eastern Time http://t.co/gLdBPfsGxv #NSA
+Winner: Text 2
+
+Example 3
+Text 1: UPDATE: Philippine Red Cross tells Reuters early reports put #typhoon death toll at over 1,000 http://t.co/rxn0TRzFKe
+Text 2: Red Cross teams report seeing an estimated 1,000 bodies floating in the town of #Tacloban http://t.co/rxn0TRzFKe #TyphoonHaiyan
+Winner: Text 2
+
+Example 4
+Text 1: WATCH LIVE: #House debates issue of #health insurance policies eliminated because of #Obamacare http://t.co/gNkJkVS3IR
+Text 2: WATCH LIVE: #House voting on bill to restore #health insurance policies canceled under #ObamaCare http://t.co/gNkJkVS3IR
+Winner: Text 2
+
+Example 5
+Text 1: The mysterious case of the disintegrating starfish http://t.co/5lj94aedaP
+Text 2: Starfish dying from “disintegrating” disease http://t.co/5lj94aedaP
+Winner: Text 2
+
+Example 6
+Text 1: http://t.co/JxEkg5BVuL #CrazySexyCool
+Text 2: YOU ALL HELPED MAKE THIS POSSIBLE! http://t.co/JxEkg5BVuL THANK U!
+Winner: Text 2
+
+Example 7
+Text 1: Police say Tyson Jerome Barnette, a postal worker, was fatally shot in Landover last night. http://t.co/21Qc8Rt7hd
+Text 2: JUST IN: The USPS is offering a reward of up to $100K in the murder of Tyson Jerome Barnette, a postal worker. http://t.co/21Qc8Rt7hd
+Winner: Text 2
+
+Example 8
+Text 1: Toronto mayor apologizes for graphic remarks, cites "tremendous, tremendous stress." http://t.co/uOUH142rrP
+Text 2: Toronto mayor will be taking his act to television. http://t.co/uOUH142rrP
+Winner: Text 2
+
+Example 9
+Text 1: Former National Teacher of the Year Anthony J. Mullen makes the case for a National Teacher Monument: http://t.co/qz54tamxNJ via @EdWeekComm
+Text 2: It's time to create a National Teacher Monument in Washington, argues Anthony Mullen in today's @EdWeekComm: http://t.co/qz54tamxNJ
+Winner: Text 2
+
+Example 10
+Text 1: Kaepernick tosses 3 TDs. SF holds RGIII to just 127 passing yards. 49ers WIN! HIGHLIGHTS: http://t.co/WAJleMLpzq
+Text 2: ICYMI: Kaepernick & the @49ers roll past the Redskins on MNF. HIGHLIGHTS: http://t.co/WAJleMLpzq #SFvsWAS
+Winner: Text 1
+
+Example 11
+Text 1: We will never tire of seeing @IdinaMenzel & @Kchenoweth together, so obviously their reunion is this week’s Hot Shot! http://t.co/ZLz5FsZu2N
+Text 2: Have you ever heard a story about yourself that isn’t true? The cast of @BigFishBroadway shares their tall tales! http://t.co/ZLz5FsZu2N
+Winner: Text 1
+
+Example 12
+Text 1: Turns out, the NSA is also collecting all your Contacts, IM lists and group-chat pals http://t.co/U7ZeKBVHdk
+Text 2: ICYMI the #NSA collects all your Contacts, IM lists, group-chat pals; It's illegal in US, so it happens abroad http://t.co/U7ZeKBVHdk #TCOT
+Winner: Text 1
+
+Example 13
+Text 1: Deadline passes for man who bought winning Powerball ticket in SoCal http://t.co/IEcStJG2R4 $465K prize now goes to CA public schools
+Text 2: If this man doesn't come forward by 5pm, he's out $465,539. Bought Powerball ticket 6 months ago http://t.co/IEcStJG2R4
+Winner: Text 1
+
+Example 14
+Text 1: Breaking: New Haven Police say anonymous caller reported person with gun near Old Campus of #Yale. #Connecticut http://t.co/dHXBhqCo2q
+Text 2: Breaking: #NewHaven cops say man called them to report roommate had a gun and was headed to #Yale to "shoot people." http://t.co/dHXBhqCo2q
+Winner: Text 2
+
+Example 15
+Text 1: UPDATE: Workers have replaced all of the locks for the 100 Barry Farm apartments where keys were stolen earlier. http://t.co/FUb82ONphR
+Text 2: A thief stole about 100 apartment keys from Barry Farm in SE DC. http://t.co/FUb82ONphR
+Winner: Text 2
+
+Example 16
+Text 1: Is there such a thing as #ThePerfectLap in an #F1 car? McLaren's engineers give their view. Tweet us your thoughts... http://t.co/VHCZGRI3wn
+Text 2: Martin Whitmarsh: "We run a simulation 6.5m times to get a statistical model of the outcome of a race" #ThePerfectLap http://t.co/VHCZGRI3wn
+Winner: Text 2
+
+Example 17
+Text 1: Whoa. Starting next year, Conde Nast will no longer offer internships: http://t.co/MdA5XNlIfD
+Text 2: Dreaming about an internship at Vogue or W magazine? Sorry! Condé Nast is eliminating its entire internship program: http://t.co/MdA5XNlIfD
+Winner: Text 2
+
+Example 18
+Text 1: News outlets reporting that the LAX shooting happened at document checkpoint before security http://t.co/mtTdV4Mom9 /via @TheAtlanticWire
+Text 2: WATCH LIVE: Press conference on LAX shooting http://t.co/mtTdV4Mom9 /via @TheAtlanticWire
+Winner: Text 1
+
+Example 19
+Text 1: OLB Nick Perry will not be playing for #Packers tonight against the Vikings. Full list of GB inactives: http://t.co/dU2m6cFQFh #GBvsMIN
+Text 2: Minnesota's inactive list is now in, too: http://t.co/dU2m6cFQFh #GBvsMIN
+Winner: Text 1
+
+Example 20
+Text 1: Raleigh police have Carmike Cinemas on Atlantic Springs Road surrounded after an attempted robbery. Watch at http://t.co/NcmlRwV9VU.
+Text 2: From Sky 5 video, it appears suspect at Raleigh movie theater is in custody. Being cuffed now on theater's roof: http://t.co/NcmlRwV9VU
+Winner: Text 1
+
+Example 21
+Text 1: “#Zaatari’s not the best place in the world, but it’s safe & that’s what people want” @And_Harper http://t.co/dOhdJs4cEL
+Text 2: How do we meet & support #Syria'ns who arrive in the night? Find out in the latest episode from @ZaatariCamp http://t.co/dOhdJs4cEL
+Winner: Text 2
+
+Example 22
+Text 1: Happy Birthday @Drake! Here are 50 photos to help you not feel so sad all the time--> http://t.co/vV7l0bDqmo
+Text 2: HAPPY BIRTHDAY DRIZZY! Here's our gift to you---> http://t.co/vV7l0bDqmo @Drake
+Winner: Text 1
+
+Example 23
+Text 1: UPDATE: 1 arrested after stabbing at Indiana University http://t.co/EuTLeNCeIt
+Text 2: UPDATE: Indiana University given all clear; authorities still seeking suspect with knife http://t.co/EuTLeNCeIt
+Winner: Text 1
+
+Example 24
+Text 1: NEW VID!! :D *****MEET MY DAD!***** http://t.co/MyUFfCZKsP RT ? :)
+Text 2: what do you think about the SNEAK PEEK of the CHRISTMAS SONG?! :) *****MEET MY DAD!***** http://t.co/MyUFfCZKsP RT ? :)
+Winner: Text 1
+
+Example 25
+Text 1: LIVE NOW: Memorial service honoring President John F. Kennedy on the 50th anniversary of his death http://t.co/0kZ5tOo1FV #JFK50
+Text 2: LIVE NOW: Brian Williams anchors NBC News Special Report: moment of silence marking the assassination of #JFK http://t.co/0kZ5tOo1FV
+Winner: Text 2
+
+Example 26
+Text 1: #Bulls go Jurassic on Raptors with some good ol’ defense, writes @SamSmithHoops of Friday's win: http://t.co/2lks26IHkB #CHIvsTOR
+Text 2: Can defense still win in the NBA? @SamSmithHoops explores the issue as #Bulls prepare to host undefeated #Pacers: http://t.co/2lks26IHkB
+Winner: Text 1
+
+Example 27
+Text 1: The American people would trust zombies to run the country more than Congress http://t.co/5pS4OmzpmN
+Text 2: Zombies running Washington? A new poll reveals Americans think they would do a better job http://t.co/5pS4OmzpmN
+Winner: Text 1
+
+Example 28
+Text 1: So @SaintHeron came out a day early! COP NOWWWWWW :http://t.co/OD68v7gznF
+Text 2: "SAINT HERON" IS OUT NOW!!! New music from myself, CASSIE, JHENE, BC KINGDOM, KELELA & MORE! COP HERE! http://t.co/OD68v7gznF
+Winner: Text 2
+
+Example 29
+Text 1: http://t.co/L1w8EUGl7Q RT @naomiBBK: @JmeBBK go to bed
+Text 2: http://t.co/L1w8EUGl7Q RT @jackdickson: @JmeBBK can you beat survival on your own
+Winner: Text 1
+
+Example 30
+Text 1: Ken Cuccinelli donated to groups that tell women abortion causes breast cancer: http://t.co/cPOe0L1BV2
+Text 2: Ken Cuccinelli, the GOP candidate for governor of Virginia, gave big bucks to controversial crisis pregnancy centers http://t.co/cPOe0L1BV2
+Winner: Text 1
+
+Example 31
+Text 1: Amazon #AppStream is a low-latency service that streams resource intensive applications & games from cloud http://t.co/Bu7uqa6ggw #reinvent
+Text 2: Announcing Amazon #WorkSpaces is a fully managed desktop computing service in the cloud. http://t.co/Bu7uqa6ggw #aws #reinvent
+Winner: Text 2
+
+Example 32
+Text 1: Alright, early start, so i'm off to bed.Educational night. Oh, wait, i'm still allowed to dream about boobs, right? https://t.co/KNjIjM4brZ
+Text 2: Alright, we've had our fun, but we're grown ups now, right? Let's lose this dumb page-3 shit. https://t.co/KNjIjM4brZ Please Sign & RT.
+Winner: Text 2
+
+Example 33
+Text 1: North Dakota failed to inform the public of 100s of oil spills over last two years - report http://t.co/xi6ZdEz8KH
+Text 2: NSA site went down due to 'internal error', not DDoS attack, agency claims http://t.co/xi6ZdEz8KH
+Winner: Text 1
+
+Example 34
+Text 1: Bullying report released from 91-0 Aledo win. When asked for witnesses, parent put "everyone in the football stadium" http://t.co/x9U2sOlsi7
+Text 2: DFW: Aledo HS's 91-0 win over FW Western Hills raises bullying allegation http://t.co/x9U2sOlsi7
+Winner: Text 2
+
+Example 35
+Text 1: College Football Overtime: The best team in the country as of today resides in Tallahassee. http://t.co/1Ec7muds6M
+Text 2: Will Muschamp's nightmare season; Manziel's pseudo-Senior Day; UCLA's Jack of all trades and more Overtime http://t.co/1Ec7muds6M
+Winner: Text 1
+
+Example 36
+Text 1: At a Catholic hospital, a dispute over what a doctor can do and say: http://t.co/xCeCf2wo9B
+Text 2: In Colorado, doctor says Catholic hospital disciplined him for even talking about abortion: http://t.co/xCeCf2wo9B
+Winner: Text 2
+
+Example 37
+Text 1: Watch my karate chop!!! 👋 http://t.co/qovLjTyZun
+Text 2: Good morning 👋 http://t.co/qovLjTyZun
+Winner: Text 1
+
+Example 38
+Text 1: The new meaning of “Manhattanization”: turning a city into a playground for the wealthiest inhabitants http://t.co/kL1dsS2I6E
+Text 2: How to Manhattanize a city: http://t.co/kL1dsS2I6E
+Winner: Text 1
+
+Example 39
+Text 1: Apparently, you can buy 17.5 million visits to your web site for $35,000. http://t.co/7MRalG1iLj
+Text 2: The most profitable new reader demographic? ROBOTS. http://t.co/7MRalG1iLj
+Winner: Text 1
+
+Example 40
+Text 1: You can also download the data for the scanned objects for 3D printing or to export to other 3D programs #SIx3D http://t.co/bm61nfOp4u
+Text 2: So has anyone taken a spin through our x3D explorer yet? http://t.co/bm61nfOp4u What do you think? #SIx3D
+Winner: Text 1
+
+Output format: return ONLY a JSON array of exactly 8 objects with keys "id" (h1..h8), "statement" (one sentence stating a testable claim), and "code".
+"code" is Python source that defines exactly one function `def score(text):` returning a float. Rules for the code:
+- Allowed imports: re, math, string, collections only. No other imports, no file, network or system access, no eval/exec/open/__import__.
+- Deterministic, fast (under 10 ms on a 200-word text), and label-free: never hard-code example texts from the data.
+- score(text) takes ONE text string and returns a float; do not assume access to the other text in a pair.
+- Make the 8 hypotheses meaningfully different from each other.

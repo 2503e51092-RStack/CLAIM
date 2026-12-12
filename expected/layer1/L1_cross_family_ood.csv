@@ -1,0 +1,9 @@
+variant,in_domain_true_certified,cross_domain_true_certified,ood_true_rule_acc,in_domain_FWER,cross_domain_FWER
+level_1/base,1.0,0.0,0.3468444444444444,0.0,0.0
+level_2/depth_2,1.0,0.0,0.4106444444444444,0.0,0.0
+level_2/distractor_3,1.0,0.0,0.3713111111111111,0.0,0.0
+level_2/noise_10,1.0,0.0,0.42235555555555554,0.0,0.0
+level_3/distractor_6,1.0,0.0,0.36876666666666663,0.0,0.0
+level_3/noise_20,1.0,0.0,0.42643333333333333,0.0,0.0
+level_4/distractor_10,1.0,0.0,0.3805222222222222,0.0,0.0
+level_4/noise_30,0.0,0.0,0.47867777777777776,0.0,0.0

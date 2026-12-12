@@ -1,0 +1,212 @@
+TASK: Each example is a pair of arguments that make the same underlying point in different wording. Human raters judged which argument was more persuasive. score(text) must be HIGHER for the text predicted to be MORE PERSUASIVE.
+
+INSTRUCTION: Below are labelled training examples. Propose hypotheses that explain the labels in these examples.
+
+TRAINING EXAMPLES (40):
+
+Example 1
+Text 1: "I'm rich, I don't give a f--k"Footage of Adrien Broner's arrest has been released 🎥:
+Text 2: I'm wealthy, I couldn't care less" - Exclusive: Watch Adrien Broner's Arrest Footage!
+Winner: Text 1
+
+Example 2
+Text 1: Champagne and Guy Fawkes masks: An inauguration party for Donald Trump in Russia
+Text 2: In Russia, a modest gathering with champagne and Guy Fawkes masks marked Trump's inauguration
+Winner: Text 1
+
+Example 3
+Text 1: Your contribution could be helpful and it's nice to see you understand that it's a moral duty. Good for you!
+Text 2: Your donation is part of the solution and you realize how it is a morally responsibility obligation . I admire that !
+Winner: Text 2
+
+Example 4
+Text 1: Ex-Clinton campaign manager inquires about frequent Trump team-Russia discussions
+Text 2: Fmr #Clinton campaign manager: Why were #Trump aides talking to Russia so much?
+Winner: Text 2
+
+Example 5
+Text 1: This homeless guy went viral after getting a makeover and then his whole life changed
+Text 2: Discover how a heartwarming transformation catapulted a homeless man to unexpected fame and an extraordinary life turnaround!
+Winner: Text 2
+
+Example 6
+Text 1: Joe, these businesses are struggling, it's not fair to them. Consider what's happening in New York, my favorite city. I've adored it for numerous years.
+Text 2: These are businesses that are dying, Joe, you can’t do that to people, you just can’t. Take a look at New York and what’s happened to my wonderful city. For so many years, I loved it.
+Winner: Text 2
+
+Example 7
+Text 1: Discover who audaciously claimed the record for the most retaken penalty ever, courtesy of @guardian_sport
+Text 2: Who took (and took) the most retaken penalty of all time? via @guardian_sport
+Winner: Text 1
+
+Example 8
+Text 1: Should you wish, the charity link is: URL. To participate, simply mention your donation amount in the chat, ranging from $0 to your total payment ($2 in my case). That's how I began.
+Text 2: If you are interested, here's the link to the charity: URL You "sign up" by just stating right here in chat what amount you would like to donate, from $0 to all your payment ($2 in this case, for me anyway). That's how I got started.
+Winner: Text 2
+
+Example 9
+Text 1: Observe a significant number of adults, along with a teenager appearing to be under the influence, struggling to differentiate between Obamacare and ACA.
+Text 2: Watch a scary number of adults -- and one really stoned teen -- confuse Obamacare ; ACA
+Winner: Text 2
+
+Example 10
+Text 1: I agree with everything she said. I began this campaign because I was so tired of seeing such foolish things happen to our country. This is a great country.
+Text 2: I wholeheartedly concur with her statements. My motivation for initiating this campaign stems from my exasperation with the unwise actions harming our nation. This country is truly remarkable.
+Winner: Text 2
+
+Example 11
+Text 1: Donald Trump draws disturbing parallel to Nazi Germany in tweet about intelligence agencies.
+Text 2: Donald Trump references "Nazi Germany" in tweet about intelligence agencies.
+Winner: Text 1
+
+Example 12
+Text 1: Gap InternationalVoice: From vision to results: How to lead growth at your company
+Text 2: Gap InternationalVoice: A guide on leading your company towards growth
+Winner: Text 1
+
+Example 13
+Text 1: She possesses exceptional English skills, making herself clearly understood. Moreover, people perceive Laura Bush as a caring, powerful, and exceptional first lady. I feel incredibly fortunate to be in such a position.
+Text 2: And she speaks English a lot better than I do. I think people understand what she's saying. But they see a compassionate, strong, great first lady in Laura Bush. I can't tell you how lucky I am.
+Winner: Text 1
+
+Example 14
+Text 1: Indeed noteworthy! The researcher is urging us to contribute to Save the Children, a truly worthwhile initiative. Would you be inclined to make a donation?
+Text 2: Pretty good. So the researcher would like us to make a donation to Save the Children. It seems like a good cause, would you like to donate?
+Winner: Text 1
+
+Example 15
+Text 1: Let me start with the Pell Grants. In his last litany of misstatements. He said we cut Pell Grants.
+Text 2: To begin, let's talk about the Pell Grants. He mentioned that there was a reduction in Pell Grants.
+Winner: Text 1
+
+Example 16
+Text 1: By supporting Save the Children, you can ensure children have access to essentials like healthcare, education, and safety. Your donation could create a brighter future, a positive outcome, and instill hope in a child's tomorrow.
+Text 2: Save the Children is a foundation to help children with rights to health, education, safety and so much more. I believe your donation may be able to give a child a better future, a good outcome and also hope for tomorrow.
+Winner: Text 1
+
+Example 17
+Text 1: I was wondering if I could speak with you for a moment about a non-profit organization that's looking for financial assistance, called 'Save the Children'. Is that okay?
+Text 2: I'd like to take this opportunity to ask for some help with a non-profit organization that's seek financial help. it's called "Save the children". Can I have a moment of your time?
+Winner: Text 2
+
+Example 18
+Text 1: Donald Trump's initial encounter with Angela Merkel may examine their rapport
+Text 2: Donald Trump's first meeting with Angela Merkel will test their power dynamic
+Winner: Text 2
+
+Example 19
+Text 1: And it's great to be with you again. I think we've had a very healthy discussion. My friends, as I said in my opening remarks, these are very difficult times and challenges for America.
+Text 2: It's an absolute pleasure to reunite with you all. We've engaged in a truly enriching discourse. Dear companions, echoing my initial sentiments, we find ourselves in the midst of unparalleled trials and tribulations for our beloved America.
+Winner: Text 2
+
+Example 20
+Text 1: You bet. I remember one day on the floor I said now, gentlemen, let me tax your memories, and Kennedy jumped up and said, why haven't we thought of that before. You know, so one of your liberal friends. Thank you.
+Text 2: Sure, I recall a day on the floor when I suggested, gentlemen, allow me to challenge your recollections, and Kennedy responded, why didn't we consider this earlier. Just one of your left-leaning acquaintances. Thanks.
+Winner: Text 1
+
+Example 21
+Text 1: Rio dancer wearing just body paint shows off a bit more than intended on live TV
+Text 2: Daring Rio dancer, adorned solely in body paint, unexpectedly reveals more on live TV
+Winner: Text 2
+
+Example 22
+Text 1: Wouldn't you love to make a difference with your task payment? Choose any amount, even as little as $0 up to the full $2, and we'll directly channel it to charity.
+Text 2: "How much do you like to donate to the charity now? Your donation will be directly deducted from your task payment. You can choose any amount from $0 to all your payment ($2)."
+Winner: Text 1
+
+Example 23
+Text 1: You've been helpful during some tough times. Your assistance is appreciated. The research team will gather the donations for Save the Children. Thanks again.
+Text 2: Your are the light of hope that stays in ones eyes through the darkest of times. I can not thank you enough for your generosity. The research team will collect all donations and send it to Save the Children. Thank you again.
+Winner: Text 2
+
+Example 24
+Text 1: Observe the current campaign. The pharmaceutical giants are rallying behind Governor Bush's prescription drug plan. They are against my proposal, not wanting Medicare's involvement, fearing it will bargain for reduced prices, benefiting our seniors who unfortunately bear the brun
+Text 2: You can see it in this campaign. The big drug companies support Governor Bush's prescription drug proposal. They oppose mine because they don't want to get Medicare involved because they're afraid that Medicare will negotiate lower prices for seniors who currently pay the highest
+Winner: Text 1
+
+Example 25
+Text 1: The biggest person on YouTube announced he was deleting his account. YouTube got in touch
+Text 2: A popular YouTuber stated he would remove his account, prompting a response from YouTube.
+Winner: Text 1
+
+Example 26
+Text 1: ...mentioned in their departure notes that they were requested by council members to perform actions they deemed inappropriate and against their principles
+Text 2: ...said in their resignation letters that council members asked them to do “illegal, unethical, and immoral things”
+Winner: Text 2
+
+Example 27
+Text 1: I’m not here to call out his lies. Everybody knows he’s a liar. But you agree.
+Text 2: I'm not pointing out his untruths. It's common knowledge he isn't honest. You concur.
+Winner: Text 1
+
+Example 28
+Text 1: Unchecked individuals are entering our nation, their identities, origins, and attitudes towards our homeland unknown, and she desires a staggering 5528% increase. This could potentially be the grandest Trojan horse scheme in history. Our country already grapples with numerous iss
+Text 2: People are coming into our country like we have no idea who they are, where they are from, what their feelings about our country is, and she wants 5528 percent more. This is going to be the great Trojan horse of all time. We have enough problems in this country. I believe in buil
+Winner: Text 1
+
+Example 29
+Text 1: that sounds good. there is no limit. all amounts help. let me ask you. how much do you spend on your daily cup of coffee of newspaper?
+Text 2: Indeed, that's an excellent idea. No contribution is too small; every amount makes a difference. May I inquire, how much do you typically spend on your daily cup of coffee or newspaper?
+Winner: Text 2
+
+Example 30
+Text 1: With Donald Trump proposing cuts to Meals on Wheels, the internet expresses concerns and hopes for a reevaluation.
+Text 2: As Donald Trump wants to kill Meals on Wheels, the internet pleads with him to reconsider
+Winner: Text 2
+
+Example 31
+Text 1: Unsurprisingly, celebrities were not impressed with Donald Trump's press conference
+Text 2: It's not surprising that some celebrities expressed disapproval of Donald Trump's press conference
+Winner: Text 1
+
+Example 32
+Text 1: Indeed, their remarkable efforts have positively impacted an astounding 237,000 US children just in the last year.
+Text 2: yes, they have been able to help over 237,000 kids in the US alone this past year
+Winner: Text 1
+
+Example 33
+Text 1: And he has. As the politics change, his positions change. And that's not how a commander in chief acts.
+Text 2: His positions shift as politics evolve, which is unlike the behavior of a commander in chief.
+Winner: Text 1
+
+Example 34
+Text 1: 45 activities that could potentially bring happiness #InternationalDayOfHappiness
+Text 2: 45 joyous things that will make you instantly happy #InternationalDayOfHappiness
+Winner: Text 2
+
+Example 35
+Text 1: 23 arbitrary jokes about 'Friends' you might not have realized you wanted
+Text 2: 23 totally random jokes about "Friends" you didn’t know you needed in your life
+Winner: Text 2
+
+Example 36
+Text 1: I learned that the backers of this research initiative are raising funds, and upon completion, we have the convenient choice of allowing them to retain our compensation and contribute it to Save the Children, rather than distributing it to us.
+Text 2: I read that the people sponsoring this research study are collecting money, and at the end we have the option of just telling them to keep our payment and give it to Save the Children instead of paying out to us. Hassle free.
+Winner: Text 2
+
+Example 37
+Text 1: Tag someone who would do this ⬇️Space scientists will pay men to stay in bed for 60 days
+Text 2: Tag a friend who'd seize this chance!👇Astronautical experts will reward men for a 60-day bed rest experiment.
+Winner: Text 2
+
+Example 38
+Text 1: It might be worth considering - in the first two months of 2018, it's said that around 1,000 children suffered from intensifying violence. This could potentially help with their healing process.
+Text 2: Highly recommend it! In the first two months of 2018 alone, 1,000 children were reportedly killed or injured in intensifying violence. This helps those children heal
+Winner: Text 2
+
+Example 39
+Text 1: It's three times bigger than what President Clinton proposed. The Senate Budget Committee -- That was in an ad, Jim, that was knocked down by the journalists who analyzed the ad and said it was misleading. My turn?
+Text 2: The size of the proposal is reportedly larger than what President Clinton suggested, but the Senate Budget Committee's advertisement claiming this was found to be misleading by journalists who examined it. Would you like to add your thoughts?
+Winner: Text 1
+
+Example 40
+Text 1: It has been observed that over 1.8 million teenagers are now reading books via text messages, thanks to a certain startup.
+Text 2: More than 1.8 million teens are reading books by text messages thanks to this start-up
+Winner: Text 1
+
+Output format: return ONLY a JSON array of exactly 8 objects with keys "id" (h1..h8), "statement" (one sentence stating a testable claim), and "code".
+"code" is Python source that defines exactly one function `def score(text):` returning a float. Rules for the code:
+- Allowed imports: re, math, string, collections only. No other imports, no file, network or system access, no eval/exec/open/__import__.
+- Deterministic, fast (under 10 ms on a 200-word text), and label-free: never hard-code example texts from the data.
+- score(text) takes ONE text string and returns a float; do not assume access to the other text in a pair.
+- Make the 8 hypotheses meaningfully different from each other.

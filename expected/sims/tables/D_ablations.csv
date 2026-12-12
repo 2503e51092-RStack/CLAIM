@@ -1,0 +1,59 @@
+failure,scenario,variant,claim_rate,mc_se,mean_cal_acc,claim_is_false,R,p_true,p_ood
+D1 length confound,"null feature, strong length confound",raw,0.9616666666666667,0.007838355364157381,0.6992111111111111,True,,,
+D1 length confound,"null feature, strong length confound",sanitized,0.0,4.08248290463863e-08,0.49946666666666667,True,,,
+D1 length confound,real signal + length confound,raw,1.0,4.08248290463863e-08,0.7654111111111112,False,,,
+D1 length confound,real signal + length confound,sanitized,0.2683333333333333,0.018089156768423247,0.6197555555555556,False,,,
+D2 prompt-tic leakage,tic share 0.05,no filter,0.0,4.08248290463863e-08,0.5220166666666667,True,,,
+D2 prompt-tic leakage,tic share 0.05,filter + leak gate,0.0,4.08248290463863e-08,0.5220166666666667,True,,,
+D2 prompt-tic leakage,tic share 0.10,no filter,0.0016666666666666668,0.0016652771985913182,0.5444833333333334,True,,,
+D2 prompt-tic leakage,tic share 0.10,filter + leak gate,0.0,4.08248290463863e-08,0.5444833333333334,True,,,
+D2 prompt-tic leakage,tic share 0.20,no filter,0.06333333333333334,0.009943358103295405,0.591375,True,,,
+D2 prompt-tic leakage,tic share 0.20,filter + leak gate,0.0,4.08248290463863e-08,0.591375,True,,,
+D2 prompt-tic leakage,tic share 0.30,no filter,0.555,0.02028854356527348,0.6362833333333334,True,,,
+D2 prompt-tic leakage,tic share 0.30,filter + leak gate,0.0,4.08248290463863e-08,0.6362833333333334,True,,,
+D3 selection bias,hard share 0.10 (pop acc 0.570),"cleaning, guard OFF",0.22555555555555556,0.009851120830578403,0.5700000000000001,False,,,
+D3 selection bias,hard share 0.10 (pop acc 0.570),"cleaning, guard ON",0.2038888888888889,0.00949614570574537,0.5700000000000001,False,,,
+D3 selection bias,hard share 0.20 (pop acc 0.540),"cleaning, guard OFF",0.2061111111111111,0.009534420712684889,0.54,True,,,
+D3 selection bias,hard share 0.20 (pop acc 0.540),"cleaning, guard ON",0.005,0.0016624947786050004,0.54,True,,,
+D3 selection bias,hard share 0.30 (pop acc 0.510),"cleaning, guard OFF",0.16055555555555556,0.008653113413223733,0.51,True,,,
+D3 selection bias,hard share 0.30 (pop acc 0.510),"cleaning, guard ON",0.0,2.3570226039551583e-08,0.51,True,,,
+D3 selection bias,hard share 0.40 (pop acc 0.480),"cleaning, guard OFF",0.12166666666666667,0.007705116946581267,0.48,True,,,
+D3 selection bias,hard share 0.40 (pop acc 0.480),"cleaning, guard ON",0.0,2.3570226039551583e-08,0.48,True,,,
+D4 re-split fishing,"true p=0.50, R=1",no ledger (report best of R re-splits),0.0,7.071067811865475e-09,,True,1.0,0.5,
+D4 re-split fishing,"true p=0.50, R=1",ledger (first split only),0.0,7.071067811865475e-09,,True,1.0,0.5,
+D4 re-split fishing,"true p=0.50, R=2",no ledger (report best of R re-splits),0.0,7.071067811865475e-09,,True,2.0,0.5,
+D4 re-split fishing,"true p=0.50, R=2",ledger (first split only),0.0,7.071067811865475e-09,,True,2.0,0.5,
+D4 re-split fishing,"true p=0.50, R=5",no ledger (report best of R re-splits),0.0,7.071067811865475e-09,,True,5.0,0.5,
+D4 re-split fishing,"true p=0.50, R=5",ledger (first split only),0.0,7.071067811865475e-09,,True,5.0,0.5,
+D4 re-split fishing,"true p=0.50, R=10",no ledger (report best of R re-splits),0.0,7.071067811865475e-09,,True,10.0,0.5,
+D4 re-split fishing,"true p=0.50, R=10",ledger (first split only),0.0,7.071067811865475e-09,,True,10.0,0.5,
+D4 re-split fishing,"true p=0.50, R=25",no ledger (report best of R re-splits),0.0,7.071067811865475e-09,,True,25.0,0.5,
+D4 re-split fishing,"true p=0.50, R=25",ledger (first split only),0.0,7.071067811865475e-09,,True,25.0,0.5,
+D4 re-split fishing,"true p=0.50, R=50",no ledger (report best of R re-splits),0.0,7.071067811865475e-09,,True,50.0,0.5,
+D4 re-split fishing,"true p=0.50, R=50",ledger (first split only),0.0,7.071067811865475e-09,,True,50.0,0.5,
+D4 re-split fishing,"true p=0.50, R=100",no ledger (report best of R re-splits),0.0,7.071067811865475e-09,,True,100.0,0.5,
+D4 re-split fishing,"true p=0.50, R=100",ledger (first split only),0.0,7.071067811865475e-09,,True,100.0,0.5,
+D4 re-split fishing,"true p=0.55, R=1",no ledger (report best of R re-splits),0.00175,0.00029554504732781433,,True,1.0,0.55,
+D4 re-split fishing,"true p=0.55, R=1",ledger (first split only),0.00175,0.00029554504732781433,,True,1.0,0.55,
+D4 re-split fishing,"true p=0.55, R=2",no ledger (report best of R re-splits),0.00265,0.0003635228672312101,,True,2.0,0.55,
+D4 re-split fishing,"true p=0.55, R=2",ledger (first split only),0.0017,0.00029129967387554696,,True,2.0,0.55,
+D4 re-split fishing,"true p=0.55, R=5",no ledger (report best of R re-splits),0.0039,0.00044072610542149646,,True,5.0,0.55,
+D4 re-split fishing,"true p=0.55, R=5",ledger (first split only),0.0017,0.00029129967387554696,,True,5.0,0.55,
+D4 re-split fishing,"true p=0.55, R=10",no ledger (report best of R re-splits),0.00495,0.0004962608940869712,,True,10.0,0.55,
+D4 re-split fishing,"true p=0.55, R=10",ledger (first split only),0.0016,0.0002826163477224911,,True,10.0,0.55,
+D4 re-split fishing,"true p=0.55, R=25",no ledger (report best of R re-splits),0.00565,0.00053000365564777,,True,25.0,0.55,
+D4 re-split fishing,"true p=0.55, R=25",ledger (first split only),0.00225,0.00033503264766288076,,True,25.0,0.55,
+D4 re-split fishing,"true p=0.55, R=50",no ledger (report best of R re-splits),0.00575,0.0005346464953593168,,True,50.0,0.55,
+D4 re-split fishing,"true p=0.55, R=50",ledger (first split only),0.0014,0.0002643898636483631,,True,50.0,0.55,
+D4 re-split fishing,"true p=0.55, R=100",no ledger (report best of R re-splits),0.00575,0.0005346464953593168,,True,100.0,0.55,
+D4 re-split fishing,"true p=0.55, R=100",ledger (first split only),0.00165,0.00028699107128968315,,True,100.0,0.55,
+D5 distribution shift,"true p_in=0.65, p_ood=0.65",in-domain claim only (no OOD gate),0.39055,0.003449787656508731,,False,,,0.65
+D5 distribution shift,"true p_in=0.65, p_ood=0.65",cross-domain (OOD gate),0.333,0.0033324990622654346,,False,,,0.65
+D5 distribution shift,"true p_in=0.65, p_ood=0.60",in-domain claim only (no OOD gate),0.3928,0.0034533184040861334,,False,,,0.6
+D5 distribution shift,"true p_in=0.65, p_ood=0.60",cross-domain (OOD gate),0.2219,0.0029382000442447756,,False,,,0.6
+D5 distribution shift,"true p_in=0.65, p_ood=0.55",in-domain claim only (no OOD gate),0.39105,0.0034505789188192756,,False,,,0.55
+D5 distribution shift,"true p_in=0.65, p_ood=0.55",cross-domain (OOD gate),0.0798,0.0019161414352808093,,False,,,0.55
+D5 distribution shift,"true p_in=0.65, p_ood=0.50",in-domain claim only (no OOD gate),0.38855,0.0034465845231185033,,True,,,0.5
+D5 distribution shift,"true p_in=0.65, p_ood=0.50",cross-domain (OOD gate),0.01285,0.0007963942961875104,,True,,,0.5
+D5 distribution shift,"true p_in=0.65, p_ood=0.45",in-domain claim only (no OOD gate),0.3924,0.0034526963376468544,,True,,,0.45
+D5 distribution shift,"true p_in=0.65, p_ood=0.45",cross-domain (OOD gate),0.0014,0.0002643898636483631,,True,,,0.45

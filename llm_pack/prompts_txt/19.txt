@@ -1,0 +1,212 @@
+TASK: Each example is a pair of online news headlines. The label says which headline received more clicks. score(text) must be HIGHER for the headline predicted to get MORE CLICKS.
+
+INSTRUCTION: Below are labelled training examples. Propose hypotheses that explain the labels in these examples.
+
+TRAINING EXAMPLES (40):
+
+Example 1
+Text 1: These Ladies Have 1 Thing In Common And It’s Not That They Don’t Know What To Do With Their Hands
+Text 2: All Of These Women Made The Same Choice. It Doesn’t Matter Why, And We Don't Get To Judge Them.
+Winner: Text 2
+
+Example 2
+Text 1: A Glimpse At How The Media Treated Women In 2013 Is A Look At Way Too Many Cringe-Worthy Moments
+Text 2: Women Just Haven't Done That Much" Could Be My Least Favorite Media Moment Of 2013. What's Yours?
+Winner: Text 1
+
+Example 3
+Text 1: Women Not Getting The Reproductive Healthcare They Need? How About No.
+Text 2: Women? Choice? Ha Ha Ha, Not In this Hospital.
+Winner: Text 2
+
+Example 4
+Text 1: How A Dirty, Dirty Mess Is Totally Mucking Up Our Ability To Have Nice Things
+Text 2: We Shipped This Destructive Crap All Over The World And All We Got Was This Lousy ... Money
+Winner: Text 1
+
+Example 5
+Text 1: What Some Of The People Affected By The Shutdown Have To Say About Its Devastating Effects.
+Text 2: National Park Service Workers Tell The Truth About The Shutdown, And It's Very Real
+Winner: Text 2
+
+Example 6
+Text 1: Watch Two Policeofficers Handle A Bunch Of Children Protesting The Law, And How They Handle It
+Text 2: The Children Are Singing In The Halls Of Power, And They Won't Take No For An Answer
+Winner: Text 1
+
+Example 7
+Text 1: Interesting Map Showing Exactly Where You Didn't Want To Be Over The Past 70 Years
+Text 2: One Map Where You Definitely Don't Want To See Your House. But You Probably Will.
+Winner: Text 2
+
+Example 8
+Text 1: A Hollywood Director Attacks Feminists In Front Of Some Feminists And Gets Applause From Feminists
+Text 2: When Is Taliban Better Than Feminist? Bear With Him, He’s About To Make A *Phenomenal* Point.
+Winner: Text 1
+
+Example 9
+Text 1: This Study Showing Discrimination Makes You Sick Makes Me Sick
+Text 2: This Study Shows That Racism Is Actually Making People Sick
+Winner: Text 1
+
+Example 10
+Text 1: Finally: A Story About Kids Who Are 'Different' That Doesn’t Involve Any Bullying
+Text 2: Finally: A Story About Kids Who Are "Different" That Doesn’t Involve Any Bullying
+Winner: Text 2
+
+Example 11
+Text 1: Dear Homies Who Say Health Is Just About The Choices You Make, I Present To You Reality
+Text 2: This Is For All My Homies Out There Who Say Health Is Just About Your Choices
+Winner: Text 1
+
+Example 12
+Text 1: The Dude Is Pissed. Unfortunately, We Can All Relate To The Reason Why.
+Text 2: The Dude Is Furious. Unfortunately, We Can Relate To The Reason Why.
+Winner: Text 2
+
+Example 13
+Text 1: That Girl From The Hunger Games Has A Great Message For Young Girls
+Text 2: See That Girl From The Hunger Games Respond To A Poignant Question
+Winner: Text 2
+
+Example 14
+Text 1: A Reporter Tried To Box Her In, So She Took Everything He Threw At Her And Flipped It In His Face
+Text 2: A Moment On TV Just Earned A Standing Slow Clap Round Of Applause
+Winner: Text 1
+
+Example 15
+Text 1: If You're Wondering What Life Is Like For Transgender Women, You're In The Right Place
+Text 2: A Few Things You Want To Know About Being Transgender But Were Afraid To Ask
+Winner: Text 2
+
+Example 16
+Text 1: After Black Friday And Cyber Monday, Here's A Selfless Day You Could Add To Your Week
+Text 2: Something Better For The World Than A Black Friday Flat Screen TV For $299
+Winner: Text 2
+
+Example 17
+Text 1: Here Is How One Artist Captured The Fragility Of An Abusive Relationship
+Text 2: An Artist Beautifully Captures The Tragic Stories Of Two Women In Love
+Winner: Text 1
+
+Example 18
+Text 1: Never Before Has Seeing A Photograph Implied So Much About Your Existence
+Text 2: The Single Most Mind-Altering Photograph Humanity Has Ever Taken
+Winner: Text 2
+
+Example 19
+Text 1: A Look At Cyberbullying And Ten Steps On How To Make It Stop
+Text 2: WATCH: An Amazingly Simple Set Of Steps To Stop A Horrid Thing Happening To Kids
+Winner: Text 2
+
+Example 20
+Text 1: A Scientist Hacks His Own Brain To Help Him Solve Complex Problems
+Text 2: A Scientist Trains His Brain To Solve Ultra-Complex Problems
+Winner: Text 2
+
+Example 21
+Text 1: The Next Time You Feel Like Lending A Sympathetic Ear, Don’t. That Ear Is No Good.
+Text 2: How Are You Around People In Need? I Bet You’re Doing It Wrong.
+Winner: Text 2
+
+Example 22
+Text 1: Sex Abuse Survivor Creates Beautiful Explanation Of What Happens Afterward
+Text 2: I Didn’t Know This About Monsters. In Fact, I Bet Most People Don’t.
+Winner: Text 1
+
+Example 23
+Text 1: Try Walking Around In New York Or San Francisco In One Of These Hats And See What Happens
+Text 2: I Dare You To Walk Around In One Of These Hats. Let's See What Happens.
+Winner: Text 2
+
+Example 24
+Text 1: He Starts With 17 Lego Pieces And Ends Up With 6. The Reason Why Involves All Of Us.
+Text 2: Why Are Only 6 Lego Pieces Left In His Version Of The Future?
+Winner: Text 1
+
+Example 25
+Text 1: She's Worked 10 Years At McDonald's. She Asked A Simple Question Of Its President. Then Cops Came.
+Text 2: What It Means To Speak Truth To Power, And Go To Jail For Doing It
+Winner: Text 1
+
+Example 26
+Text 1: Congress Should Start Listening To The People. And By The Looks Of Things, The People Are Mad.
+Text 2: A Television Journalist Loses His Cool And Confronts Someone Responsible For The Shutdown
+Winner: Text 2
+
+Example 27
+Text 1: How The Power Struggle That Cindy Crawford Watched Between Her Mother And Father Shaped Who She Is
+Text 2: For Many Divorced Women, Having To Deal With This Every Week Is Simply What Life Is
+Winner: Text 2
+
+Example 28
+Text 1: You Know How You’re Supposed To Always Want To Be Younger? Well, Screw That.
+Text 2: You Know How You’re Supposed To Always Want To Be Younger? These Women Say: Screw That.
+Winner: Text 2
+
+Example 29
+Text 1: I Waited A While To Make Sure That This Is THE Best Nelson Mandela Tribute
+Text 2: If You Find Yourself Missing Nelson Mandela, Just Press Play
+Winner: Text 1
+
+Example 30
+Text 1: Wait A Minute, This Makes No Sense. Why Can’t These Two Students Be Treated Equal?
+Text 2: These Kids Are Willing To Do The Work. Why Won’t The System Give Them The Credit?
+Winner: Text 1
+
+Example 31
+Text 1: A Glaring Example Of What Goes Wrong When We Enforce Zero-Tolerance Policies
+Text 2: After Watching This, I'm Really Glad None Of The Mistakes I Made Were In Front Of The Wrong Person
+Winner: Text 1
+
+Example 32
+Text 1: Doctors Told Sam He Had Until He Was 13. He Just Turned 13. Here’s How's He's Fighting.
+Text 2: Doctors Told Sam He Had Until He Was 13. He Just Turned 13. Here’s How's He's Fighting.
+Winner: Text 1
+
+Example 33
+Text 1: With The Bar Set This High, We Have A Lot Of Living To Do
+Text 2: Beautiful Advice On How To Live From Nelson Mandela
+Winner: Text 2
+
+Example 34
+Text 1: Seeing It Played Out In A Movie Setting Is Scary – But Knowing It's A True Story Is Even Scarier
+Text 2: I'd Much Rather This Just Sounded Like A Far Fetched Movie Plot And Not Like Real Life
+Winner: Text 1
+
+Example 35
+Text 1: Just Because These People Came To The U.S. For Work Doesn't Mean They Don't Deserve To Be Human
+Text 2: The Shocking Reality Of What Is 'Hidden In The Harvest
+Winner: Text 2
+
+Example 36
+Text 1: She Took A Test On Live TV Hoping That It Would Save A Life. She Never Thought It Would Be Her Own.
+Text 2: She Woke Up One Day For A Cancer Test On National TV. Turns Out It Was A Good Morning To Take It.
+Winner: Text 1
+
+Example 37
+Text 1: The Kind Of Prison You Really, Really, Really Don’t Want To Go To
+Text 2: The Kind Of Prison You Really, Super, Especially Don’t Want To Go To
+Winner: Text 1
+
+Example 38
+Text 1: The Amazing Number Of People Who Touch Your Food Before It Hits The Table
+Text 2: Where Does Your Food Come From?
+Winner: Text 1
+
+Example 39
+Text 1: A Neo-Nazi Walked Into A Jewish Man's Antique Store. Can You Guess What Happened Next?
+Text 2: Why Was A Guy With A Swastika Tattooed On His Neck Hired By A Jewish Shop Owner?
+Winner: Text 1
+
+Example 40
+Text 1: I'd Compare It To A 13 Year-Long Reality Show. But This Is Actually, You Know, Real. And Very Good.
+Text 2: For 13 Years These Boys' Lives Were Filmed. The Result Is Better Than Any Reality Show I've Seen.
+Winner: Text 2
+
+Output format: return ONLY a JSON array of exactly 8 objects with keys "id" (h1..h8), "statement" (one sentence stating a testable claim), and "code".
+"code" is Python source that defines exactly one function `def score(text):` returning a float. Rules for the code:
+- Allowed imports: re, math, string, collections only. No other imports, no file, network or system access, no eval/exec/open/__import__.
+- Deterministic, fast (under 10 ms on a 200-word text), and label-free: never hard-code example texts from the data.
+- score(text) takes ONE text string and returns a float; do not assume access to the other text in a pair.
+- Make the 8 hypotheses meaningfully different from each other.

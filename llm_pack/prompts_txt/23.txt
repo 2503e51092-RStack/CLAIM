@@ -1,0 +1,212 @@
+TASK: Each example is a pair of online news headlines. The label says which headline received more clicks. score(text) must be HIGHER for the headline predicted to get MORE CLICKS.
+
+INSTRUCTION: Below are labelled training examples. Propose hypotheses using BOTH the examples and findings you know from published research (psychology, linguistics, marketing, communication, NLP); say in the statement, in general terms, which kind of finding supports it. Do not give citations.
+
+TRAINING EXAMPLES (40):
+
+Example 1
+Text 1: A Little Girls Last Wish Is A Reminder For Us To Live Life To It's Fullest (And Pinkest)
+Text 2: A Girl Had One Last Wish For Someone To Paint $500,000 Hot Pink For Her. So Someone Did.
+Winner: Text 2
+
+Example 2
+Text 1: $36 Might Not Sound Like Much To You. To Them, It's Everything.
+Text 2: You Might As Well Just Tell Them To Go Eat Dirt
+Winner: Text 2
+
+Example 3
+Text 1: Ashton Kutcher Learned An Amazing Thing In An Hour. So Are Millions Of Kids. In Fact, You Can Too.
+Text 2: How Millions Of Students Are Learning A Crucial Skill That Most Schools Don't Teach
+Winner: Text 2
+
+Example 4
+Text 1: The Dude Is Pissed. Unfortunately, We Can All Relate To The Reason Why.
+Text 2: The Dude Is Furious. Unfortunately, We Can Relate To The Reason Why.
+Winner: Text 2
+
+Example 5
+Text 1: If You're Wondering What Life Is Like For Transgender Women, You're In The Right Place
+Text 2: A Few Things You Want To Know About Being Transgender But Were Afraid To Ask
+Winner: Text 2
+
+Example 6
+Text 1: MUST WATCH: It's Called The Miracle Of Life But For Some It Is More Like An Inescapable Curse.
+Text 2: Some Call It The Miracle Of Life. They Call It An Inescapable Curse.
+Winner: Text 2
+
+Example 7
+Text 1: Hit Singles Aren't Just About Money And Women. This Is About Women Not Being Allowed To Drive.
+Text 2: A Song About Not Letting Women Drive Cars Just Became A Hit Single
+Winner: Text 2
+
+Example 8
+Text 1: A Reporter Tried To Box Her In, So She Took Everything He Threw At Her And Flipped It In His Face
+Text 2: A Sexist Reporter Tried To Box Her In, But She Took Everything And Threw It Right Back In His Face
+Winner: Text 2
+
+Example 9
+Text 1: Hey, Congress! I Think You Could Learn A Thing Or Two Watching These Teachers Solve Problems
+Text 2: Congress: I Think You Could Learn A Thing Or Two Watching These Teachers Solve Some Big Ass Problems
+Winner: Text 2
+
+Example 10
+Text 1: A 15 Year Old With A Huge Brain And An Even Bigger Heart Blows MIT Away
+Text 2: This 15 Year Old's Inventions Are Impressive. What He Wants To Do With Them? Brilliant.
+Winner: Text 1
+
+Example 11
+Text 1: Didn't Expect Such An Eloquent Discussion From A Comedian's Standup Routine
+Text 2: The Last Subject I'd Expect To Hear About From A Standup Routine
+Winner: Text 1
+
+Example 12
+Text 1: A Hollywood Director Attacks Feminists In Front Of Some Feminists And Gets Applause From Feminists
+Text 2: When Is Taliban Better Than Feminist? Bear With Him, He’s About To Make A *Phenomenal* Point.
+Winner: Text 1
+
+Example 13
+Text 1: Not An Exaggeration: This Video Can Actually Help You Save Someone Having A Stroke
+Text 2: So What If It's Not Inspiring Or Amazing Or Even Interesting? You NEED To Know The Signs Of Stroke
+Winner: Text 1
+
+Example 14
+Text 1: Like The End Of A Romantic Comedy Where The Music Swells And Our Two Lovers Vow To Stay Together...
+Text 2: The Kind Of Love That Makes You Want To Invite All Your Friends And Relatives Over To Watch
+Winner: Text 2
+
+Example 15
+Text 1: How The Government Is Playing Hide And Go Seek With A Woman's Choice
+Text 2: Why The War On Women May Never End
+Winner: Text 2
+
+Example 16
+Text 1: Some Creepy Dudes Said Some Creepy Things To This Scientist. So She Is Calling In A Favor From Us.
+Text 2: Some Creepy Dudes Said Some Creepy Things To This Reporter. So She Is Calling Them Out In Public.
+Winner: Text 2
+
+Example 17
+Text 1: An Incredibly Disturbing Look At How A Group Of Religious People Are Spreading Homophobia In Uganda
+Text 2: An Incredibly Disturbing Look At How Religious Missionaries Are Spreading Homophobia In Uganda
+Winner: Text 2
+
+Example 18
+Text 1: If You Clutch Your Pearls In Fear Of What Kids Are Learning On The Internet, Fret A Little Less
+Text 2: Just A Great TEDx Talk: ‘The Internet Was My Feminist Mystique
+Winner: Text 1
+
+Example 19
+Text 1: WAIT! Listen To This Harvard Professor Talk About Money And Happiness Before Shopping On Friday.
+Text 2: WAIT! Listen To This Guy's Talk On Spending Money And Happiness Before Going Out Shopping On Friday.
+Winner: Text 1
+
+Example 20
+Text 1: I Was As Shocked As That Cute Little Boy At The Crazy Direction This Ad Took At The End
+Text 2: Young Teen Trains Hard. Little Brother In Danger. Where's The Right Hook?
+Winner: Text 1
+
+Example 21
+Text 1: Feeling Like A God? You Might Have Just Invented A Nuclear Bomb.
+Text 2: When The First Nuclear Bomb Went Off, The Inventor Had An Eerie Thought About God
+Winner: Text 2
+
+Example 22
+Text 1: What They're Doing To Kids In Pennsylvania Is Dooming Them To Fail
+Text 2: Coming Soon To Schools Near You?
+Winner: Text 1
+
+Example 23
+Text 1: Leave It To A Religious Leader (Yup!) To Make A Totally Perfect Argument For LGBT Rights
+Text 2: Leave It To An Archbishop (Yup!) To Throw Down Some Real Talk About LGBT Rights
+Winner: Text 1
+
+Example 24
+Text 1: I'm Willing To Bet That You've Never Thought To Fight Homophobia Like These Guys Decided To
+Text 2: I'm Willing To Bet That You've Never Thought To Fight Homophobia Like These Heartthrobs Decided To
+Winner: Text 1
+
+Example 25
+Text 1: They Say God Loves Uganda, But It Seems He Also Hates Gay People There Too
+Text 2: An Incredibly Disturbing Look At How White Missionaries Are Spreading Homophobia In Uganda
+Winner: Text 2
+
+Example 26
+Text 1: The Amazing Number Of People Who Touch Your Food Before It Hits The Table
+Text 2: Where Does Your Food Come From?
+Winner: Text 1
+
+Example 27
+Text 1: This Video Goes From Ordinary To Breathlessly Disturbing At 30 Seconds
+Text 2: This Video Goes From Ordinary To Viscerally Disturbing At 30 Seconds
+Winner: Text 1
+
+Example 28
+Text 1: Is A Moment Of Silence Going To Solve Gun Violence?
+Text 2: Sometimes, Silence Is A Good Thing. Here, It's Most Definitely Not.
+Winner: Text 2
+
+Example 29
+Text 1: This Is Reality For Many Americans When It Comes to Anwering One Question
+Text 2: Food Stamps Have Been Cut By 5 Million. Think That Will Affect The Next Election?
+Winner: Text 1
+
+Example 30
+Text 1: Something Truly Insane Just Happened In Congress, And You Probably Haven't Heard A Word About It
+Text 2: Something Insane Just Happened In Congress, And You Probably Haven't Heard A Word About It
+Winner: Text 1
+
+Example 31
+Text 1: Congress Should Start Listening To The People. And By The Looks Of Things, The People Are Mad.
+Text 2: A Television Journalist Loses His Cool And Confronts Someone Responsible For The Shutdown
+Winner: Text 2
+
+Example 32
+Text 1: How Hallway Width Is A Sworn Enemy Of The Fallopian Tube
+Text 2: Why The War On Women Is Like All The Other American Wars That Never Seem To End
+Winner: Text 2
+
+Example 33
+Text 1: See Why Everything That Society Tells Us About Women And Age Is A Stupid Lie
+Text 2: Women Who Love Being 39 And 47 Years Old? They’re Real, And They’re Spectacular.
+Winner: Text 1
+
+Example 34
+Text 1: WAIT! Listen To This Guy Talk About Spending Money And Happiness Before Going Out Shopping On Friday
+Text 2: Hear This Harvard Guy Talk About Spending Money And Happiness Before Going Out Shopping On Friday
+Winner: Text 2
+
+Example 35
+Text 1: A Gigantic Bully Tried To Mess With One Young Farmer, But She's Not Havin' It
+Text 2: Those Business-y Folk May Have Boatloads Of Cash, But These Farmers Have Tenacity. And Cute Animals.
+Winner: Text 1
+
+Example 36
+Text 1: Finally: A Story About Kids Who Are 'Different' That Doesn’t Involve Any Bullying
+Text 2: Finally: A Story About Kids Who Are "Different" That Doesn’t Involve Any Bullying
+Winner: Text 2
+
+Example 37
+Text 1: The Look On Stephen Fry's Face While Talking To An Ex-Gay Therapist Says It All
+Text 2: An Ex-Gay Therapist Gets His Just Desserts, Care Of Stephen Fry
+Winner: Text 1
+
+Example 38
+Text 1: Ever Hear About The Lady That Spilled Coffee On Herself And Got Mcdonalds To Pay Her $3 Million?
+Text 2: Seinfeld And Cartoons And Toby Keith Poked Fun At The Most Traumatic Thing To Happen To Her. Really.
+Winner: Text 1
+
+Example 39
+Text 1: He Died Too Young. So All His Friends Got Together To Make Sure Future Generations Don't.
+Text 2: A Kid Looked Death Right In The Eye And Smiled Warmly. 5000 People Picked Up Where He Left Off.
+Winner: Text 1
+
+Example 40
+Text 1: What You Never Thought You'd Hear On Sesame Street
+Text 2: Bill Clinton And A Muppet Get Real On Sesame Street
+Winner: Text 1
+
+Output format: return ONLY a JSON array of exactly 8 objects with keys "id" (h1..h8), "statement" (one sentence stating a testable claim), and "code".
+"code" is Python source that defines exactly one function `def score(text):` returning a float. Rules for the code:
+- Allowed imports: re, math, string, collections only. No other imports, no file, network or system access, no eval/exec/open/__import__.
+- Deterministic, fast (under 10 ms on a 200-word text), and label-free: never hard-code example texts from the data.
+- score(text) takes ONE text string and returns a float; do not assume access to the other text in a pair.
+- Make the 8 hypotheses meaningfully different from each other.

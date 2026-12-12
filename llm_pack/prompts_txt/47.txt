@@ -1,0 +1,172 @@
+TASK: Each example is a hotel review text, either truthful or deceptive (written to deceive). score(text) must be HIGHER for reviews predicted to be DECEPTIVE.
+
+INSTRUCTION: Below are labelled training examples. Propose hypotheses using BOTH the examples and findings you know from published research (psychology, linguistics, marketing, communication, NLP); say in the statement, in general terms, which kind of finding supports it. Do not give citations.
+
+TRAINING EXAMPLES (40):
+
+Example 1
+Text: My wife and I stayed at the Ambassador East Hotel for the first 3 days of our honeymoon in mid-October. We decided to split our honeymoon up and stay in two different hotels so that we could experience different aspects and areas of Chicago in a week. I'll start out by saying tha
+Label: truthful
+
+Example 2
+Text: Stayed 5 nights at this great hotel. Updated rooms. Clean. Used Tim to book theater and dinning reservations. Provided excellent service. Close to subway, shopping and dinning. Excellent value. Free wireless internet and access to nearby health club very nice perks. Highly recomm
+Label: truthful
+
+Example 3
+Text: This hotel was magnificent! Not only was it a mini palace, but the staff was polite, helpful, and professional. In an e-mail I received before we left for Chicago, the concierge, Les, offered to get us tickets, directions, reservations to anything we'd like to see/do. He also got
+Label: truthful
+
+Example 4
+Text: My wife and I stayed here in the middle of February 2005. We took the (EL) subway to the hotel from O'Hare. It was very convenient. The lobby was nice and the room was clean and comfortable. I've stayed in many a hotel room, this bed was the most comfortable I've ever slept in. T
+Label: truthful
+
+Example 5
+Text: Attended a wedding in Chicago; Sofitel is new, humming, very very modern (W hotel style - minimalist) and a great location. However, I miss the basics of a less trendy hotel. We checked in at 7 PM and our room wasn't ready - when they gave me a key the maid was still in the room 
+Label: truthful
+
+Example 6
+Text: I stayed at the Palmer House for @ $150/night on a corporate rate. The bed was excellent, the linens/towels were top of the line. I did not find my room shabby, as other reviewers noted. The Palmer House is over 130 years old. Rooms have older woodwork and classic furniture; I th
+Label: truthful
+
+Example 7
+Text: First let me say, the front office people at Hotel Monaco are wonderful and the location of the hotel was just what I'd hoped. There are some other problems; the furnishings are quite rundown, and housekeeping wasn't very helpful. We booked a suite and the sofa bed, chair and cof
+Label: truthful
+
+Example 8
+Text: We were encouraged to stay at the Affinia as part of a group in town for a Chicago wedding. We booked our rooms 6 months in advance, with the promise of a brand-new, full service hotel in a great locaiton in Chicago. The lobby was non-existant (under construction). The front desk
+Label: truthful
+
+Example 9
+Text: Stayed at the Talbott for over a week and enjoyed our stay. Room was a little noisy as we were next to the lift, but everything else made up for that. Positives: Bed was very comfortable, great to have real shower, free internet, gym usage, staff (all friendly) and location. Nega
+Label: truthful
+
+Example 10
+Text: I would like to add a comment, maybe this will help others when choosing for a wedding destination. My daughter was married in May of 2010 and we decided to have the special event at the Sofitel Water Tower; we were amazed. She always wanted a ballroom type of wedding, and Sofite
+Label: deceptive
+
+Example 11
+Text: My husband and I had a wonderful time at Swissotel Chicago, when my husband went for a trade fair. We got a classic double room for two nights and it was definitely worth the money. Clean and comfortable, chic and new fixtures. The view of the pier was magnificent. Staff were mos
+Label: deceptive
+
+Example 12
+Text: This was a great hotel, one of the nicest that we have stayed in a long time. My wife was absolutely thrilled with the staff and we couldn't believe the KimptonKids program at the site. We will be back next time we stop in town. We cannot think of a better place to stay.
+Label: deceptive
+
+Example 13
+Text: I truly enjoyed my stay at the Omni Chicago Hotel. We stayed in a suite, which was clean and extremely nice, at a very reasonable rate. My husband and I spent quite a bit of time in the indoor pool, but personally I preferred laying out on the sundeck. Service was excellent; they
+Label: deceptive
+
+Example 14
+Text: Striking architecture is only the beginning of what can only be described as one of the best hotel experiences of my professional life. The attention to detail in the room and the bathroom is remarkable and the bed is the best night's sleep I've ever experienced in a hotel. Gorge
+Label: truthful
+
+Example 15
+Text: I booked a room at the Hyatt through Priceline and was able to get a rate of $45/night! Can't go wrong with that! The rooms are nice, spacious, clean and contain all the amenties a traveler would need. I have to say that I have fallen in love with the Hyatt chain due to their cus
+Label: truthful
+
+Example 16
+Text: Stayed in a Junior Suite which was beautiful and spacious. It had the largest flat screen tv I have ever seen in a hotel (great excuse to catch up on some movies) The breakfast buffet was great and was served in the hotels huge atrium which was nice. The service was top notch. St
+Label: truthful
+
+Example 17
+Text: We booked at another hotel a block away and spent a unhappy night. We walked over to the Talbott and the courtiest staff showed us a room and we booked the rest of our stay. The room was very attractive and well furnished with double sinks in the bathroom. The tub is large and th
+Label: truthful
+
+Example 18
+Text: The Amalfi Hotel in Chicago is a wonderful hotel. I had the opportunity to stay there on business and wished I could have stayed for longer. The staff is so nice and helpful. They really treat you like a VIP and are there to help with any questions you might have. The rooms are s
+Label: deceptive
+
+Example 19
+Text: My husband and I arrived for a 3 night stay for our 10th wedding anniversary. We had booked an Executive Guest room, upon arrival we were informed that they would be upgrading us to a beautiful Junior Suite. This was just a wonderful unexpected plus to our beautifully planned wee
+Label: deceptive
+
+Example 20
+Text: The Palmer House Hlton Hotel has to be the nicest hotel I have stayed at in Chicago. I went to Chicago on a business trip for a meeting. When I arrived once I walked in, the lobby was beautiful, I couldn't hardly wait to see my room. The rooms were just as nice, the bathroom was 
+Label: deceptive
+
+Example 21
+Text: We stayed at the Fairmont two Saturday's in a row, and both stays were disappointing. We had to call the hotel prior to each stay and both times it took the hotel 30-40 minutes to answer their phone. For the price, we expected nicer decor (it looked cheaply done); more comfortabl
+Label: truthful
+
+Example 22
+Text: The Ambassador East Hotel is a business that certainly strives to keep its customers satisfied. Upon my entrance at the Ambassador East, I was greeted warmly. The staff was incredibly pleasant, and the accommodations were top-knotch. The food served at the award-winning "Pump Roo
+Label: deceptive
+
+Example 23
+Text: My wife and I booked a room at the Hilton Chicago three weekends ago, as this is a downtown hotel and a well known brand we knew we were going to have to pay a little more but for that additional price we were expecting to get a quality hotel. We were expecting some minutia of lu
+Label: deceptive
+
+Example 24
+Text: This is a review of a first class hotel the InterContinental Chicago. It's located on Chicago's famous magnificent mile near restaurants, shopping, entertainment, and historic landmarks. The service at the hotel is first class and the accommodations are unbeatable. The hotel also
+Label: deceptive
+
+Example 25
+Text: I stayed in this hotel during a business trip, and while conducting a business meeting in the hotel bar, a customer grabbed all of the cash out of my wallet. Security was informed, but I was told that I had to wait to talk to them. After about twenty minutes of waiting I was info
+Label: truthful
+
+Example 26
+Text: First let me say wonderful!! My wife and i were refered this Hotel by a friend. After traveling to Chicago many time we have had many experiences good and bad with different hotels. We were amazed with the Knickerbocker, we felt like royalty from our first step on the property. E
+Label: deceptive
+
+Example 27
+Text: I had originally chosen the Conrad Chicago Hotel for its location near shopping centers that were within walking distance. However, I later learned that I had made a poor choice. Upon arrival, the lobby seemed nice and we checked in with the clerk. Although, when we reached out h
+Label: deceptive
+
+Example 28
+Text: We travel to Chicago regularly and have always wanted to stay at the Hilton Chicago. We booked a PriceLine room on the weekend of the half marathon. The place was busy, but the staff certainly found time for each individual guest. The room was nice and just what we expected. The 
+Label: truthful
+
+Example 29
+Text: I stayed at the the Conrad Chicago Hotel last winter with my family and I couldn't be happier with are choice. The staff was very polite and helpfull and the rooms were very comfortable and felt like home. I loved the area of chicago the hotel was in there wasnt alot of crim arou
+Label: deceptive
+
+Example 30
+Text: The Palmer House Hilton hotel has it all for the business and leisure traveler out there! I stayed at this hotel on business and all I can say is WOW!!! One of the main things that I liked about the hotel was the indoor pool! I loved being able to go swimming even though it was D
+Label: deceptive
+
+Example 31
+Text: Under the gloss of a nice building, friendly staff, and a wild set of items in the minibar, this is somewhat below-average hotel. In particular, the bed and chairs were some of the least comfortable I ever encountered. After two nights, my wife and I were practically cripped by b
+Label: truthful
+
+Example 32
+Text: I have never experienced terrible service like this especially at such a highly rated hotel. I had booked the hotel room for my parents for their anniversary weekend and stopped by earlier in the week to have the charge for the room put on my card as a gift. When my parents arriv
+Label: truthful
+
+Example 33
+Text: After booking a room over two months in advance at the Hotel Sofitel Chicago Watertower and confirming my reservation twice, I arrived to find that the front desk staff had 'no record' of my reservation and that the only rooms available were much more expensive than the room that
+Label: deceptive
+
+Example 34
+Text: in the windy city ,this is a very good place.amazing rooms and service.everything is a walking distance .An absolute must for business trio as ease with which you can conduct and schedule meetings here is unbeatable. Good decor and impishly modern
+Label: truthful
+
+Example 35
+Text: I enjoyed my stay at the Ambassador East Hotel in Chicago. The staff was friendly and helpful from the time I checked in all the way through checkout. The hotel was very clean and well maintained. The beds were very comfortable! The hotel restaurant/lounge was very cozy and a nic
+Label: deceptive
+
+Example 36
+Text: I've stayed at the Allegro a couple of times. Like the other Kimpton properties, it's a classic old hotel that's been beautifully updated. I found the staff to be cordial, and I really like their corporate culture. They're pet-friendly (although I wasn't travelling with the dog),
+Label: truthful
+
+Example 37
+Text: Having traveled to Chicago on business once before, I was looking forward to spending some vacation time in the city and wanted to have the best accommodations for my trip. After some research, I decided that the Palmer House Hilton sounded like the perfect place to stay. And, in
+Label: deceptive
+
+Example 38
+Text: I just spent the weekend here with my wife, and she loved it as much as I do. I was here several weeks ago for a work trip booked by the company to show our staff off to some big clients, so I didn't have any choice. But when my wife said she wanted to come to Chicago, I knew thi
+Label: deceptive
+
+Example 39
+Text: Beautiful hotel in chicago. I visited this hotel on my honeymoon with my wife. They are pet friendly and even provide in room spa services. I would recommend hotel monaco if you are looking to stay in a luxury hotel in chicago.
+Label: deceptive
+
+Example 40
+Text: Whatever you do, do NOT stay at the Homewood Suites in downtown Chicago. I made that mistake, and it was terrible! The bed linens were obviously not clean - there was even a stain on the comforter - and the housekeeping staff there absolutely did not care about doing a good job. 
+Label: deceptive
+
+Output format: return ONLY a JSON array of exactly 8 objects with keys "id" (h1..h8), "statement" (one sentence stating a testable claim), and "code".
+"code" is Python source that defines exactly one function `def score(text):` returning a float. Rules for the code:
+- Allowed imports: re, math, string, collections only. No other imports, no file, network or system access, no eval/exec/open/__import__.
+- Deterministic, fast (under 10 ms on a 200-word text), and label-free: never hard-code example texts from the data.
+- score(text) takes ONE text string and returns a float; do not assume access to the other text in a pair.
+- Make the 8 hypotheses meaningfully different from each other.

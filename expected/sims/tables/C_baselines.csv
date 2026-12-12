@@ -1,0 +1,28 @@
+world,method,FWER,false_claims_per_rep,power_per_signal,mean_FDP
+W1 all null (p=0.50),"sign test vs 0.50, uncorrected",0.42415,0.53995,,
+W1 all null (p=0.50),"exact vs 0.55, uncorrected",0.01015,0.0102,,
+W1 all null (p=0.50),"exact vs 0.55, Bonferroni",0.00015,0.00015,,
+W1 all null (p=0.50),"exact vs 0.55, Holm",0.00015,0.00015,,
+W1 all null (p=0.50),"exact vs 0.55, BH (FDR)",0.00015,0.00015,,
+W1 all null (p=0.50),"bootstrap 95% LB > 0.55, uncorrected",0.0162,0.01625,,
+W1 all null (p=0.50),CLAIM cal gate only,0.0014,0.0014,,
+W1 all null (p=0.50),CLAIM in-domain (cal+test),0.0,0.0,,
+W1 all null (p=0.50),CLAIM cross-domain (cal+test+OOD),0.0,0.0,,
+W2 all sub-threshold (p=0.53),"sign test vs 0.50, uncorrected",0.9347,2.4905,,
+W2 all sub-threshold (p=0.53),"exact vs 0.55, uncorrected",0.12395,0.13165,,
+W2 all sub-threshold (p=0.53),"exact vs 0.55, Bonferroni",0.0058,0.00585,,
+W2 all sub-threshold (p=0.53),"exact vs 0.55, Holm",0.0058,0.00585,,
+W2 all sub-threshold (p=0.53),"exact vs 0.55, BH (FDR)",0.0059,0.00605,,
+W2 all sub-threshold (p=0.53),"bootstrap 95% LB > 0.55, uncorrected",0.17485,0.19175,,
+W2 all sub-threshold (p=0.53),CLAIM cal gate only,0.01125,0.0113,,
+W2 all sub-threshold (p=0.53),CLAIM in-domain (cal+test),0.0001,0.0001,,
+W2 all sub-threshold (p=0.53),CLAIM cross-domain (cal+test+OOD),0.0,0.0,,
+"W3 mixed: 2 signals 0.68, 6 at 0.50, 6 at 0.53","sign test vs 0.50, uncorrected",0.75565,1.28865,0.999675,0.32929142857142857
+"W3 mixed: 2 signals 0.68, 6 at 0.50, 6 at 0.53","exact vs 0.55, uncorrected",0.06015,0.0615,0.9777,0.020733333333333333
+"W3 mixed: 2 signals 0.68, 6 at 0.50, 6 at 0.53","exact vs 0.55, Bonferroni",0.00235,0.00235,0.83905,0.0009583333333333332
+"W3 mixed: 2 signals 0.68, 6 at 0.50, 6 at 0.53","exact vs 0.55, Holm",0.00345,0.00345,0.83915,0.0012916666666666667
+"W3 mixed: 2 signals 0.68, 6 at 0.50, 6 at 0.53","exact vs 0.55, BH (FDR)",0.01135,0.01145,0.895675,0.0040416666666666665
+"W3 mixed: 2 signals 0.68, 6 at 0.50, 6 at 0.53","bootstrap 95% LB > 0.55, uncorrected",0.08645,0.0896,0.9844,0.029826666666666665
+"W3 mixed: 2 signals 0.68, 6 at 0.50, 6 at 0.53",CLAIM cal gate only,0.00525,0.0053,0.4653,0.0030833333333333333
+"W3 mixed: 2 signals 0.68, 6 at 0.50, 6 at 0.53",CLAIM in-domain (cal+test),0.0,0.0,0.214225,0.0
+"W3 mixed: 2 signals 0.68, 6 at 0.50, 6 at 0.53",CLAIM cross-domain (cal+test+OOD),0.0,0.0,0.17055,0.0

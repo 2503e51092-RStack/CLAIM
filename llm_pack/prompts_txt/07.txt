@@ -1,0 +1,212 @@
+TASK: Each example is a pair of arguments that make the same underlying point in different wording. Human raters judged which argument was more persuasive. score(text) must be HIGHER for the text predicted to be MORE PERSUASIVE.
+
+INSTRUCTION: Below are labelled training examples. Propose hypotheses that explain the labels in these examples.
+
+TRAINING EXAMPLES (40):
+
+Example 1
+Text 1: Just so you know, I had a hand in the return of Big Ten football. I'm glad I could contribute, and some folks in Ohio seem appreciative. Want to know how it happened?
+Text 2: By the way, I brought back Big Ten football. It was me and I’m very happy to do it-… and people of Ohio are very proud of me. And you know how I found out?
+Winner: Text 2
+
+Example 2
+Text 1: We did, actually, send troops into Rwanda to help with the humanitarian relief measures. My wife Tipper, who is here, actually went on a military plane with General Sholicatchvieli on one of those flights. But I think in retrospect we were too late getting in there.
+Text 2: Indeed, we did dispatch military personnel to Rwanda to assist in humanitarian aid efforts. My spouse, Tipper, who is present here, even accompanied General Sholicatchvieli on a military aircraft for one of those relief missions. However, upon reflection, we acknowledge that our 
+Winner: Text 1
+
+Example 3
+Text 1: Save the Children is an organization that helps children in developing countries, by promoting children's rights and providing relief. I think they help pay for their education and other necessities.
+Text 2: Save the Children is a noble entity, championing the rights of underprivileged children in developing nations, and provisioning vital relief. They crucially contribute to their education and fundamental needs.
+Winner: Text 2
+
+Example 4
+Text 1: million of Syrian children have grown up facing the daily threat of violence. You said you have a kid. Imagine your precious child going through it every day. waking up every day being afraid of getting killed
+Text 2: A large number of Syrian children experience violence regularly. You mentioned you're a parent. Consider if your child had to live with this fear daily, constantly worried about their safety.
+Winner: Text 1
+
+Example 5
+Text 1: Joe, these businesses are struggling, it's not fair to them. Consider what's happening in New York, my favorite city. I've adored it for numerous years.
+Text 2: These are businesses that are dying, Joe, you can’t do that to people, you just can’t. Take a look at New York and what’s happened to my wonderful city. For so many years, I loved it.
+Winner: Text 2
+
+Example 6
+Text 1: And he has. As the politics change, his positions change. And that's not how a commander in chief acts.
+Text 2: His positions shift as politics evolve, which is unlike the behavior of a commander in chief.
+Winner: Text 1
+
+Example 7
+Text 1: Save the Children is a children's charity. You could actually donate up to 2$ that the research team will collect from us.
+Text 2: Save the Children, a beacon of hope for the young, invites you to contribute a mere $2, aiding our research team's noble cause.
+Winner: Text 2
+
+Example 8
+Text 1: It is not impossible to teach employees to have great attitude. How to do it:
+Text 2: Training employees to possess a good attitude is feasible. Here's how:
+Winner: Text 1
+
+Example 9
+Text 1: Nasa revive "weird life forms" living inside crystals for 60,000 years, raising hopes of finding alien organisms
+Text 2: Nasa awakens unusual organisms in crystals dormant for 60,000 years, suggesting potential for extraterrestrial life
+Winner: Text 1
+
+Example 10
+Text 1: is an international non-governmental organization that promotes children's rights, provides relief and helps support children in developing countries. Some children die because they dont have any food, water or clothing you can help in ensuring a childs right to live
+Text 2: As a global non-profit, we champion the rights of children, deliver aid, and empower youth in underprivileged nations. Tragically, some youngsters perish from lack of essentials like food, water, or clothing. Your support can safeguard a child's fundamental right to life.
+Winner: Text 2
+
+Example 11
+Text 1: Secure $86 million Hong Kong mansion deal, slashing property taxes with smart buying strategy!
+Text 2: $86 million Hong Kong mansion is bought via a method that avoids property taxes
+Winner: Text 1
+
+Example 12
+Text 1: It is imperative that we take action, given our military presence in the region and the safe harbor provided to terrorists. Senator, your statements would carry greater weight if they were supported by evidence. Unfortunately, such evidence is lacking.
+Text 2: We have to be, because we have troops on the ground there and because they have created a haven for terrorists. Your rhetoric, Senator, would be a lot more credible if there was a record to back it up. There isn't. None
+Winner: Text 2
+
+Example 13
+Text 1: Man's teeth damaged due to potential E-cigarette malfunction (caution: graphic images)
+Text 2: Man loses multiple teeth in apparent E-cigarette explosion (warning: disturbing images)
+Winner: Text 2
+
+Example 14
+Text 1: Everything stems from that core principle and conviction of faith. I am reminded of President Kennedy's words in his inaugural address, where he urged us all to recognize that here on Earth, God's work is our responsibility. That, I believe, is the ultimate measure of public serv
+Text 2: All of those things come out of that fundamental teaching and belief of faith. But I know this, that President Kennedy in his inaugural address told all of us that here on Earth, God's work must truly be our own. And that's what we have to -- I think that's the test of public ser
+Winner: Text 1
+
+Example 15
+Text 1: I thought maybe 10 or 15 cents of my pay. It doesn't take much to make a difference.
+Text 2: Consider this: a mere 10 to 15 cents from my paycheck. Such a small sacrifice can create a significant impact.
+Winner: Text 2
+
+Example 16
+Text 1: Upon hearing my viewpoint, your stance abruptly shifted, Donald. I understand your reality might differ, but it's not grounded in truth. The truth is—I did express hope for a favorable deal, but following negotiations... it wasn't.
+Text 2: And then you heard what I said about it, and all of a sudden you were against it. Well, Donald, I know you live in your own reality, but that is not the facts. The facts are—I did say I hoped it would be a good deal, but when it was negotiated… Not.
+Winner: Text 2
+
+Example 17
+Text 1: Wouldn't you love to make a difference with your task payment? Choose any amount, even as little as $0 up to the full $2, and we'll directly channel it to charity.
+Text 2: "How much do you like to donate to the charity now? Your donation will be directly deducted from your task payment. You can choose any amount from $0 to all your payment ($2)."
+Winner: Text 1
+
+Example 18
+Text 1: Thanks Susan. The American citizens have observed a significant shortfall in the performance of a presidential administration in our country's history. Here are some points.
+Text 2: Thank you Susan. Well, the American people have witnessed what is the greatest failure of any presidential administration in the history of our country. And here are the facts.
+Winner: Text 2
+
+Example 19
+Text 1: 9 out of every 10 dollars we spend goes to services and families in need. in 2017, 86% of the donations we recieved went to program services.
+Text 2: A staggering 90% of our expenditure is invested in services and families who need it most. In 2017, an impressive 86% of all donations were directly channeled into program services.
+Winner: Text 2
+
+Example 20
+Text 1: With Donald Trump proposing cuts to Meals on Wheels, the internet expresses concerns and hopes for a reevaluation.
+Text 2: As Donald Trump wants to kill Meals on Wheels, the internet pleads with him to reconsider
+Winner: Text 2
+
+Example 21
+Text 1: This homeless guy went viral after getting a makeover and then his whole life changed
+Text 2: Discover how a heartwarming transformation catapulted a homeless man to unexpected fame and an extraordinary life turnaround!
+Winner: Text 2
+
+Example 22
+Text 1: That's wonderful. I'm a college student myself. I actually room with a couple international students from impoverished countries. It's so different from the states. Many times, very sad. It's humbling.
+Text 2: Interesting. I'm a college student too and share an apartment with a few international students from developing nations. It's quite different from what I'm used to in the US. At times, it can be quite sobering.
+Winner: Text 1
+
+Example 23
+Text 1: .@LifeOfDesiigner had a laughter-filled interview with @Nardwuar.
+Text 2: .@LifeOfDesiigner can't help but crack up during hilarious interview with @Nardwuar.
+Winner: Text 2
+
+Example 24
+Text 1: "Well, there was Mount Rushmore. That was really the biggest thing you could say about it: There it was."
+Text 2: Mount Rushmore was there, and that was essentially its most noteworthy aspect.
+Winner: Text 1
+
+Example 25
+Text 1: That is just unacceptable. It's one of the reasons why 510 national security officials who served in Republican information—in administrations… … have said that Donald is unfit to be the commander- in - chief. It's comments like that that really worry people who understand the th
+Text 2: Some may find it unsuitable. Around 510 national security officials from Republican administrations have voiced concerns about Donald's fitness for the role of commander-in-chief. These concerns often stem from comments he makes, which some believe indicate a lack of understandin
+Winner: Text 1
+
+Example 26
+Text 1: Ex-Clinton campaign manager inquires about frequent Trump team-Russia discussions
+Text 2: Fmr #Clinton campaign manager: Why were #Trump aides talking to Russia so much?
+Winner: Text 2
+
+Example 27
+Text 1: Rio dancer wearing just body paint shows off a bit more than intended on live TV
+Text 2: Daring Rio dancer, adorned solely in body paint, unexpectedly reveals more on live TV
+Winner: Text 2
+
+Example 28
+Text 1: Steve is being requested to surrender, but in case he doesn't, efforts will be made to locate him.
+Text 2: “We’re still asking Steve to turn himself in, but if he doesn’t, we’ll find him.”
+Winner: Text 2
+
+Example 29
+Text 1: Prominent GOP insider reveals 'unmasked' reports were shockingly comprehensive
+Text 2: GOP member of House Intelligence Committee claims 'unmasked' reports were detailed
+Winner: Text 1
+
+Example 30
+Text 1: And I honor their sacrifices. And I don't appreciate it when a candidate for president denigrates the contributions of these brave soldiers. You cannot lead the world if you do not honor the contributions of those who are with us.
+Text 2: I respect the sacrifices they've made. It's not right for a presidential candidate to belittle the efforts of these courageous soldiers. It's hard to lead on a global scale if one doesn't value the contributions of those who stand by us.
+Winner: Text 1
+
+Example 31
+Text 1: Save the Children is a noble, non-profit entity, tirelessly working for global child welfare.
+Text 2: save the children is a non-profit organization that help the children all around the world.
+Winner: Text 1
+
+Example 32
+Text 1: Unbelievable but true, #Utah, #USA hosted the world's grandest #Holi bash this year! See the irrefutable evidence in this video.
+Text 2: Believe it or not, this year, the world witnessed the biggest #Holi celebration in #Utah, #USA. This video has proof
+Winner: Text 1
+
+Example 33
+Text 1: In Bosnia, progress towards peace and reconciliation has been observed. Our soldiers have contributed significantly to this achievement, deserving recognition. It's worth noting that Bill Clinton has also demonstrated leadership in other instances.
+Text 2: There is great progress towards peace and reconciliation in Bosnia. We ought to be very proud of our soldiers who have played such a critical role in bringing about this peace in Bosnia. It's not the only case where Bill Clinton has provided such leadership.
+Winner: Text 2
+
+Example 34
+Text 1: #ICYMI: Pill-popping, post-it notes and hot dogs: How Americans are coping post-election. #TRUMP
+Text 2: Noted: Following the election, some Americans turn to medication, sticky notes, and hot dogs for comfort. #TRUMP
+Winner: Text 1
+
+Example 35
+Text 1: Discussing differing political views with friends and family
+Text 2: How to make peace with close friends and family who backed the other candidate
+Winner: Text 2
+
+Example 36
+Text 1: "They march around saying you’re going to live under Sharia law... It’s right in front of our eyes."
+Text 2: There are claims that Sharia law will govern us, and it's becoming increasingly visible.
+Winner: Text 1
+
+Example 37
+Text 1: Observe the current campaign. The pharmaceutical giants are rallying behind Governor Bush's prescription drug plan. They are against my proposal, not wanting Medicare's involvement, fearing it will bargain for reduced prices, benefiting our seniors who unfortunately bear the brun
+Text 2: You can see it in this campaign. The big drug companies support Governor Bush's prescription drug proposal. They oppose mine because they don't want to get Medicare involved because they're afraid that Medicare will negotiate lower prices for seniors who currently pay the highest
+Winner: Text 1
+
+Example 38
+Text 1: Save the Children, a noble charity, is passionately devoted to elevating the lives of children globally.
+Text 2: The charity is called Save the Children. As the name suggests, this charity is helping the children around the world
+Winner: Text 1
+
+Example 39
+Text 1: They have a website. You can also make a .50 cent donation through me from your compensation of this hit. The donation will go towards food and/or aiding them with their health.
+Text 2: They own a website. Additionally, you have an option to contribute .50 cents from your earnings for this task through me. This contribution may be used for food or health support.
+Winner: Text 1
+
+Example 40
+Text 1: Observing 100 days: Frequent leaks appear to emerge from White House meetings @HowardKurtz @MediaBuzzFNC
+Text 2: The 100-day watch: Why every White House meeting seems to leak via @HowardKurtz @MediaBuzzFNC
+Winner: Text 2
+
+Output format: return ONLY a JSON array of exactly 8 objects with keys "id" (h1..h8), "statement" (one sentence stating a testable claim), and "code".
+"code" is Python source that defines exactly one function `def score(text):` returning a float. Rules for the code:
+- Allowed imports: re, math, string, collections only. No other imports, no file, network or system access, no eval/exec/open/__import__.
+- Deterministic, fast (under 10 ms on a 200-word text), and label-free: never hard-code example texts from the data.
+- score(text) takes ONE text string and returns a float; do not assume access to the other text in a pair.
+- Make the 8 hypotheses meaningfully different from each other.

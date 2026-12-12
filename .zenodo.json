@@ -1,0 +1,36 @@
+{
+  "title": "CLAIM v2.6.1: a pre-registered gate for defensible pairwise win-rate claims",
+  "upload_type": "software",
+  "version": "2.6.1",
+  "language": "eng",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Pasha, Mohammad",
+      "affiliation": "CSE Department, SR University, Ananthasagar, Warangal 506371, Telangana, India",
+      "orcid": "0000-0002-0596-1682"
+    },
+    {
+      "name": "Shaik, Mohammed Ali",
+      "affiliation": "School of Computer Science and Artificial Intelligence, SR University, Ananthasagar, Warangal 506371, Telangana, India",
+      "orcid": "0000-0002-5520-0830"
+    }
+  ],
+  "description": "<p>CLAIM certifies a pairwise win-rate claim only if a multiplicity-corrected exact binomial lower bound exceeds a pre-registered margin (win rate 0.55) on two locked splits, after confounder residualisation, label-free leakage filtering, a selection-bias guard and an out-of-distribution non-inferiority check. The package contains the frozen core (v2.6.1) with tests, a vectorised copy of the decision rule, a simulation study, a known-truth validation on HypoBench admission data, an audit of 768 LLM-generated executable hypotheses with the saved model outputs, pinned requirements, expected output tables and a one-command reproduction script (<code>reproduce.sh</code>), and a client-profile planner. HypoBench data are not included; the script downloads them at a pinned commit.</p>",
+  "keywords": [
+    "evaluation",
+    "statistical testing",
+    "hypothesis generation",
+    "LLM evaluation",
+    "pre-registration",
+    "reproducibility",
+    "multiple testing"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2504.11524",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

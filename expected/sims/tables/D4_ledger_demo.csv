@@ -1,0 +1,4 @@
+attempt,blocked_by_ledger
+re-split of same pool,True
+role rotation (swap cal/test),True
+subset of cal as new cal,True

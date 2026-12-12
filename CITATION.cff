@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "CLAIM: a pre-registered gate for defensible pairwise win-rate claims"
+version: "2.6.1"
+date-released: "2026-12-12"
+license: MIT
+authors:
+  - family-names: Pasha
+    given-names: Mohammad
+    email: mohd.pasha@outlook.com
+    affiliation: CSE Department, SR University, Ananthasagar, Warangal 506371, Telangana, India
+    orcid: https://orcid.org/0000-0002-0596-1682
+  - family-names: Shaik
+    given-names: Mohammed Ali
+    email: niharali@gmail.com
+    affiliation: School of Computer Science and Artificial Intelligence, SR University, Ananthasagar, Warangal 506371, Telangana, India
+    orcid: https://orcid.org/0000-0002-5520-0830
+repository-code: "https://github.com/2503e51092-RStack/CLAIM"
+keywords: ["evaluation", "statistical testing", "hypothesis generation", "pre-registration", "reproducibility"]
+# After the first Zenodo release, add:  doi: 10.5281/zenodo.XXXXXXX

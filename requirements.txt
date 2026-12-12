@@ -1,0 +1,7 @@
+# Pinned to the versions used for every result in the paper (Python 3.12.3).
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.0.6
+matplotlib==3.11.2
+pytest==9.2.0
+# Optional, only for re-running the LLM calls with Gemini (untested here): google-genai

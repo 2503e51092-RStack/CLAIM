@@ -1,0 +1,37 @@
+kind,level,p_true,method,claim_rate_in_domain
+random judge noise,0.0,0.5,unaudited,0.0
+random judge noise,0.05,0.5,unaudited,0.0
+random judge noise,0.1,0.5,unaudited,0.0
+random judge noise,0.2,0.5,unaudited,0.0
+systematic judge bias (false wins),0.0,0.5,unaudited,0.0
+systematic judge bias (false wins),0.0,0.5,"gold audit, worst-case correction",0.0
+systematic judge bias (false wins),0.05,0.5,unaudited,0.0
+systematic judge bias (false wins),0.05,0.5,"gold audit, worst-case correction",0.0
+systematic judge bias (false wins),0.1,0.5,unaudited,0.00105
+systematic judge bias (false wins),0.1,0.5,"gold audit, worst-case correction",0.0
+systematic judge bias (false wins),0.15,0.5,unaudited,0.0203
+systematic judge bias (false wins),0.15,0.5,"gold audit, worst-case correction",0.0
+random judge noise,0.0,0.55,unaudited,0.0015
+random judge noise,0.05,0.55,unaudited,0.0007
+random judge noise,0.1,0.55,unaudited,0.00045
+random judge noise,0.2,0.55,unaudited,0.00015
+systematic judge bias (false wins),0.0,0.55,unaudited,0.0013
+systematic judge bias (false wins),0.0,0.55,"gold audit, worst-case correction",0.00015
+systematic judge bias (false wins),0.05,0.55,unaudited,0.0154
+systematic judge bias (false wins),0.05,0.55,"gold audit, worst-case correction",0.00025
+systematic judge bias (false wins),0.1,0.55,unaudited,0.0939
+systematic judge bias (false wins),0.1,0.55,"gold audit, worst-case correction",0.0005
+systematic judge bias (false wins),0.15,0.55,unaudited,0.31275
+systematic judge bias (false wins),0.15,0.55,"gold audit, worst-case correction",0.0008
+random judge noise,0.0,0.7,unaudited,0.9917
+random judge noise,0.05,0.7,unaudited,0.9545
+random judge noise,0.1,0.7,unaudited,0.8432
+random judge noise,0.2,0.7,unaudited,0.3506
+systematic judge bias (false wins),0.0,0.7,unaudited,0.9926
+systematic judge bias (false wins),0.0,0.7,"gold audit, worst-case correction",0.96195
+systematic judge bias (false wins),0.05,0.7,unaudited,0.9977
+systematic judge bias (false wins),0.05,0.7,"gold audit, worst-case correction",0.88195
+systematic judge bias (false wins),0.1,0.7,unaudited,0.9997
+systematic judge bias (false wins),0.1,0.7,"gold audit, worst-case correction",0.8101
+systematic judge bias (false wins),0.15,0.7,unaudited,0.99995
+systematic judge bias (false wins),0.15,0.7,"gold audit, worst-case correction",0.72615

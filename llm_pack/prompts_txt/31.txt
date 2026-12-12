@@ -1,0 +1,212 @@
+TASK: Each example is a pair of tweets. The label says which tweet was retweeted more. score(text) must be HIGHER for the tweet predicted to get MORE RETWEETS.
+
+INSTRUCTION: Below are labelled training examples. Propose hypotheses that explain the labels in these examples.
+
+TRAINING EXAMPLES (40):
+
+Example 1
+Text 1: Karate chop part 2!!! RT http://t.co/rPPNbMbdhb
+Text 2: Incase you missed it... Karate chop part 2!!! http://t.co/rPPNbMbdhb Watch, Like and Retweet 👋
+Winner: Text 2
+
+Example 2
+Text 1: No better time to shamelessly promote our new hair line than when I'm sitting with @JohnPaulDeJori1 http://t.co/592lmGOS2u
+Text 2: I want 2get feedback frm the ladies on our Natural Style Line. Hit free sample link &let me know http://t.co/592lmGOS2u
+Winner: Text 1
+
+Example 3
+Text 1: New Jersey police chief says the LAX shooting suspect's family was concerned about his well-being http://t.co/gjfEUQan6N
+Text 2: Law enforcement sources tell @ABC authorities found note at the scene that suggested suspect was anti-government http://t.co/gjfEUQan6N
+Winner: Text 2
+
+Example 4
+Text 1: Philippines President Benigno Aquino III tells @camanpour #Haiyan death toll is nearer 2,500. http://t.co/mMDratpVxQ
+Text 2: Philippine President @noynoyaquino tells @camanpour that civil order has broken down in some areas due to typhoon: http://t.co/mMDratpVxQ
+Winner: Text 1
+
+Example 5
+Text 1: Berkeley HS students return to class following evacuation. http://t.co/rpJUgjvZ8F #chsnews
+Text 2: Berkeley HS evacuated for 'suspicious smell', officials say. http://t.co/rpJUgjvZ8F #chsnews
+Winner: Text 2
+
+Example 6
+Text 1: Big Papi is called "Cooperstown" in his clubhouse. But does he belong in Cooperstown? http://t.co/haEEcmtTmz
+Text 2: vote exactly split among 357 commenters (1 person wasnt sure) on my Papi/Cooperstown piece. http://t.co/haEEcmtTmz
+Winner: Text 1
+
+Example 7
+Text 1: Call for free vitamins for children http://t.co/Cxs0CeE98l #r4today
+Text 2: "There is no doubt that our vulnerable children are not getting the support they need." - Prof Dame Sally Davies http://t.co/Cxs0CeE98l
+Winner: Text 2
+
+Example 8
+Text 1: #Multiviral RELEASE Assange + @Calle13Oficial + Tom Morello + Kamilya Jubran single about freedom of information http://t.co/1y99laKvAG
+Text 2: Here it is... the lyrics video of the new track Multi_viral #Multiviral #Assange @calle13oficial with @tmorello http://t.co/1y99laKvAG
+Winner: Text 1
+
+Example 9
+Text 1: red sox problem is that they made another bad throw to 3b, it's not the umps, who got it right. http://t.co/LOOePa2kJG
+Text 2: Peavy is as off base as Salty's throw. umps got decisive call correct. http://t.co/LOOePa2kJG
+Winner: Text 1
+
+Example 10
+Text 1: At a Catholic hospital, a dispute over what a doctor can do and say: http://t.co/xCeCf2wo9B
+Text 2: In Colorado, doctor says Catholic hospital disciplined him for even talking about abortion: http://t.co/xCeCf2wo9B
+Winner: Text 2
+
+Example 11
+Text 1: Can you believe colleges have these classes? WOW. http://t.co/KZ3q1iuSeV
+Text 2: Lady Gaga and “The Walking Dead”? What Are College Students Learning These Days? http://t.co/KZ3q1iuSeV
+Winner: Text 1
+
+Example 12
+Text 1: WATCH LIVE: #House debates issue of #health insurance policies eliminated because of #Obamacare http://t.co/gNkJkVS3IR
+Text 2: WATCH LIVE: #House voting on bill to restore #health insurance policies canceled under #ObamaCare http://t.co/gNkJkVS3IR
+Winner: Text 2
+
+Example 13
+Text 1: Rainy forecast prompts Fishers, Brownsburg to delay Halloween. http://t.co/wvA52zPHmi
+Text 2: Avon and Brownsburg have joined Fishers in changing trick or treat to Friday because storms expected on Halloween. http://t.co/wvA52zPHmi
+Winner: Text 2
+
+Example 14
+Text 1: Playing Spyro for charity! Join us. http://t.co/yh6WpwNlNG
+Text 2: Streaming live now for Extra Life! http://t.co/yh6WpwNlNG
+Winner: Text 1
+
+Example 15
+Text 1: The mysterious case of the disintegrating starfish http://t.co/5lj94aedaP
+Text 2: Starfish dying from “disintegrating” disease http://t.co/5lj94aedaP
+Winner: Text 2
+
+Example 16
+Text 1: Christian "exorcisms" just as loony as this: http://t.co/fpMH6f95xk. Jesus himself "cast out devils", in 1 case driving them into pigs.
+Text 2: Watch (& MARVEL at) mass exorcism in Sudan http://t.co/fpMH6f95xk via Arab Atheist @mol7d_Arabi. Religion's so sensible, so good for people.
+Winner: Text 2
+
+Example 17
+Text 1: Apple Reports Q4 2013 Year-End Results: $7.5 Billion Profit on $37.5 Billion in Revenue http://t.co/DMP7HyY7SU
+Text 2: The fiscal Q4 2013 earnings call will begin momentarily. We will have live coverage at: http://t.co/DMP7HyY7SU
+Winner: Text 1
+
+Example 18
+Text 1: Watch world premiere of my new video Sasquatch on @VEVO now http://t.co/M3BBYs9KEs #sasquatch #everythangscorrupt. RT.
+Text 2: I'm watching Sasquatch on VEVO http://t.co/M3BBYs9KEs
+Winner: Text 2
+
+Example 19
+Text 1: A ferocious severe weather outbreak has brought violent tornadoes to the Midwest. Here's the latest on the storm: http://t.co/WdLrry9THh
+Text 2: Chicago, Detroit and Cleveland are among the cities at the highest risk for severe weather today: http://t.co/WdLrry9THh
+Winner: Text 2
+
+Example 20
+Text 1: Do you think axing the carbon tax will reduce costs? Have your say http://t.co/5XgT40zQ28
+Text 2: No big savings to come from repeal of carbon tax, Australian Industry Group warns: http://t.co/5XgT40zQ28
+Winner: Text 2
+
+Example 21
+Text 1: Boost to 90 and play immediately. http://t.co/ULjdmzHQTi
+Text 2: World of Warcraft: Warlords of Draenor Announced http://t.co/ULjdmzHQTi
+Winner: Text 2
+
+Example 22
+Text 1: Newcastle have not scored from a corner for more than 2 years and more incredible PL facts http://t.co/oiD5fd40LA #nufc
+Text 2: 10 incredible Premier League facts: http://t.co/oiD5fd40LA Including the #thfc defender who completes more passes than @MesutOzil1088 #afc
+Winner: Text 1
+
+Example 23
+Text 1: Photographer recounts his experience covering the devastation brought by Typhoon Haiyan http://t.co/C16CJ4Zbvh
+Text 2: PHOTOS: 7 days of tragedy in the Philippines http://t.co/C16CJ4Zbvh
+Winner: Text 2
+
+Example 24
+Text 1: http://t.co/kYjSTOTKvA is the place to be right now!
+Text 2: Very limited pre sale bundles for the dates so get em quick! http://t.co/kYjSTOTKvA
+Winner: Text 1
+
+Example 25
+Text 1: Brooklyn stabbing: Victims include 4 children under age 10 and a woman. http://t.co/T60vnnqcv2
+Text 2: 5 people killed in Brooklyn stabbing. http://t.co/T60vnnqcv2
+Winner: Text 1
+
+Example 26
+Text 1: Amazon #AppStream is a low-latency service that streams resource intensive applications & games from cloud http://t.co/Bu7uqa6ggw #reinvent
+Text 2: Announcing Amazon #WorkSpaces is a fully managed desktop computing service in the cloud. http://t.co/Bu7uqa6ggw #aws #reinvent
+Winner: Text 2
+
+Example 27
+Text 1: George Zimmerman Faces Judge After Domestic Violence Arrest [LIVE] http://t.co/NkYbajky9G
+Text 2: #Breaking: George Zimmerman -- Ordered to Give Up Guns ... And Stay Away from GF http://t.co/NkYbajky9G
+Winner: Text 2
+
+Example 28
+Text 1: Hair-Raising: New research shows promise for reversing baldness http://t.co/h6J2OmaH22
+Text 2: Breakthrough technique that can generate human hair growth shows promise for treating baldness, new study suggests http://t.co/h6J2OmaH22
+Winner: Text 2
+
+Example 29
+Text 1: They're terrible. Awful really. But trans fats are epidemiologic chump change compared to alcohol and cigarettes. http://t.co/WLNtQ2wjIj
+Text 2: Fun Kills More Americans Than Trans Fats: http://t.co/WLNtQ2wjIj
+Winner: Text 1
+
+Example 30
+Text 1: LOOK! We're LIVE! ON REDDIT http://t.co/UcyAxOpmFv
+Text 2: We are typing like fiends next to each other. http://t.co/UcyAxOpmFv is the link to the Reddit. ASK ABOUT #eveningwith Neil & Amanda someone
+Winner: Text 1
+
+Example 31
+Text 1: #client Are you trying to live a greener life? Be sure to join our #gwxcharades Twitter Party at 1 PM ET! More info: http://t.co/Mx4gr7OVP4
+Text 2: #client For more information on the @greenworks #gwxcharades Twitter Party, click here: http://t.co/Mx4gr7OVP4
+Winner: Text 1
+
+Example 32
+Text 1: Our 2013 Person of the Year poll is live. Vote now for your #TIMEPOY pick http://t.co/znCWjZgQoA
+Text 2: Who influenced the news for better or worse this year? Vote for #TIMEPOY here http://t.co/znCWjZgQoA
+Winner: Text 1
+
+Example 33
+Text 1: Re-up from last night: NSC officials met yesterday w Yemeni man whose brother, nephew were killed in a drone strike. http://t.co/8D3PE39Cva
+Text 2: You Won't Believe What Happened After White House Officials Met With This Yemeni Man Whose Family Was Droned http://t.co/8D3PE39Cva
+Winner: Text 2
+
+Example 34
+Text 1: Vote to make a difference! We're asking for your opinion on which initiatives #HMConsciousFoundation should support http://t.co/1aWnHwK0CM
+Text 2: What projects do you think #HMConsciousFoundation should support? Make a difference, vote now at http://t.co/1aWnHwK0CM
+Winner: Text 1
+
+Example 35
+Text 1: Wow. @jtimberlake is looking so good playing that guitar at The #AMAs. #WeLoveJT http://t.co/wmMGBwdYSu
+Text 2: . @jtimberlake can literally play any kind of music. Just WOW. #AMAs http://t.co/wmMGBwdYSu
+Winner: Text 2
+
+Example 36
+Text 1: NFL’s nonprofit status should be revoked. Images created in publicly funded facilities cannot be privatized. http://t.co/1mpLXF1k4D
+Text 2: The NFL doesn't just make the players brain damaged, it does the same to politicians, too. http://t.co/1mpLXF1k4D
+Winner: Text 1
+
+Example 37
+Text 1: The grading, judging, and ranking of schools has spiraled out of control, says Craig Hochbein in today's @EdWeekComm: http://t.co/DMZShVNzVQ
+Text 2: In today's @EdWeekComm, Craig Hochbein explains how to make school grading systems more meaningful & fair: http://t.co/DMZShVNzVQ
+Winner: Text 1
+
+Example 38
+Text 1: #Bulls go Jurassic on Raptors with some good ol’ defense, writes @SamSmithHoops of Friday's win: http://t.co/2lks26IHkB #CHIvsTOR
+Text 2: Can defense still win in the NBA? @SamSmithHoops explores the issue as #Bulls prepare to host undefeated #Pacers: http://t.co/2lks26IHkB
+Winner: Text 1
+
+Example 39
+Text 1: PHIL IS NOT ON FIRE 5 IS HERE!!!! https://t.co/hbYKj8Zlbo Plz retweet if you missed the whiskers!
+Text 2: Just had a chinese feast and now I'm replying to more comments on Phil is not on fire 5 ^__^ https://t.co/hbYKj8Zlbo
+Winner: Text 1
+
+Example 40
+Text 1: NOW! We're #LiveFromMTV w/ @TheWanted to celebrate #WordOfMouth! Live performances, answering fan Qs + more! WATCH: http://t.co/jgsXMNMgnI
+Text 2: 15 mins til #LiveFromMTV w/ @TheWanted! WATCH IT HERE: http://t.co/jgsXMNMgnI #askthewanted #WordOfMouth #TWfamily #TWFanmily
+Winner: Text 2
+
+Output format: return ONLY a JSON array of exactly 8 objects with keys "id" (h1..h8), "statement" (one sentence stating a testable claim), and "code".
+"code" is Python source that defines exactly one function `def score(text):` returning a float. Rules for the code:
+- Allowed imports: re, math, string, collections only. No other imports, no file, network or system access, no eval/exec/open/__import__.
+- Deterministic, fast (under 10 ms on a 200-word text), and label-free: never hard-code example texts from the data.
+- score(text) takes ONE text string and returns a float; do not assume access to the other text in a pair.
+- Make the 8 hypotheses meaningfully different from each other.

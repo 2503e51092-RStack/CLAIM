@@ -1,0 +1,9 @@
+N,p_signal,variant,FWER,power_per_signal
+100,0.65,current: test at alpha/m,0.0001,0.0537
+100,0.65,adaptive: test at alpha/|S|,0.00135,0.136425
+100,0.7,current: test at alpha/m,5e-05,0.403275
+100,0.7,adaptive: test at alpha/|S|,0.00075,0.55375
+250,0.65,current: test at alpha/m,0.00015,0.42835
+250,0.65,adaptive: test at alpha/|S|,0.00055,0.590075
+250,0.7,current: test at alpha/m,0.0002,0.96515
+250,0.7,adaptive: test at alpha/|S|,0.00075,0.979975
