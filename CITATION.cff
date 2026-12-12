@@ -17,4 +17,4 @@ authors:
     orcid: https://orcid.org/0000-0002-5520-0830
 repository-code: "https://github.com/2503e51092-RStack/CLAIM"
 keywords: ["evaluation", "statistical testing", "hypothesis generation", "pre-registration", "reproducibility"]
-# After the first Zenodo release, add:  doi: 10.5281/zenodo.XXXXXXX
+doi: "10.5281/zenodo.25120855"
