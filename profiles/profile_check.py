@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 import claim_core as C, claim_fast as F
 
 REF = {"thr": C.THR, "alpha": C.ALPHA, "min_clean_n": C.MIN_CLEAN_N, "max_difficulty_gap": C.MAX_DIFFICULTY_GAP,
-       "ood_max_shift": C.OOD_MAX_SHIFT, "ood_ni_margin": C.OOD_NI_MARGIN}
+       "ood_max_shift": C.OOD_MAX_SHIFT, "ood_ni_margin": C.OOD_NI_MARGIN, "require_ood": True}
 
 def fingerprint(profile): return hashlib.sha256(json.dumps(profile, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
@@ -20,7 +20,7 @@ def power_one(n, p, m, thr, alpha, min_n):
 
 def min_pairs(p, m, thr, alpha, min_n, target, cap=6000):
     for n in range(max(min_n, 20), cap + 1, 5):
-        if power_one(n, p, m, thr, alpha, min_n) ** 2 >= target and all(power_one(k, p, m, thr, alpha, min_n) ** 2 >= target for k in range(n, n + 20, 5)): return n
+        if power_one(n, p, m, thr, alpha, min_n) ** 2 >= target and all(power_one(k, p, m, thr, alpha, min_n) ** 2 >= target for k in range(n, n + 20)): return n
     return None
 
 def mde(n, m, thr, alpha, min_n, target):
@@ -28,38 +28,84 @@ def mde(n, m, thr, alpha, min_n, target):
         if power_one(n, p, m, thr, alpha, min_n) ** 2 >= target: return round(float(p), 4)
     return None
 
+def _is_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and np.isfinite(v)
+
+def _is_int(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
 def check(profile):
     errors, warnings, notes = [], [], []
     c, d = profile.get("constants", {}), profile.get("design", {})
     for k in ("thr", "alpha", "min_clean_n", "max_difficulty_gap", "ood_max_shift", "ood_ni_margin", "require_ood"):
         if k not in c: errors.append(f"constants.{k} missing")
     if errors: return errors, warnings, notes, {}
-    if not (0 < c["thr"] < 1): errors.append("thr must be in (0, 1)")
-    if not (0 < c["alpha"] < 1): errors.append("alpha must be in (0, 1)")
-    if c["min_clean_n"] < 1: errors.append("min_clean_n must be at least 1")
-    if c["ood_ni_margin"] < 0 or c["max_difficulty_gap"] <= 0 or c["ood_max_shift"] <= 0: errors.append("guard limits must be positive (ood_ni_margin non-negative)")
+    if not _is_num(c["thr"]) or not (0 < c["thr"] < 1): errors.append("thr must be in (0, 1)")
+    if not _is_num(c["alpha"]) or not (0 < c["alpha"] < 1): errors.append("alpha must be in (0, 1)")
+    if not _is_int(c["min_clean_n"]) or c["min_clean_n"] < 1: errors.append("min_clean_n must be at least 1")
+    if not (_is_num(c["ood_ni_margin"]) and _is_num(c["max_difficulty_gap"]) and _is_num(c["ood_max_shift"])) or c["ood_ni_margin"] < 0 or c["max_difficulty_gap"] <= 0 or c["ood_max_shift"] <= 0:
+        errors.append("guard limits must be positive (ood_ni_margin non-negative)")
+    if _is_num(c["thr"]) and _is_num(c["ood_ni_margin"]) and c["ood_ni_margin"] >= c["thr"]:
+        errors.append("ood_ni_margin must be strictly less than thr")
+    if not isinstance(c["require_ood"], bool):
+        errors.append("require_ood must be a boolean")
     m = d.get("n_hypotheses_m", 0)
-    if not isinstance(m, int) or m < 1: errors.append("design.n_hypotheses_m must be an integer >= 1")
+    if not _is_int(m) or m < 1: errors.append("design.n_hypotheses_m must be an integer >= 1")
     if not d.get("selection_rule"): errors.append("design.selection_rule must be pre-registered")
+    n_plan = d.get("pairs_per_split_planned")
+    if n_plan is not None and (not _is_int(n_plan) or n_plan < 1):
+        errors.append("design.pairs_per_split_planned must be an integer >= 1")
+    for dk in ("expected_true_win_rate", "target_power"):
+        dv = d.get(dk)
+        if dv is not None and (not _is_num(dv) or not (0 < dv < 1)):
+            errors.append(f"design.{dk} must be in (0, 1)")
     if profile.get("claim", {}).get("tie_rule") not in ("drop",): warnings.append("tie_rule other than 'drop' loses power (Section 4.6): coin flips 30% vs 63% at a 30% tie rate; ties as losses 0%")
     lf = profile.get("leakage_filter", {})
     if not lf.get("label_free", False): errors.append("leakage filter must be label-free")
     if not lf.get("reviewed_on_client_data", False): warnings.append("leakage filter not yet reviewed on the client's text (the reference tic filter flags 8% to 15% of human-written rows)")
     if errors: return errors, warnings, notes, {}
-    changed = {k: (REF[k], c[k]) for k in REF if abs(c[k] - REF[k]) > 1e-12}
+
+    changed = {}
+    for k in REF:
+        if isinstance(REF[k], bool):
+            if bool(c[k]) != REF[k]: changed[k] = (REF[k], c[k])
+        elif abs(c[k] - REF[k]) > 1e-12:
+            changed[k] = (REF[k], c[k])
+
     ev = profile.get("validation_evidence", {})
+    has_sim = bool(ev.get("simulations_rerun_for_this_profile") or str(ev.get("simulation_summary", "")).strip())
+    has_abl = bool(str(ev.get("ablations_for_changed_gates", "")).strip())
+    has_clu = bool(str(ev.get("cluster_design_effect_justification", "")).strip() or str(profile.get("dependence", {}).get("correction", "")).strip())
+
     validated = True
     if changed:
         notes.append(f"constants changed from the reference: {changed}")
-        if not ev.get("simulations_rerun_for_this_profile"): validated = False; warnings.append("constants changed: rerun the simulations for this profile (use --simulate) and record it")
-    if profile.get("domain", "text") != "text":
-        validated = False; warnings.append("non-text domain: the length sanitizer and tic filter are text-specific; supply and validate domain-specific confounder and leakage steps (ablations_for_changed_gates)")
-        if not ev.get("ablations_for_changed_gates"): warnings.append("no ablation evidence recorded for the replaced gates")
+        if not has_sim:
+            validated = False
+            warnings.append("constants changed: rerun the simulations for this profile (use --simulate) and record it")
+    if str(profile.get("domain", "text")).strip().lower() != "text":
+        if not (has_sim and has_abl):
+            validated = False
+            warnings.append("non-text domain: the length sanitizer and tic filter are text-specific; supply and validate domain-specific confounder and leakage steps (ablations_for_changed_gates)")
+        else:
+            notes.append("non-text domain validated with simulation and ablation evidence")
     dep = profile.get("dependence", {})
     if dep.get("clustered") and not dep.get("correction"): errors.append("clustered units need a correction")
-    if dep.get("clustered"): notes.append("clustered units: apply the design-effect correction; expect a power cost (Section 4.6)")
+    if dep.get("clustered"):
+        notes.append("clustered units: apply the design-effect correction; expect a power cost (Section 4.6)")
+        if not (has_sim and has_clu):
+            validated = False
+            warnings.append("clustered units: record design-effect justification and simulation evidence")
     j = profile.get("judge", {})
-    if j.get("used") and j.get("gold_audit_items", 0) < 100: warnings.append("a model judge is used: audit it on a gold subset (the paper used 200 items)")
+    if j.get("used"):
+        audit_n = j.get("gold_audit_items", 0)
+        if not _is_int(audit_n) or audit_n < 0:
+            errors.append("judge.gold_audit_items must be a non-negative integer")
+        elif audit_n == 0:
+            validated = False
+            warnings.append("proxy judge without gold audit: NOT VALIDATED until gold_audit_items > 0")
+        elif audit_n < 100:
+            warnings.append("a model judge is used: audit it on a gold subset (the paper used 200 items)")
     if d.get("adaptive_test_alpha"): notes.append("adaptive test alpha is a post-hoc extension, not part of the frozen core; report it as such")
     if not ev.get("tests_passed"): warnings.append("tests not recorded as passed for this deployment")
     n = d.get("pairs_per_split_planned"); plan = {}
