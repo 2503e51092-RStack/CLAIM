@@ -11,6 +11,8 @@ pip install -r requirements.txt          # pinned versions, Python 3.12
 bash reproduce.sh                        # about 15 minutes on one CPU; needs git and github.com for the pinned data
 ```
 
+Note: `layer2` uses Python's POSIX `resource` module (`sims/sandbox_run.py`) to sandbox LLM-generated code and requires Linux, macOS, or WSL.
+
 Steps (also runnable one at a time: `bash reproduce.sh <step>`): `data` (HypoBench datasets pinned at commit `7e4bbc341ee90b7efaa607f67a81543cd68cdf2e`), `tests` (18 tests: 13 for the frozen core, 5 for the client-profile planner), `prompts` (regenerates the 48 prompts and checks they are byte-identical), `sims` (experiments A to I), `layer1` (known-truth validation), `layer2` (scores the 768 saved hypotheses in a restricted process and runs the audit, plus the tic-filter-off sensitivity run), `mech` (mechanism clustering), `extras` (recomputes every number quoted in the paper that is not in a main table), `check` (compares all 29 output tables with `expected/`, numeric tolerance `1e-6`).
 
 ## What is and is not reproducible bit for bit
