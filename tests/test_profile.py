@@ -51,7 +51,8 @@ def test_tier_validation_and_input_guards():
     p_dom["validation_evidence"]["simulations_rerun_for_this_profile"] = False
     assert P.check(p_dom)[3]["status"] == "NOT VALIDATED"
     p_dom["validation_evidence"]["simulation_summary"] = "MC 20k reps"
-    p_dom["validation_evidence"]["ablations_for_changed_gates"] = "Vision ablation table"
+    assert P.check(p_dom)[3]["status"] == "NOT VALIDATED"  # empty template [] must not count as ablation evidence
+    p_dom["validation_evidence"]["ablations_for_changed_gates"] = ["Vision ablation table"]
     assert P.check(p_dom)[3]["status"] == "VALIDATED"
 
     # 4. Tier 2: clustered=True and judge.used=True with gold_audit_items=0 stay NOT VALIDATED without evidence

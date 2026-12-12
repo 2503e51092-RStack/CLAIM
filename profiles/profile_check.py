@@ -34,6 +34,19 @@ def _is_num(v):
 def _is_int(v):
     return isinstance(v, int) and not isinstance(v, bool)
 
+def _has_evidence(v):
+    if v is None or isinstance(v, bool):
+        return bool(v)
+    if isinstance(v, (int, float)):
+        return bool(np.isfinite(v) and v != 0)
+    if isinstance(v, str):
+        return bool(v.strip())
+    if isinstance(v, (list, tuple, set)):
+        return any(_has_evidence(x) for x in v)
+    if isinstance(v, dict):
+        return any(_has_evidence(x) for x in v.values())
+    return bool(v)
+
 def check(profile):
     errors, warnings, notes = [], [], []
     c, d = profile.get("constants", {}), profile.get("design", {})
@@ -73,9 +86,9 @@ def check(profile):
             changed[k] = (REF[k], c[k])
 
     ev = profile.get("validation_evidence", {})
-    has_sim = bool(ev.get("simulations_rerun_for_this_profile") or str(ev.get("simulation_summary", "")).strip())
-    has_abl = bool(str(ev.get("ablations_for_changed_gates", "")).strip())
-    has_clu = bool(str(ev.get("cluster_design_effect_justification", "")).strip() or str(profile.get("dependence", {}).get("correction", "")).strip())
+    has_sim = _has_evidence(ev.get("simulations_rerun_for_this_profile")) or _has_evidence(ev.get("simulation_summary"))
+    has_abl = _has_evidence(ev.get("ablations_for_changed_gates"))
+    has_clu = _has_evidence(ev.get("cluster_design_effect_justification")) or _has_evidence(profile.get("dependence", {}).get("correction"))
 
     validated = True
     if changed:

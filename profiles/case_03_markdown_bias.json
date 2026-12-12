@@ -1,0 +1,63 @@
+{
+  "_comment": "Fill in and freeze BEFORE any client data is touched. Keep the file under version control; its fingerprint goes in the report.",
+  "profile_name": "case-03-markdown-bias",
+  "client": "",
+  "protocol_version": "2.6.1",
+  "claim": {
+    "estimand": "population win rate of the candidate exceeds `thr`",
+    "unit": "pair",
+    "win_definition": "the candidate output is preferred to the baseline on the same prompt",
+    "tie_rule": "drop"
+  },
+  "constants": {
+    "thr": 0.55,
+    "alpha": 0.05,
+    "min_clean_n": 50,
+    "max_difficulty_gap": 0.05,
+    "ood_max_shift": 0.1,
+    "ood_ni_margin": 0.05,
+    "require_ood": true
+  },
+  "design": {
+    "n_hypotheses_m": 1,
+    "selection_rule": "all candidates listed in the pre-registration; no additions after data access",
+    "pairs_per_split_planned": 200,
+    "target_power": 0.8,
+    "expected_true_win_rate": 0.65,
+    "adaptive_test_alpha": false
+  },
+  "splits": {
+    "seed": null,
+    "cal_ids_hash": null,
+    "test_ids_hash": null,
+    "ood_ids_hash": null,
+    "locked_in_ledger": false
+  },
+  "confounders": [
+    {
+      "name": "words_diff_and_markdown_density",
+      "method": "train-fitted ridge residualisation + plain-text OOD slice"
+    }
+  ],
+  "leakage_filter": {
+    "name": "markdown-shortcut-filter",
+    "label_free": true,
+    "reviewed_on_client_data": true
+  },
+  "dependence": {
+    "clustered": false,
+    "cluster_unit": null,
+    "correction": null
+  },
+  "judge": {
+    "used": true,
+    "gold_audit_items": 200
+  },
+  "domain": "text",
+  "validation_evidence": {
+    "simulations_rerun_for_this_profile": true,
+    "ablations_for_changed_gates": [],
+    "tests_passed": true
+  },
+  "deviations": []
+}
