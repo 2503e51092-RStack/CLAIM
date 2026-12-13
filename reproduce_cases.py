@@ -206,7 +206,7 @@ def plot_figure_1(rows: list, hb: dict, fig_path: str):
 
 def write_markdown(rows: list, hb: dict, md_path: str):
     lines = [
-        "# RCLAIM + CLAIM Case Studies (#1–#10)",
+        "# CLAIM Case Studies (#1–#10)",
         "",
         "All numbers below are computed deterministically from `claim_core.py`, `profiles/profile_check.py`, `profiles/case_*.json`, and `expected/layer2_*` via `python reproduce_cases.py --simulate`.",
         "",
@@ -337,11 +337,11 @@ def write_pdf(rows: list, hb: dict, fig_path: str, pdf_path: str):
             r"\usepackage[margin=0.6in]{geometry}",
             r"\usepackage{amsmath,booktabs,graphicx,xcolor,enumitem,array}",
             r"\usepackage[T1]{fontenc}",
-            r"\pdfinfo{/Title (CLAIM + RCLAIM Case Studies #1-#10) /Author () /Subject (Deterministic Gate & Power Verification) /Keywords ()}",
+            r"\pdfinfo{/Title (CLAIM Case Studies #1-#10) /Author () /Subject (Deterministic Gate & Power Verification) /Keywords ()}",
             r"\setlength{\parindent}{0pt}",
             r"\setlength{\parskip}{4pt}",
             r"\begin{document}",
-            r"{\Large\bfseries RCLAIM + CLAIM Case Studies (\#1--\#10): Verified Audit Portfolio}\\[3pt]",
+            r"{\Large\bfseries CLAIM Case Studies (\#1--\#10): Verified Audit Portfolio}\\[3pt]",
             r"{\small Generated deterministically from \texttt{claim\_core.py}, \texttt{profiles/profile\_check.py}, \texttt{profiles/case\_*.json}, and \texttt{expected/layer2\_*} via \texttt{python reproduce\_cases.py --simulate}.}",
             r"\vspace{6pt}",
             r"\begin{center}\fbox{\parbox{0.96\linewidth}{\small\textbf{Evidence Scope Notice:} Cases \textbf{\#1 (\texttt{hotel\_deception})} and \textbf{\#5 (HypoBench 768)} are \textbf{Empirical Dataset Evaluations} derived directly from shipped benchmark data. Cases \textbf{\#2--\#4 and \#6--\#10} are \textbf{Calibrated Deployment Scenarios} parameterized to verify specific CLAIM/RCLAIM gates (OOD shift, cluster $D_{\text{eff}}$, tie-handling, proxy-judge calibration, copy filtering, and non-text AST ablations).}}\end{center}",

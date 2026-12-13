@@ -1,4 +1,4 @@
-# RCLAIM + CLAIM Case Studies (#1–#10)
+# CLAIM Case Studies (#1–#10)
 
 All numbers below are computed deterministically from `claim_core.py`, `profiles/profile_check.py`, `profiles/case_*.json`, and `expected/layer2_*` via `python reproduce_cases.py --simulate`.
 
