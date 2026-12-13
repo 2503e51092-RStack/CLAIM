@@ -31,6 +31,8 @@ Steps (also runnable one at a time: `bash reproduce.sh <step>`): `data` (HypoBen
 
 `profiles/` holds a client profile template, a planner and validator (`profile_check.py`: constants, power plan, error-control simulation, fingerprint) and a guide with validation tiers and a report outline. These are additions; the frozen core is unchanged.
 
+`case_studies/` holds a portfolio of 10 scenarios (`CASE_STUDIES.pdf`, `CASE_STUDIES.md`, `case_studies_table.tex`, `fig1_case_studies.png`, `cases_summary.csv`, `cases_summary.json`): 2 empirical cases (`hotel_deception` archived summary counts and the HypoBench 768-hypothesis audit aggregated from `expected/layer2_*`) and 8 synthetic scenarios demonstrating the gate under specific `(n, k, OOD)` conditions. Regenerate with `python reproduce_cases.py --simulate`.
+
 ## Cite
 
 See `CITATION.cff` or cite the archived release directly:

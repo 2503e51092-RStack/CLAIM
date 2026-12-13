@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Reproduce RCLAIM planning metrics, CLAIM core verdicts, Figure 1, Markdown,
-and LaTeX tables across Cases #1-#10.
+"""Reproduce CLAIM Case Studies (#1-#10): planning metrics, core verdicts, Figure 1,
+Markdown, LaTeX table, and descriptive PDF report.
 
-Uses profiles/case_01_*.json .. profiles/case_10_*.json, profiles/profile_check.py,
-and frozen claim_core.py (plus expected/layer2_* for Case #5).
+IMPORTANT: Cases #2-#4 and #6-#10 are SYNTHETIC scenarios. Their binary win
+vectors are generated from the hardcoded counts in CASE_AUDIT_INPUTS below to
+demonstrate CLAIM's behaviour under specific (n, k, OOD k) conditions; they are
+not empirical measurements. Case #5 aggregates shipped expected/layer2_* CSVs,
+and Case #1 replays archived hotel_deception summary counts.
 
 Usage:
   python reproduce_cases.py
@@ -110,16 +113,16 @@ def load_hypobench_summary():
 
 
 CASE_META = {
-    "case_01_deception.json":         dict(num=1,  evidence="Empirical Dataset",   short="#1 Deception (m=14, n=124)",        label="Deception Detection (hotel_deception)",    badge="REJECTED (underpowered m=14)",   desc="Audits 14 heuristic deception cues on hotel_deception; multiplicity (m=14, alpha_adj=0.00357) and text-length sanitization drop clean win rate to 62.10% (LCB=0.4966 < 0.55)."),
-    "case_02_support_distill.json":   dict(num=2,  evidence="Calibrated Scenario", short="#2 Support Distill v2 (m=2, n=220)", label="Support Distillation (v1 -> v2)",          badge="CERTIFIED (OOD 58.0%)",          desc="Evaluates student-teacher distillation under token-length parity and a shifted billing-escalation OOD holdout (LCB=0.5597, OOD=58.00%)."),
-    "case_03_markdown_bias.json":     dict(num=3,  evidence="Calibrated Scenario", short="#3 Markdown Bias (m=1, n=200)",      label="LLM Judge Markdown/Length Bias",           badge="REJECTED (OOD 47.5% < 50%)",     desc="Demonstrates formatting-confounder exposure: 63.50% in-domain clean win rate (LCB=0.5753) collapses to 47.50% (<50% NI floor, shift=0.160 > 0.10) on plain-text OOD."),
-    "case_04_prompt_search.json":     dict(num=4,  evidence="Calibrated Scenario", short="#4 Prompt Search (m=20->2, n=250)",  label="Prompt Search (Two-Stage m=20->2)",        badge="CERTIFIED (OOD 57.0%)",          desc="Pre-registered two-split selection: 20 candidate prompts screened on validation, locking only the top m=2 survivors for independent test & OOD confirmation (LCB=0.5526)."),
-    "case_05_hypobench_768.json":     dict(num=5,  evidence="Empirical Dataset",   short="#5 HypoBench Audit (768 hyps)",      label="HypoBench 768-Hypothesis Audit",           badge="32 STRICT / 53 SEL. CERTIFIED",  desc="Empirical audit of 768 executable LLM hypotheses (Muse & Gemini in expected/layer2_*); sandbox AST execution + Bonferroni gating certify 32 strict / 53 selected."),
-    "case_06_clustered_support.json": dict(num=6,  evidence="Calibrated Scenario", short="#6 Clustered Support (n_eff=137)",   label="Multi-Turn Clustered Support (D_eff=1.75)",badge="REJECTED (cluster n_eff=137)",   desc="Multi-turn customer sessions (4 turns/chat, ICC=0.25) deflate nominal N=240 via D_eff=1.75 to n_eff=137, raising k_crit to 86 so 85/137 (LCB=0.5471) fails."),
-    "case_07_legal_ties.json":        dict(num=7,  evidence="Calibrated Scenario", short="#7 Legal Review (35% Ties, n=270)", label="Legal Clause Review (35% Ties)",           badge="CERTIFIED (OOD 59.0%)",          desc="High-tie pairwise legal adjudication (35% ties) showing why dropping ties (tie_rule='drop', n_clean=270, LCB=0.5905) preserves statistical power vs. coin-flipping ties."),
-    "case_08_hybrid_judge.json":      dict(num=8,  evidence="Calibrated Scenario", short="#8 Hybrid Budget ($1,200, n=600)",   label="Hybrid Human/LLM Judge Budget",            badge="CERTIFIED (OOD 61.3%)",          desc="Budget-constrained proxy-judge deployment pairing n=600 LLM proxy evaluations with 200 human gold-audit items and a 150-item OOD spot-check (LCB=0.5758)."),
-    "case_09_rag_leakage.json":       dict(num=9,  evidence="Calibrated Scenario", short="#9 RAG Copy Leakage (m=2, n=242)",   label="Enterprise RAG Citation/Copy Leakage",     badge="REJECTED (copy filter)",         desc="Enterprise RAG benchmark where tic/verbatim-copy leakage filtering strips inflated raw wins (65.70% -> 59.50% clean, LCB=0.5303 < 0.55) to block memorized regurgitation."),
-    "case_10_code_sql.json":          dict(num=10, evidence="Calibrated Scenario", short="#10 Code Boilerplate (m=3, n=220)",  label="Code/SQL Boilerplate Confounders",         badge="REJECTED (comment/AST bias)",    desc="Non-text Code/SQL profile requiring domain ablations (ablations_for_changed_gates); AST-comment verbosity sanitization reduces 66.36% raw to 58.64% clean (LCB=0.5125)."),
+    "case_01_deception.json":         dict(num=1,  data_source="empirical", evidence="Empirical Dataset",  short="#1 Deception (m=14, n=124)",        label="Deception Detection (hotel_deception)",    badge="REJECTED (underpowered m=14)",   desc="Replays archived hotel_deception summary counts across 14 deception cues; multiplicity (m=14, alpha_adj=0.00357) and text-length sanitization drop clean win rate to 62.10% (LCB=0.4966 < 0.55)."),
+    "case_02_support_distill.json":   dict(num=2,  data_source="synthetic", evidence="Synthetic Scenario", short="#2 Support Distill v2 (m=2, n=220)", label="Support Distillation (v1 -> v2)",          badge="CERTIFIED (OOD 58.0%)",          desc="Synthetic distillation scenario illustrating token-length parity and a shifted billing-escalation OOD holdout (LCB=0.5597, OOD=58.00%)."),
+    "case_03_markdown_bias.json":     dict(num=3,  data_source="synthetic", evidence="Synthetic Scenario", short="#3 Markdown Bias (m=1, n=200)",      label="LLM Judge Markdown/Length Bias",           badge="REJECTED (OOD 47.5% < 50%)",     desc="Synthetic formatting-confounder scenario: 63.50% in-domain clean win rate (LCB=0.5753) collapses to 47.50% (<50% NI floor, shift=0.160 > 0.10) on plain-text OOD."),
+    "case_04_prompt_search.json":     dict(num=4,  data_source="synthetic", evidence="Synthetic Scenario", short="#4 Prompt Search (m=20->2, n=250)",  label="Prompt Search (Two-Stage m=20->2)",        badge="CERTIFIED (OOD 57.0%)",          desc="Synthetic two-split selection scenario: 20 candidate prompts screened on validation, locking only the top m=2 survivors for independent test & OOD confirmation (LCB=0.5526)."),
+    "case_05_hypobench_768.json":     dict(num=5,  data_source="empirical", evidence="Empirical Dataset",  short="#5 HypoBench Audit (768 hyps)",      label="HypoBench 768-Hypothesis Audit",           badge="AUDIT: 32 STRICT / 53 SEL.",     desc="Empirical audit of 768 executable LLM hypotheses (Muse & Gemini in expected/layer2_*); sandbox AST execution + Bonferroni gating certify 32 strict / 53 selected."),
+    "case_06_clustered_support.json": dict(num=6,  data_source="synthetic", evidence="Synthetic Scenario", short="#6 Clustered Support (n_eff=137)",   label="Multi-Turn Clustered Support (D_eff=1.75)",badge="REJECTED (cluster n_eff=137)",   desc="Synthetic clustered-session scenario (4 turns/chat, ICC=0.25): nominal N=240 deflates via D_eff=1.75 to n_eff=137, raising k_crit to 86 so 85/137 (LCB=0.5471) fails."),
+    "case_07_legal_ties.json":        dict(num=7,  data_source="synthetic", evidence="Synthetic Scenario", short="#7 Legal Review (35% Ties, n=270)", label="Legal Clause Review (35% Ties)",           badge="CERTIFIED (OOD 59.0%)",          desc="Synthetic high-tie legal adjudication scenario (35% ties) illustrating why dropping ties (tie_rule='drop', n_clean=270, LCB=0.5905) preserves power vs. coin-flipping ties."),
+    "case_08_hybrid_judge.json":      dict(num=8,  data_source="synthetic", evidence="Synthetic Scenario", short="#8 Hybrid Budget ($1,200, n=600)",   label="Hybrid Human/LLM Judge Budget",            badge="CERTIFIED (OOD 61.3%)",          desc="Synthetic proxy-judge deployment scenario pairing n=600 LLM proxy evaluations with 200 human gold-audit items and a 150-item OOD spot-check (LCB=0.5758)."),
+    "case_09_rag_leakage.json":       dict(num=9,  data_source="synthetic", evidence="Synthetic Scenario", short="#9 RAG Copy Leakage (m=2, n=242)",   label="Enterprise RAG Citation/Copy Leakage",     badge="REJECTED (copy filter)",         desc="Synthetic RAG leakage scenario where tic/verbatim-copy filtering strips inflated raw wins (65.70% -> 59.50% clean, LCB=0.5303 < 0.55) to block memorized regurgitation."),
+    "case_10_code_sql.json":          dict(num=10, data_source="synthetic", evidence="Synthetic Scenario", short="#10 Code Boilerplate (m=3, n=220)",  label="Code/SQL Boilerplate Confounders",         badge="REJECTED (comment/AST bias)",    desc="Synthetic non-text Code/SQL scenario requiring domain ablations (ablations_for_changed_gates); AST-comment verbosity sanitization reduces 66.36% raw to 58.64% clean (LCB=0.5125)."),
 }
 
 # Deterministic case audit inputs aligned to the 10 case profiles
@@ -210,7 +213,7 @@ def write_markdown(rows: list, hb: dict, md_path: str):
         "",
         "All numbers below are computed deterministically from `claim_core.py`, `profiles/profile_check.py`, `profiles/case_*.json`, and `expected/layer2_*` via `python reproduce_cases.py --simulate`.",
         "",
-        "> **Evidence Scope:** Cases **#1 (`hotel_deception`)** and **#5 (`HypoBench 768`)** are **Empirical Dataset Evaluations** backed by benchmark artifacts in the repository; Cases **#2–#4 and #6–#10** are **Calibrated Deployment Scenarios** parameterized to stress-test specific CLAIM/RCLAIM gates.",
+        "> **Evidence Scope:** Cases **#2–#4 and #6–#10** are **Synthetic Scenarios** whose win vectors are generated from the stated `(n, k_clean, k_ood)` counts to demonstrate gate behaviour; they are not empirical measurements. Case **#5** computes yields directly from shipped `expected/layer2_*` CSVs; Case **#1** replays archived `hotel_deception` summary counts.",
         "",
         "## Executive Summary",
         "",
@@ -230,6 +233,8 @@ def write_markdown(rows: list, hb: dict, md_path: str):
 
     lines += [
         "",
+        "> *Table Note:* Cases **#2–#4 and #6–#10** are synthetic scenarios: binary win vectors are generated from the stated $(n, k_{\\text{clean}}, k_{\\text{ood}})$ counts in `CASE_AUDIT_INPUTS` to demonstrate gate behavior under specific conditions, not empirical measurements. Case **#5** aggregates shipped `expected/layer2_*` outputs (reported as an `AUDIT` yield summary rather than a single-hypothesis verdict); Case **#1** replays archived `hotel_deception` summary counts.",
+        "",
         "## Case-by-Case Descriptions",
         "",
     ]
@@ -240,8 +245,8 @@ def write_markdown(rows: list, hb: dict, md_path: str):
         "",
         "## Reproducibility & Consistency Notes",
         "",
-        "- **Empirical vs. Calibrated Distinction:** Only `#1` (`hotel_deception`) and `#5` (`HypoBench 768` via `expected/layer2_{muse,gemini}`) evaluate shipped empirical datasets; `#2–#4, #6–#10` represent calibrated deployment simulations demonstrating OOD shift, cluster deflation, tie handling, judge calibration, copy filtering, and non-text AST ablations.",
-        "- **1-Split vs. 2-Split RCLAIM Planning:** `mde_1split` and `power_1split` measure clearing `claim_core` on a single held-out split (`test`), whereas `profile_check.py` reports two-split (`cal` + `test`) joint power (`power_one ** 2`) and `mde_2split`.",
+        "- **Empirical vs. Synthetic Distinction:** Case `#5` (`HypoBench 768` via `expected/layer2_{muse,gemini}`) recomputes yields directly from shipped empirical CSVs and `#1` replays archived `hotel_deception` summary counts; `#2–#4, #6–#10` are synthetic scenarios demonstrating OOD shift, cluster deflation, tie handling, judge calibration, copy filtering, and non-text AST ablations.",
+        "- **1-Split vs. 2-Split Power Planning:** `mde_1split` and `power_1split` measure clearing `claim_core` on a single held-out split (`test`), whereas `profile_check.py` reports two-split (`cal` + `test`) joint power (`power_one ** 2`) and `mde_2split`.",
         f"- **Case #5 (HypoBench 768):** Aggregated from `expected/layer2_{{muse,gemini}}`: **{hb['strict_certified']} strict** / **{hb['selected_certified']} selected** cross-domain certified hypotheses (selected certified pooled accuracy median **{hb['pooled_median_pct']:.2f}%**, range **{hb['pooled_min_pct']:.2f}%–{hb['pooled_max_pct']:.2f}%**).",
         "- **Case #6 (Clustered Support):** At $n_{\\text{eff}} = 137$ ($m = 1$), $k_{\\text{crit}} = 86$ (`LCB = 0.5545 >= 0.55`). Using $k_{\\text{eff}} = 85/137$ (`62.04%`) yields `LCB = 0.5471 < 0.55` (`REJECTED_CAL_STAT`).",
         "- **OOD Sample Sizing (`#2`, `#4`, `#7`, `#8`):** Representative OOD counts use $n_{\\text{ood}} \\in \\{150, 200, 300\\}$ (matching `#8`'s 150-pair human audit spot-check) so `LCB_OOD >= 0.50` holds under Bonferroni $\\alpha / m$.",
@@ -263,7 +268,7 @@ def write_latex(rows: list, hb: dict, tex_path: str):
         "\\begin{table*}[t]",
         "\\centering",
         "\\scriptsize",
-        "\\caption{RCLAIM planning metrics and CLAIM core verdicts across Case Studies \\#1--\\#10. Cases \\#1 and \\#5 are empirical dataset evaluations; \\#2--\\#4 and \\#6--\\#10 are calibrated deployment scenarios.}",
+        "\\caption{CLAIM planning metrics and gate verdicts across Case Studies \\#1--\\#10. Cases \\#1 (archived counts) and \\#5 (shipped \\texttt{expected/layer2\\_*} CSVs) reflect empirical evaluations; \\#2--\\#4 and \\#6--\\#10 are synthetic scenarios generated from the stated $(n, k, \\text{OOD } k)$ counts to illustrate gate behaviour, not empirical measurements. Row \\#5 reports a corpus-wide \\texttt{AUDIT} summary rather than a single-hypothesis verdict.}",
         "\\label{tab:claim_case_studies}",
         "\\begin{tabular}{rllrrrrrrl}",
         "\\toprule",
@@ -276,7 +281,7 @@ def write_latex(rows: list, hb: dict, tex_path: str):
         lcb_s = f"{r['lcb_bonf']:.4f}" if r["lcb_bonf"] is not None else "$>0.55$"
         verdict_tex = r["scope_status"].replace("_", "\\_")
         scen_tex = r["label"].replace("->", "$\\to$").replace("_", "\\_").replace("&", "\\&").replace("%", "\\%")
-        basis_tex = "Empirical" if "Empirical" in r["evidence"] else "Calibrated"
+        basis_tex = "Empirical" if "Empirical" in r["evidence"] else "Synthetic"
         lines.append(
             f"{r['num']} & {scen_tex} & {basis_tex} & {r['m']} & {r['n_planned']} & {r['k_crit']} & {raw_s} & {cln_s} & {lcb_s} & \\texttt{{{verdict_tex}}} \\\\"
         )
@@ -314,7 +319,7 @@ def write_pdf(rows: list, hb: dict, fig_path: str, pdf_path: str):
         cln_s = f"{r['clean_pct_exact']:.2f}\\%" if r["clean_pct_exact"] is not None else f"{hb['pooled_median_pct']:.2f}\\%"
         lcb_s = f"{r['lcb_bonf']:.4f}" if r["lcb_bonf"] is not None else "$>0.55$"
         ood_s = f"{r['ood_pct']:.2f}\\%" if r["ood_pct"] is not None else "$\\ge 50.0\\%$"
-        basis_s = "\\textbf{Empirical}" if "Empirical" in r["evidence"] else "Calibrated"
+        basis_s = "\\textbf{Empirical}" if "Empirical" in r["evidence"] else "Synthetic"
         table_rows.append(
             f"{r['num']} & {tex_esc(r['label'])} & {basis_s} & {r['m']} & {r['n_planned']} & "
             f"{r['k_crit']} & {raw_s} & {cln_s} & {lcb_s} & {ood_s} & \\texttt{{{tex_esc(r['scope_status'])}}} \\\\"
@@ -322,7 +327,7 @@ def write_pdf(rows: list, hb: dict, fig_path: str, pdf_path: str):
 
     case_items = []
     for r in rows:
-        tag = "\\textbf{[Empirical Dataset Evaluation]}" if "Empirical" in r["evidence"] else "\\textbf{[Calibrated Deployment Scenario]}"
+        tag = "\\textbf{[Empirical Dataset]}" if "Empirical" in r["evidence"] else "\\textbf{[Synthetic Scenario]}"
         case_items.append(
             f"\\item \\textbf{{Case \\#{r['num']}: {tex_esc(r['label'])}}} {tag} "
             f"(\\texttt{{{r['fingerprint']}}}, verdict: \\texttt{{{tex_esc(r['scope_status'])}}}) --- {tex_esc(r['desc'])}"
@@ -344,7 +349,7 @@ def write_pdf(rows: list, hb: dict, fig_path: str, pdf_path: str):
             r"{\Large\bfseries CLAIM Case Studies (\#1--\#10): Verified Audit Portfolio}\\[3pt]",
             r"{\small Generated deterministically from \texttt{claim\_core.py}, \texttt{profiles/profile\_check.py}, \texttt{profiles/case\_*.json}, and \texttt{expected/layer2\_*} via \texttt{python reproduce\_cases.py --simulate}.}",
             r"\vspace{6pt}",
-            r"\begin{center}\fbox{\parbox{0.96\linewidth}{\small\textbf{Evidence Scope Notice:} Cases \textbf{\#1 (\texttt{hotel\_deception})} and \textbf{\#5 (HypoBench 768)} are \textbf{Empirical Dataset Evaluations} derived directly from shipped benchmark data. Cases \textbf{\#2--\#4 and \#6--\#10} are \textbf{Calibrated Deployment Scenarios} parameterized to verify specific CLAIM/RCLAIM gates (OOD shift, cluster $D_{\text{eff}}$, tie-handling, proxy-judge calibration, copy filtering, and non-text AST ablations).}}\end{center}",
+            r"\begin{center}\fbox{\parbox{0.96\linewidth}{\small\textbf{Evidence Scope Notice:} Cases \textbf{\#2--\#4 and \#6--\#10} are \textbf{Synthetic Scenarios}: their win vectors are generated deterministically from the stated $(n, k_{\text{clean}}, k_{\text{ood}})$ counts in \texttt{CASE\_AUDIT\_INPUTS} to demonstrate specific CLAIM gates (OOD shift, cluster $D_{\text{eff}}$, tie-handling, proxy-judge calibration, copy filtering, and non-text AST ablations); they are \textbf{not} empirical measurements. Case \textbf{\#5 (HypoBench 768)} recomputes yields from shipped \texttt{expected/layer2\_*} CSVs (reported as an \texttt{AUDIT} yield summary), and Case \textbf{\#1 (\texttt{hotel\_deception})} replays archived summary counts.}}\end{center}",
             r"\section*{1. Visual Comparison (Raw vs.\ Clean Win Rate vs.\ 1-Sided LCB)}",
             r"\begin{center}\includegraphics[width=0.98\linewidth]{fig1.png}\end{center}",
             r"\section*{2. Deterministic Case Study Summary Table}",
@@ -356,10 +361,13 @@ def write_pdf(rows: list, hb: dict, fig_path: str, pdf_path: str):
             *table_rows,
             r"\bottomrule",
             r"\end{tabular}\end{center}",
+            r"{\footnotesize\emph{Table Note:} Rows \#2--\#4 and \#6--\#10 use synthetic win vectors constructed from $(n, k, \text{OOD } k)$ rather than observed deployment data; row \#5 shows an aggregate corpus \texttt{AUDIT} yield rather than a single-hypothesis verdict.}",
             r"\section*{3. Case-by-Case Descriptions (\#1--\#10)}",
+            r"\begingroup\sloppy",
             r"\begin{itemize}[leftmargin=1.4em,itemsep=3pt]",
             *case_items,
             r"\end{itemize}",
+            r"\endgroup",
             r"\section*{4. Reproducibility}",
             r"Reproduce all profiles, CSV/JSON/LaTeX summaries, Figure 1, \texttt{CASE\_STUDIES.md}, and this PDF with:",
             r"\begin{verbatim}",
@@ -443,7 +451,7 @@ def main():
                 "lcb_bonf": None,
                 "p_exact": None,
                 "ood_pct": None,
-                "scope_status": f"{hb['strict_certified']} strict / {hb['selected_certified']} selected",
+                "scope_status": f"AUDIT: {hb['strict_certified']} strict / {hb['selected_certified']} selected",
                 "certified": True,
             })
 
