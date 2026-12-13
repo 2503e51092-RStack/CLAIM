@@ -7,13 +7,16 @@ and frozen claim_core.py (plus expected/layer2_* for Case #5).
 
 Usage:
   python reproduce_cases.py
-  python reproduce_cases.py --simulate --reps 5000 --out work/cases_repro --fig work/cases_repro/fig1_case_studies.png --md CASE_STUDIES.md --tex work/cases_repro/case_studies_table.tex
+  python reproduce_cases.py --simulate --reps 5000 --out case_studies --fig case_studies/fig1_case_studies.png --md CASE_STUDIES.md --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf
 """
 import argparse
 import glob
 import json
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
 import numpy as np
 import pandas as pd
 
@@ -107,16 +110,16 @@ def load_hypobench_summary():
 
 
 CASE_META = {
-    "case_01_deception.json":         dict(num=1,  short="#1 Deception (m=14, n=124)",        label="Deception Detection (hotel_deception)",   badge="REJECTED (underpowered m=14)"),
-    "case_02_support_distill.json":   dict(num=2,  short="#2 Support Distill v2 (m=2, n=220)", label="Support Distillation (v1 -> v2)",         badge="CERTIFIED (OOD 58.0%)"),
-    "case_03_markdown_bias.json":     dict(num=3,  short="#3 Markdown Bias (m=1, n=200)",      label="LLM Judge Markdown/Length Bias",          badge="REJECTED (OOD 47.5% < 50%)"),
-    "case_04_prompt_search.json":     dict(num=4,  short="#4 Prompt Search (m=20->2, n=250)",  label="Prompt Search (Two-Stage m=20->2)",       badge="CERTIFIED (OOD 57.0%)"),
-    "case_05_hypobench_768.json":     dict(num=5,  short="#5 HypoBench Audit (768 hyps)",      label="HypoBench 768-Hypothesis Audit",          badge="32 STRICT / 53 SEL. CERTIFIED"),
-    "case_06_clustered_support.json": dict(num=6,  short="#6 Clustered Support (n_eff=137)",   label="Multi-Turn Clustered Support (D_eff=1.75)",badge="REJECTED (cluster n_eff=137)"),
-    "case_07_legal_ties.json":        dict(num=7,  short="#7 Legal Review (35% Ties, n=270)", label="Legal Clause Review (35% Ties)",          badge="CERTIFIED (OOD 59.0%)"),
-    "case_08_hybrid_judge.json":      dict(num=8,  short="#8 Hybrid Budget ($1,200, n=600)",   label="Hybrid Human/LLM Judge Budget",           badge="CERTIFIED (OOD 61.3%)"),
-    "case_09_rag_leakage.json":       dict(num=9,  short="#9 RAG Copy Leakage (m=2, n=242)",   label="Enterprise RAG Citation/Copy Leakage",    badge="REJECTED (copy filter)"),
-    "case_10_code_sql.json":          dict(num=10, short="#10 Code Boilerplate (m=3, n=220)",  label="Code/SQL Boilerplate Confounders",        badge="REJECTED (comment/AST bias)"),
+    "case_01_deception.json":         dict(num=1,  evidence="Empirical Dataset",   short="#1 Deception (m=14, n=124)",        label="Deception Detection (hotel_deception)",    badge="REJECTED (underpowered m=14)",   desc="Audits 14 heuristic deception cues on hotel_deception; multiplicity (m=14, alpha_adj=0.00357) and text-length sanitization drop clean win rate to 62.10% (LCB=0.4966 < 0.55)."),
+    "case_02_support_distill.json":   dict(num=2,  evidence="Calibrated Scenario", short="#2 Support Distill v2 (m=2, n=220)", label="Support Distillation (v1 -> v2)",          badge="CERTIFIED (OOD 58.0%)",          desc="Evaluates student-teacher distillation under token-length parity and a shifted billing-escalation OOD holdout (LCB=0.5597, OOD=58.00%)."),
+    "case_03_markdown_bias.json":     dict(num=3,  evidence="Calibrated Scenario", short="#3 Markdown Bias (m=1, n=200)",      label="LLM Judge Markdown/Length Bias",           badge="REJECTED (OOD 47.5% < 50%)",     desc="Demonstrates formatting-confounder exposure: 63.50% in-domain clean win rate (LCB=0.5753) collapses to 47.50% (<50% NI floor, shift=0.160 > 0.10) on plain-text OOD."),
+    "case_04_prompt_search.json":     dict(num=4,  evidence="Calibrated Scenario", short="#4 Prompt Search (m=20->2, n=250)",  label="Prompt Search (Two-Stage m=20->2)",        badge="CERTIFIED (OOD 57.0%)",          desc="Pre-registered two-split selection: 20 candidate prompts screened on validation, locking only the top m=2 survivors for independent test & OOD confirmation (LCB=0.5526)."),
+    "case_05_hypobench_768.json":     dict(num=5,  evidence="Empirical Dataset",   short="#5 HypoBench Audit (768 hyps)",      label="HypoBench 768-Hypothesis Audit",           badge="32 STRICT / 53 SEL. CERTIFIED",  desc="Empirical audit of 768 executable LLM hypotheses (Muse & Gemini in expected/layer2_*); sandbox AST execution + Bonferroni gating certify 32 strict / 53 selected."),
+    "case_06_clustered_support.json": dict(num=6,  evidence="Calibrated Scenario", short="#6 Clustered Support (n_eff=137)",   label="Multi-Turn Clustered Support (D_eff=1.75)",badge="REJECTED (cluster n_eff=137)",   desc="Multi-turn customer sessions (4 turns/chat, ICC=0.25) deflate nominal N=240 via D_eff=1.75 to n_eff=137, raising k_crit to 86 so 85/137 (LCB=0.5471) fails."),
+    "case_07_legal_ties.json":        dict(num=7,  evidence="Calibrated Scenario", short="#7 Legal Review (35% Ties, n=270)", label="Legal Clause Review (35% Ties)",           badge="CERTIFIED (OOD 59.0%)",          desc="High-tie pairwise legal adjudication (35% ties) showing why dropping ties (tie_rule='drop', n_clean=270, LCB=0.5905) preserves statistical power vs. coin-flipping ties."),
+    "case_08_hybrid_judge.json":      dict(num=8,  evidence="Calibrated Scenario", short="#8 Hybrid Budget ($1,200, n=600)",   label="Hybrid Human/LLM Judge Budget",            badge="CERTIFIED (OOD 61.3%)",          desc="Budget-constrained proxy-judge deployment pairing n=600 LLM proxy evaluations with 200 human gold-audit items and a 150-item OOD spot-check (LCB=0.5758)."),
+    "case_09_rag_leakage.json":       dict(num=9,  evidence="Calibrated Scenario", short="#9 RAG Copy Leakage (m=2, n=242)",   label="Enterprise RAG Citation/Copy Leakage",     badge="REJECTED (copy filter)",         desc="Enterprise RAG benchmark where tic/verbatim-copy leakage filtering strips inflated raw wins (65.70% -> 59.50% clean, LCB=0.5303 < 0.55) to block memorized regurgitation."),
+    "case_10_code_sql.json":          dict(num=10, evidence="Calibrated Scenario", short="#10 Code Boilerplate (m=3, n=220)",  label="Code/SQL Boilerplate Confounders",         badge="REJECTED (comment/AST bias)",    desc="Non-text Code/SQL profile requiring domain ablations (ablations_for_changed_gates); AST-comment verbosity sanitization reduces 66.36% raw to 58.64% clean (LCB=0.5125)."),
 }
 
 # Deterministic case audit inputs aligned to the 10 case profiles
@@ -207,10 +210,12 @@ def write_markdown(rows: list, hb: dict, md_path: str):
         "",
         "All numbers below are computed deterministically from `claim_core.py`, `profiles/profile_check.py`, `profiles/case_*.json`, and `expected/layer2_*` via `python reproduce_cases.py --simulate`.",
         "",
+        "> **Evidence Scope:** Cases **#1 (`hotel_deception`)** and **#5 (`HypoBench 768`)** are **Empirical Dataset Evaluations** backed by benchmark artifacts in the repository; Cases **#2–#4 and #6–#10** are **Calibrated Deployment Scenarios** parameterized to stress-test specific CLAIM/RCLAIM gates.",
+        "",
         "## Executive Summary",
         "",
-        "| # | Use Case & Scenario | Profile Fingerprint | $m$ | $n_{\\text{clean}}$ | $k_{\\text{crit}}$ | Raw % | Clean % | 1-Sided LCB | OOD % | MDE (1-split / 2-split) | CLAIM Verdict |",
-        "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|",
+        "| # | Use Case & Scenario | Evidence Basis | Profile Fingerprint | $m$ | $n_{\\text{clean}}$ | $k_{\\text{crit}}$ | Raw % | Clean % | 1-Sided LCB | OOD % | MDE (1-split / 2-split) | CLAIM Verdict |",
+        "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|",
     ]
     for r in rows:
         raw_s = f"{r['raw_pct_exact']:.2f}%" if r["raw_pct_exact"] is not None else "—"
@@ -219,14 +224,23 @@ def write_markdown(rows: list, hb: dict, md_path: str):
         ood_s = f"{r['ood_pct']:.2f}%" if r["ood_pct"] is not None else "≥ 50.0%"
         mde_s = f"{r['mde_1split']*100:.2f}% / {r['mde_2split']*100:.2f}%"
         lines.append(
-            f"| {r['num']} | {r['label']} | `{r['fingerprint']}` | {r['m']} | {r['n_planned']} | {r['k_crit']} | "
+            f"| {r['num']} | {r['label']} | {r['evidence']} | `{r['fingerprint']}` | {r['m']} | {r['n_planned']} | {r['k_crit']} | "
             f"{raw_s} | {cln_s} | {lcb_s} | {ood_s} | {mde_s} | `{r['scope_status']}` |"
         )
 
     lines += [
         "",
+        "## Case-by-Case Descriptions",
+        "",
+    ]
+    for r in rows:
+        lines.append(f"- **Case #{r['num']} — {r['label']}** *([{r['evidence']}], fingerprint `{r['fingerprint']}`, verdict `{r['scope_status']}`):* {r['desc']}")
+
+    lines += [
+        "",
         "## Reproducibility & Consistency Notes",
         "",
+        "- **Empirical vs. Calibrated Distinction:** Only `#1` (`hotel_deception`) and `#5` (`HypoBench 768` via `expected/layer2_{muse,gemini}`) evaluate shipped empirical datasets; `#2–#4, #6–#10` represent calibrated deployment simulations demonstrating OOD shift, cluster deflation, tie handling, judge calibration, copy filtering, and non-text AST ablations.",
         "- **1-Split vs. 2-Split RCLAIM Planning:** `mde_1split` and `power_1split` measure clearing `claim_core` on a single held-out split (`test`), whereas `profile_check.py` reports two-split (`cal` + `test`) joint power (`power_one ** 2`) and `mde_2split`.",
         f"- **Case #5 (HypoBench 768):** Aggregated from `expected/layer2_{{muse,gemini}}`: **{hb['strict_certified']} strict** / **{hb['selected_certified']} selected** cross-domain certified hypotheses (selected certified pooled accuracy median **{hb['pooled_median_pct']:.2f}%**, range **{hb['pooled_min_pct']:.2f}%–{hb['pooled_max_pct']:.2f}%**).",
         "- **Case #6 (Clustered Support):** At $n_{\\text{eff}} = 137$ ($m = 1$), $k_{\\text{crit}} = 86$ (`LCB = 0.5545 >= 0.55`). Using $k_{\\text{eff}} = 85/137$ (`62.04%`) yields `LCB = 0.5471 < 0.55` (`REJECTED_CAL_STAT`).",
@@ -235,7 +249,7 @@ def write_markdown(rows: list, hb: dict, md_path: str):
         "## Reproduce Everything",
         "",
         "```bash",
-        "python reproduce_cases.py --simulate --reps 5000 --out work/cases_repro --fig work/cases_repro/fig1_case_studies.png --md CASE_STUDIES.md --tex work/cases_repro/case_studies_table.tex",
+        "python reproduce_cases.py --simulate --reps 5000 --out case_studies --fig case_studies/fig1_case_studies.png --md CASE_STUDIES.md --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf",
         "```",
         "",
     ]
@@ -248,12 +262,12 @@ def write_latex(rows: list, hb: dict, tex_path: str):
         "% Auto-generated by reproduce_cases.py from claim_core.py and profiles/case_*.json",
         "\\begin{table*}[t]",
         "\\centering",
-        "\\small",
-        "\\caption{RCLAIM planning metrics and CLAIM core verdicts across Case Studies \\#1--\\#10.}",
+        "\\scriptsize",
+        "\\caption{RCLAIM planning metrics and CLAIM core verdicts across Case Studies \\#1--\\#10. Cases \\#1 and \\#5 are empirical dataset evaluations; \\#2--\\#4 and \\#6--\\#10 are calibrated deployment scenarios.}",
         "\\label{tab:claim_case_studies}",
-        "\\begin{tabular}{rlrrrrrrl}",
+        "\\begin{tabular}{rllrrrrrrl}",
         "\\toprule",
-        "\\# & Scenario & $m$ & $n_{\\text{clean}}$ & $k_{\\text{crit}}$ & Raw \\% & Clean \\% & 1-Sided LCB & Verdict \\\\",
+        "\\# & Scenario & Basis & $m$ & $n_{\\text{clean}}$ & $k_{\\text{crit}}$ & Raw \\% & Clean \\% & 1-Sided LCB & Verdict \\\\",
         "\\midrule",
     ]
     for r in rows:
@@ -262,8 +276,9 @@ def write_latex(rows: list, hb: dict, tex_path: str):
         lcb_s = f"{r['lcb_bonf']:.4f}" if r["lcb_bonf"] is not None else "$>0.55$"
         verdict_tex = r["scope_status"].replace("_", "\\_")
         scen_tex = r["label"].replace("->", "$\\to$").replace("_", "\\_").replace("&", "\\&").replace("%", "\\%")
+        basis_tex = "Empirical" if "Empirical" in r["evidence"] else "Calibrated"
         lines.append(
-            f"{r['num']} & {scen_tex} & {r['m']} & {r['n_planned']} & {r['k_crit']} & {raw_s} & {cln_s} & {lcb_s} & \\texttt{{{verdict_tex}}} \\\\"
+            f"{r['num']} & {scen_tex} & {basis_tex} & {r['m']} & {r['n_planned']} & {r['k_crit']} & {raw_s} & {cln_s} & {lcb_s} & \\texttt{{{verdict_tex}}} \\\\"
         )
     lines += [
         "\\bottomrule",
@@ -276,14 +291,105 @@ def write_latex(rows: list, hb: dict, tex_path: str):
         f.write("\n".join(lines))
 
 
+def write_pdf(rows: list, hb: dict, fig_path: str, pdf_path: str):
+    """Compiles a clean, anonymous-metadata PDF report via pdflatex embedding Figure 1 and Case #1-#10."""
+    pdflatex = shutil.which("pdflatex")
+    if not pdflatex:
+        raise RuntimeError("pdflatex not found on PATH; cannot build PDF.")
+
+    def tex_esc(s: str) -> str:
+        return (
+            s.replace("\\", "\\textbackslash{}")
+            .replace("&", "\\&")
+            .replace("%", "\\%")
+            .replace("$", "\\$")
+            .replace("#", "\\#")
+            .replace("_", "\\_")
+            .replace("->", "$\\to$")
+        )
+
+    table_rows = []
+    for r in rows:
+        raw_s = f"{r['raw_pct_exact']:.2f}\\%" if r["raw_pct_exact"] is not None else "--"
+        cln_s = f"{r['clean_pct_exact']:.2f}\\%" if r["clean_pct_exact"] is not None else f"{hb['pooled_median_pct']:.2f}\\%"
+        lcb_s = f"{r['lcb_bonf']:.4f}" if r["lcb_bonf"] is not None else "$>0.55$"
+        ood_s = f"{r['ood_pct']:.2f}\\%" if r["ood_pct"] is not None else "$\\ge 50.0\\%$"
+        basis_s = "\\textbf{Empirical}" if "Empirical" in r["evidence"] else "Calibrated"
+        table_rows.append(
+            f"{r['num']} & {tex_esc(r['label'])} & {basis_s} & {r['m']} & {r['n_planned']} & "
+            f"{r['k_crit']} & {raw_s} & {cln_s} & {lcb_s} & {ood_s} & \\texttt{{{tex_esc(r['scope_status'])}}} \\\\"
+        )
+
+    case_items = []
+    for r in rows:
+        tag = "\\textbf{[Empirical Dataset Evaluation]}" if "Empirical" in r["evidence"] else "\\textbf{[Calibrated Deployment Scenario]}"
+        case_items.append(
+            f"\\item \\textbf{{Case \\#{r['num']}: {tex_esc(r['label'])}}} {tag} "
+            f"(\\texttt{{{r['fingerprint']}}}, verdict: \\texttt{{{tex_esc(r['scope_status'])}}}) --- {tex_esc(r['desc'])}"
+        )
+
+    with tempfile.TemporaryDirectory() as td:
+        fig_abs = os.path.abspath(fig_path)
+        fig_copy = os.path.join(td, "fig1.png")
+        shutil.copy2(fig_abs, fig_copy)
+        tex_doc = "\n".join([
+            r"\documentclass[10pt,letterpaper]{article}",
+            r"\usepackage[margin=0.6in]{geometry}",
+            r"\usepackage{amsmath,booktabs,graphicx,xcolor,enumitem,array}",
+            r"\usepackage[T1]{fontenc}",
+            r"\pdfinfo{/Title (CLAIM + RCLAIM Case Studies #1-#10) /Author () /Subject (Deterministic Gate & Power Verification) /Keywords ()}",
+            r"\setlength{\parindent}{0pt}",
+            r"\setlength{\parskip}{4pt}",
+            r"\begin{document}",
+            r"{\Large\bfseries RCLAIM + CLAIM Case Studies (\#1--\#10): Verified Audit Portfolio}\\[3pt]",
+            r"{\small Generated deterministically from \texttt{claim\_core.py}, \texttt{profiles/profile\_check.py}, \texttt{profiles/case\_*.json}, and \texttt{expected/layer2\_*} via \texttt{python reproduce\_cases.py --simulate}.}",
+            r"\vspace{6pt}",
+            r"\begin{center}\fbox{\parbox{0.96\linewidth}{\small\textbf{Evidence Scope Notice:} Cases \textbf{\#1 (\texttt{hotel\_deception})} and \textbf{\#5 (HypoBench 768)} are \textbf{Empirical Dataset Evaluations} derived directly from shipped benchmark data. Cases \textbf{\#2--\#4 and \#6--\#10} are \textbf{Calibrated Deployment Scenarios} parameterized to verify specific CLAIM/RCLAIM gates (OOD shift, cluster $D_{\text{eff}}$, tie-handling, proxy-judge calibration, copy filtering, and non-text AST ablations).}}\end{center}",
+            r"\section*{1. Visual Comparison (Raw vs.\ Clean Win Rate vs.\ 1-Sided LCB)}",
+            r"\begin{center}\includegraphics[width=0.98\linewidth]{fig1.png}\end{center}",
+            r"\section*{2. Deterministic Case Study Summary Table}",
+            r"\begin{center}\scriptsize\setlength{\tabcolsep}{3.5pt}",
+            r"\begin{tabular}{rllrrrrrrrl}",
+            r"\toprule",
+            r"\# & Use Case & Basis & $m$ & $n_{\text{clean}}$ & $k_{\text{crit}}$ & Raw & Clean & LCB & OOD & CLAIM Verdict \\",
+            r"\midrule",
+            *table_rows,
+            r"\bottomrule",
+            r"\end{tabular}\end{center}",
+            r"\section*{3. Case-by-Case Descriptions (\#1--\#10)}",
+            r"\begin{itemize}[leftmargin=1.4em,itemsep=3pt]",
+            *case_items,
+            r"\end{itemize}",
+            r"\section*{4. Reproducibility}",
+            r"Reproduce all profiles, CSV/JSON/LaTeX summaries, Figure 1, \texttt{CASE\_STUDIES.md}, and this PDF with:",
+            r"\begin{verbatim}",
+            "python reproduce_cases.py --simulate --reps 5000 --out case_studies \\",
+            "  --fig case_studies/fig1_case_studies.png --md CASE_STUDIES.md \\",
+            "  --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf",
+            r"\end{verbatim}",
+            r"\end{document}",
+        ])
+        tex_file = os.path.join(td, "report.tex")
+        with open(tex_file, "w", encoding="utf-8") as f:
+            f.write(tex_doc)
+        for _ in range(2):
+            res = subprocess.run([pdflatex, "-interaction=nonstopmode", "report.tex"], cwd=td, capture_output=True, text=True)
+            if res.returncode != 0:
+                err_lines = "\n".join(line for line in res.stdout.splitlines() if line.startswith("!") or "Error" in line or "Undefined" in line)
+                raise RuntimeError(f"pdflatex failed:\n{err_lines}\n---\n{res.stdout[:2000]}\n{res.stderr}")
+        os.makedirs(os.path.dirname(os.path.abspath(pdf_path)), exist_ok=True)
+        shutil.copy2(os.path.join(td, "report.pdf"), pdf_path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--simulate", action="store_true", help="Run profile_check.simulate() on every profile")
     ap.add_argument("--reps", type=int, default=5000)
-    ap.add_argument("--out", default=os.path.join(ROOT, "work", "cases_repro"), help="Directory to write summary JSON/CSV (pass '' to skip)")
-    ap.add_argument("--fig", default=os.path.join(ROOT, "work", "cases_repro", "fig1_case_studies.png"), help="Path to save 300-DPI Figure 1 PNG (pass '' to skip)")
+    ap.add_argument("--out", default=os.path.join(ROOT, "case_studies"), help="Directory to write summary JSON/CSV (pass '' to skip)")
+    ap.add_argument("--fig", default=os.path.join(ROOT, "case_studies", "fig1_case_studies.png"), help="Path to save 300-DPI Figure 1 PNG (pass '' to skip)")
     ap.add_argument("--md", default=os.path.join(ROOT, "CASE_STUDIES.md"), help="Path to save Markdown CASE_STUDIES.md (pass '' to skip)")
-    ap.add_argument("--tex", default=os.path.join(ROOT, "work", "cases_repro", "case_studies_table.tex"), help="Path to save LaTeX table .tex (pass '' to skip)")
+    ap.add_argument("--tex", default=os.path.join(ROOT, "case_studies", "case_studies_table.tex"), help="Path to save LaTeX table .tex (pass '' to skip)")
+    ap.add_argument("--pdf", default=os.path.join(ROOT, "case_studies", "CASE_STUDIES.pdf"), help="Path to compile descriptive PDF report (pass '' to skip)")
     args = ap.parse_args()
 
     prof_paths = sorted(glob.glob(os.path.join(ROOT, "profiles", "case_*.json")))
@@ -370,6 +476,9 @@ def main():
     if args.tex:
         write_latex(rows, hb, args.tex)
         print(f"Saved LaTeX table to {args.tex}")
+    if args.pdf:
+        write_pdf(rows, hb, args.fig, args.pdf)
+        print(f"Saved PDF report to {args.pdf}")
 
 
 if __name__ == "__main__":
