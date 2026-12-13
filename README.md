@@ -33,6 +33,11 @@ Steps (also runnable one at a time: `bash reproduce.sh <step>`): `data` (HypoBen
 
 `case_studies/` holds a portfolio of 10 scenarios (`CASE_STUDIES.pdf`, `CASE_STUDIES.md`, `case_studies_table.tex`, `fig1_case_studies.png`, `cases_summary.csv`, `cases_summary.json`): 2 empirical cases (`hotel_deception` archived summary counts and the HypoBench 768-hypothesis audit aggregated from `expected/layer2_*`) and 8 synthetic scenarios demonstrating the gate under specific `(n, k, OOD)` conditions. Regenerate with `python reproduce_cases.py --simulate`.
 
+## Interactive Demo & Practitioner Brief
+
+* **Launch Interactive UI (Zero Setup):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/2503e51092-RStack/CLAIM/blob/main/notebooks/CLAIM_Lite.ipynb)
+* **Practitioner & Client Brief (PDF):** [Download `claim_practitioner_takeaway.pdf`](docs/claim_practitioner_takeaway.pdf)
+
 ## Cite
 
 See `CITATION.cff` or cite the archived release directly:
