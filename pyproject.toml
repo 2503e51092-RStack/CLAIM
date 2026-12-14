@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "claim-gate"
+name = "rstack-claim"
 version = "2.6.1"
 description = "Pre-registered statistical gate for defensible LLM and prompt pairwise win-rate claims"
 readme = "README.md"
