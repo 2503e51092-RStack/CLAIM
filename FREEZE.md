@@ -51,4 +51,4 @@ Result-table fingerprints (sha256 prefix over sorted CSV contents):
    It targets LLM prompt tics. For human-text tasks run it as a sensitivity analysis or replace it. Filter-off rerun of the Layer 2 audit
    (Muse): strict 24 -> 21 certified, selected 28 -> 32.
 3. Binary wins only: no effect sizes. Independence of pairs is assumed (see simulation F for the clustered correction).
-4. Licence not yet chosen.
+4. Licence: MIT for code (`LICENSE`); CC BY 4.0 for documentation and tables (`LICENSES.md`).

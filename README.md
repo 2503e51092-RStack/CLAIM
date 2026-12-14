@@ -1,90 +1,155 @@
-# CLAIM v2.6.1: release and reproduction package
+# CLAIM — Pre-Registered Statistical Gate for LLM & Prompt Claims
 
 [![Tests](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml/badge.svg)](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25120855.svg)](https://doi.org/10.5281/zenodo.25120855)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/2503e51092-RStack/CLAIM/blob/main/notebooks/CLAIM_Lite.ipynb)
+[![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSES.md)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
-A pre-registered gate for pairwise win-rate claims (exact binomial gate with Bonferroni correction against a 0.55 margin, train-fitted confounder residualisation, label-free leakage filtering, single-shot split ledger, and OOD non-inferiority). The repository includes the frozen core (`claim_core.py`), the simulation study, the known-truth validation on HypoBench admission data, and the audit of 768 LLM-generated hypotheses.
+**Stop shipping noisy A/B wins.** Most pairwise LLM evaluations report raw win rates against `50%`, ignore response-length confounders, reuse holdout splits across prompt iterations, and skip multiple-testing penalties—turning chance or formatting shortcuts into "improvements."
 
-## Install and quick example
+**CLAIM (`v2.6.1`, frozen core)** is a pre-registered statistical gate that certifies a pairwise win-rate claim **only** when a multiplicity-corrected exact Clopper-Pearson lower confidence bound clears a pre-registered margin (`0.55`) across two locked splits (`cal` and `test`), after train-fitted confounder residualization, label-free shortcut/tic filtering, a selection-bias guard, and an out-of-distribution (OOD) non-inferiority check.
 
-Install the package locally via `pyproject.toml` (`claim-gate`), or install the exact pinned environment in `requirements.txt` for bit-for-bit reproduction:
+> **Key Empirical Result (HypoBench Audit):** Across 768 executable LLM-generated hypotheses (`384` per model), strict-multiplicity CLAIM certified **32** (`24` Muse Spark 1.3 + `8` Gemini 3.5 Flash) and **53** under pre-specified top-3 selection (`28` + `25`)—whereas an uncorrected-against-chance baseline certified `122` and `133` ([`claims_register.md`](claims_register.md)).
 
-```bash
-pip install .
-```
+<p align="center">
+  <img src="case_studies/fig1_case_studies.png" alt="Raw vs. CLAIM Clean Win Rates and 1-Sided Exact Lower Bounds across Cases #1-#10" width="96%">
+</p>
 
-Run the frozen gate on calibration, test, and optional OOD win vectors:
+> **Validation & Portfolio Scope ([`CASE_STUDIES.md`](CASE_STUDIES.md) | [`CASE_STUDIES.pdf`](case_studies/CASE_STUDIES.pdf)):** Empirical validation in CLAIM covers pairwise text tasks and executable text-feature hypotheses: Cases **`#1` (`hotel_deception` summary counts)** and **`#5` (HypoBench 768-hypothesis audit from `expected/layer2_*`)** (`[E]`, Tier 0). Cases **`#2–#4` and `#6–#10`** (`[S]`, Tier 2/3) are synthetic gate-behavior scenarios generated from fixed `(n, k, OOD k)` counts to demonstrate multiplicity, OOD collapse, cluster design-effect deflation, tie handling, copy leakage, and non-text AST confounders, and require domain-specific ablations before production use (see [`profiles/CLIENT_PROFILE_GUIDE.md`](profiles/CLIENT_PROFILE_GUIDE.md)).
 
-```python
-import numpy as np
-from claim_core import ValidationLedger, evaluate_hypotheses
+---
 
-rng = np.random.default_rng(7)
-n = 250
-cal_wins = {"h1": (rng.random(n) < 0.72).astype(int)}
-test_wins = {"h1": (rng.random(n) < 0.70).astype(int)}
-ood_wins = {"h1": (rng.random(n) < 0.68).astype(int)}
-
-res = evaluate_hypotheses(
-    cal_wins=cal_wins,
-    test_wins=test_wins,
-    cal_ids=[f"c{i}" for i in range(n)],
-    test_ids=[f"t{i}" for i in range(n)],
-    ood_wins=ood_wins,
-    ood_ids=[f"o{i}" for i in range(n)],
-    ledger=ValidationLedger(),
-    require_ood=True,
-)
-print(res[["hypothesis", "acc_cal_clean", "lcb_bonf_test", "scope_status"]].to_string(index=False))
-```
-
-## Error control and power
+## Error Control and Power
 
 ![Error control and cross-domain power](docs/fig_error_vs_power.png)
 
-Simulation results from `expected/sims/tables/A_error_control.csv` and `expected/sims/tables/B_power.csv` ($N = 250$ pairs per split). Family-wise false-claim rate stays at or below $\alpha = 0.05$ on the calibration split and drops below $0.003$ across the full `Cal + Test + OOD` stack, while cross-domain power rises with true win rate $p_{\text{true}}$ and falls as family size $m$ grows.
+Simulation results from [`expected/sims/tables/A_error_control.csv`](expected/sims/tables/A_error_control.csv) and [`expected/sims/tables/B_power.csv`](expected/sims/tables/B_power.csv) ($N = 250$ pairs per split). Family-wise false-claim rate stays at or below $\alpha = 0.05$ on the calibration split and drops below $0.003$ across the full `Cal + Test + OOD` stack, while cross-domain power rises with true win rate $p_{\text{true}}$ and falls as family size $m$ grows.
 
-## Validation scope
+---
 
-Empirical validation in CLAIM covers pairwise text tasks and executable text-feature hypotheses (`hotel_deception` summary counts and the 768-hypothesis HypoBench audit; Tier 0). In `case_studies/`, Cases `#2`–`#4` and `#6`–`#10` (including RAG copy leakage, Code/SQL confounders, clustered support sessions, legal ties, and hybrid judge budgets) are synthetic demonstrations (Tier 2/3) built to show gate behaviour and require domain-specific ablations before production use (see `profiles/CLIENT_PROFILE_GUIDE.md`).
+## Try It in 30 Seconds
 
-## Reproduce everything
+### Option A: Zero-Setup Interactive Explorer & Practitioner Brief
+* **Colab Interactive UI (presets, custom CSV audit, SHA-256 receipts):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/2503e51092-RStack/CLAIM/blob/main/notebooks/CLAIM_Lite.ipynb)
+* **One-Page Practitioner & Client Brief (PDF):** [`docs/claim_practitioner_takeaway.pdf`](docs/claim_practitioner_takeaway.pdf)
 
+### Option B: Install & Audit Your Own Pairwise Eval CSV
 ```bash
-pip install -r requirements.txt          # pinned versions, Python 3.12
-bash reproduce.sh                        # about 15 minutes on one CPU; needs git and github.com for the pinned data
+pip install git+https://github.com/2503e51092-RStack/CLAIM.git
 ```
 
-Note: `layer2` uses Python's POSIX `resource` module (`sims/sandbox_run.py`) to sandbox LLM-generated code and requires Linux, macOS, or WSL.
+```bash
+# Audit a CSV with columns: prompt, output_a, output_b, winner ('A' / 'B' / 'tie')
+claim-gate audit eval.csv --m 4
 
-Steps (also runnable one at a time: `bash reproduce.sh <step>`): `data` (HypoBench datasets pinned at commit `7e4bbc341ee90b7efaa607f67a81543cd68cdf2e`), `tests` (18 tests: 13 for the frozen core, 5 for the client-profile planner), `prompts` (regenerates the 48 prompts and checks they are byte-identical), `sims` (experiments A to I), `layer1` (known-truth validation), `layer2` (scores the 768 saved hypotheses in a restricted process and runs the audit, plus the tic-filter-off sensitivity run), `mech` (mechanism clustering), `extras` (recomputes every number quoted in the paper that is not in a main table), `check` (compares all 29 output tables with `expected/`, numeric tolerance `1e-6`).
+# Plan sample size & run Monte Carlo error-control checks BEFORE touching test data
+claim-gate plan profiles/client_profile_template.json --simulate
 
-## What is and is not reproducible bit for bit
+# Verify frozen v2.6.1 core checksums against FREEZE.md
+claim-gate verify
+```
 
-- Reproducible: everything downstream of the saved model outputs (`responses/`), with fixed seeds. A fresh run in a new directory matched the earlier frozen outputs in all 29 tables.
-- Not reproducible by rerunning: the LLM calls themselves. `responses/` holds the exact outputs of Meta AI Muse Spark 1.3 (temperature not recorded; chat interface) and gemini-3.5-flash (temperature 1.0). Regenerating hypotheses gives different text.
-- Environment: results were produced with `numpy 2.5.4`, `scipy 1.18.1`, `pandas 3.0.6`, `matplotlib 3.11.2`. Other versions should match within the check tolerance but are untested.
+### Option C: Python API (`claim_core.evaluate_hypotheses`)
+```python
+import claim_core as C
 
-## Layout
+tic = C.TextPromptShortcutDetector()
+cal_leak = tic.flag_shortcuts(cal_a, cal_b)
+test_leak = tic.flag_shortcuts(test_a, test_b)
 
-- `claim_core.py` the frozen core (v2.6.1; SHA-256 and changelog in `FREEZE.md`); `claim_fast.py` vectorised copy of the decision rule used for simulation (tested equal to the core); `tests/`.
-- `sims/` experiment scripts; `llm_pack/` prompts, pre-registration (`PREREGISTRATION.md`), assembly and API helper scripts; `responses/` saved model outputs.
-- `claims_register.md`, `prereg_scorecard.md`, `references.bib`, `pyproject.toml`.
+ledger = C.ValidationLedger()  # single-shot split lock (blocks replay & role rotation)
+verdicts = C.evaluate_hypotheses(
+    cal_wins={"H1": cal_wins},
+    test_wins={"H1": test_wins},
+    cal_ids=cal_ids,
+    test_ids=test_ids,
+    leakage_flag=cal_leak,
+    test_leakage_flag=test_leak,
+    ood_wins={"H1": ood_wins},
+    ood_ids=ood_ids,
+    ledger=ledger,  # defaults: thr=0.55, alpha=0.05, min_clean_n=50
+)
+print(verdicts[["hypothesis", "scope_status", "lcb_bonf_test", "cross_domain_confirmed"]])
+```
 
-## Running it for a client
+---
 
-`profiles/` holds a client profile template, a planner and validator (`profile_check.py`: constants, power plan, error-control simulation, fingerprint) and a guide with validation tiers and a report outline. These are additions; the frozen core is unchanged.
+## What the Frozen Gate Enforces (`v2.6.1`)
 
-`case_studies/` holds 10 scenarios (`CASE_STUDIES.pdf`, `CASE_STUDIES.md`, `case_studies_table.tex`, `fig1_case_studies.png`, `cases_summary.csv`, `cases_summary.json`): 2 empirical cases (`hotel_deception` archived summary counts and the HypoBench 768-hypothesis audit aggregated from `expected/layer2_*`) and 8 synthetic scenarios demonstrating the gate under specific `(n, k, OOD)` conditions. Regenerate with `python reproduce_cases.py --simulate`.
+| Gate Component | Frozen Rule (`claim_core.py`) | Failure Mode Blocked |
+|---|---|---|
+| **Composite Null & FWER** | Exact binomial test & Clopper-Pearson LCB $\ge 0.55$ at $\alpha / m$ (`0.05 / m`), `n_clean >= 50` on both `cal` and `test` | False discoveries from $p_0 = 0.50$ jitter, small-$n$ noise, and multi-prompt fishing |
+| **Confounder Hygiene** | Train-fitted `[1%, 99%]` Winsorization + ridge-regularized (`1.0`) linear length residualization (`TextLengthSanitizer`) | Verbosity / response-length shortcuts inflated by LLM judges |
+| **Label-Free Leakage Guard** | `TextPromptShortcutDetector` + selection-bias guard (`sel_gap <= 0.05`, no `acc_raw < thr <= acc_clean` straddle) | Prompt-tic / boilerplate artifacts and post-filter cherry-picking |
+| **Single-Shot Split Ledger** | `ValidationLedger` hashes `cal`, `test`, `train`, and `ood` IDs to block replay, subset reuse, and role rotation | Adaptive holdout peeking and split-fishing |
+| **OOD Non-Inferiority** | `LCB_OOD >= 0.50` (`OOD_NI_MARGIN = 0.05`) and `|acc_cal_clean - acc_ood_clean| <= 0.10` (`require_ood=False` allowed for `IN_DOMAIN_ONLY`) | Domain-brittle heuristics that collapse under distribution shift |
 
-## Interactive Demo & Practitioner Brief
+For custom designs (different thresholds, clustered turns, high ties, proxy judges, or non-text domains), see [`profiles/CLIENT_PROFILE_GUIDE.md`](profiles/CLIENT_PROFILE_GUIDE.md) for the Tier 0–3 validation protocol.
 
-- Launch Interactive UI (Zero Setup): [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/2503e51092-RStack/CLAIM/blob/main/notebooks/CLAIM_Lite.ipynb)
-- Practitioner & Client Brief (PDF): [Download `claim_practitioner_takeaway.pdf`](docs/claim_practitioner_takeaway.pdf)
+---
 
-## Cite
+## Reproduce the Paper (`reproduce.sh`)
 
-See `CITATION.cff` or cite the archived release directly:
+```bash
+git clone https://github.com/2503e51092-RStack/CLAIM.git
+cd CLAIM
+pip install -r requirements.txt          # pinned versions, Python 3.12
+bash reproduce.sh                        # ~15 minutes on one CPU; requires git and github.com for pinned data
+```
+
+> **Note:** `layer2` uses Python's POSIX `resource` module (`sims/sandbox_run.py`) to sandbox LLM-generated code and requires Linux, macOS, or WSL.
+
+Steps (also runnable individually via `bash reproduce.sh <step>`):
+* `data` — downloads HypoBench datasets pinned at commit `7e4bbc341ee90b7efaa607f67a81543cd68cdf2e`
+* `tests` — runs all 22 unit and CLI verification tests (`13` core, `6` client-profile planner, `3` CLI)
+* `prompts` — regenerates the 48 prompts and verifies byte-identity against `llm_pack/prompts.jsonl`
+* `sims` & `extension` — simulation studies `A`–`I` and post-hoc two-stage adaptive extension
+* `layer1` — known-truth validation on HypoBench admission variants
+* `layer2` — sandboxed scoring and audit of 768 saved LLM hypotheses (+ tic-filter-off sensitivity run)
+* `mech` & `extras` — mechanism clustering and auxiliary paper statistics
+* `check` — compares all 29 generated output tables against [`expected/`](expected/) (`1e-6` tolerance)
+
+To regenerate the 10-case portfolio ([`CASE_STUDIES.md`](CASE_STUDIES.md), `fig1_case_studies.png`, LaTeX table, and PDF):
+```bash
+python reproduce_cases.py --simulate --reps 5000 --out case_studies \
+  --fig case_studies/fig1_case_studies.png --md CASE_STUDIES.md \
+  --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf
+```
+
+### What Is and Is Not Reproducible Bit for Bit
+* **Reproducible:** Everything downstream of [`responses/`](responses/) with fixed seeds. Fresh runs match [`expected/`](expected/) across all 29 tables.
+* **Not reproducible by rerunning:** Live LLM sampling. [`responses/`](responses/) stores the exact outputs of Meta AI Muse Spark 1.3 (chat interface; temperature not recorded) and `gemini-3.5-flash` (temperature `1.0`).
+* **Pinned paper environment:** `numpy==2.5.4`, `scipy==1.18.1`, `pandas==3.0.6`, `matplotlib==3.11.2`, `pytest==9.2.0` (`requirements.txt`). For general usage in existing ML environments, install via `pyproject.toml` (`pip install -e .`).
+
+---
+
+## Stability & Scope
+
+| Tier | Contents | Stability Guarantee |
+|---|---|---|
+| **Frozen Core (`v2.6.1`)** | [`claim_core.py`](claim_core.py), [`claim_fast.py`](claim_fast.py) | **Semantically frozen** (SHA-256 locked in [`FREEZE.md`](FREEZE.md); verify with `claim-gate verify`). Safe to depend on directly. |
+| **Paper Reproduction Archive** | [`reproduce.sh`](reproduce.sh), [`sims/`](sims/), [`llm_pack/`](llm_pack/), [`responses/`](responses/), [`expected/`](expected/), [`tests/`](tests/) | **Verified artifact** — matches all 29 tables in `expected/` (`1e-6` tolerance) and passes unit/equivalence tests. |
+| **Practitioner Extensions** | [`profiles/`](profiles/), [`case_studies/`](case_studies/), [`claim_cli.py`](claim_cli.py), [`notebooks/CLAIM_Lite.ipynb`](notebooks/CLAIM_Lite.ipynb), [`docs/`](docs/) | **Downstream tooling** — planning, CLI, interactive UI, and case-study portfolio built on top of the frozen core without altering it. |
+
+---
+
+## Repository Layout
+
+* [`claim_core.py`](claim_core.py) — Frozen v2.6.1 core (SHA-256 and changelog in [`FREEZE.md`](FREEZE.md))
+* [`claim_fast.py`](claim_fast.py) — Vectorized decision rule used for large simulations (tested equivalent to `claim_core`)
+* [`claim_cli.py`](claim_cli.py) — CLI (`audit`, `plan`, `verify`) and [`pyproject.toml`](pyproject.toml) package metadata
+* [`profiles/`](profiles/) — Client profile template, validator/simulator (`profile_check.py`), Tier 0–3 guide, and 10 case profiles
+* [`case_studies/`](case_studies/) & [`CASE_STUDIES.md`](CASE_STUDIES.md) — 10-scenario verification portfolio (`CASE_STUDIES.pdf`, Figure 1, LaTeX table)
+* [`notebooks/CLAIM_Lite.ipynb`](notebooks/CLAIM_Lite.ipynb) — Zero-setup Colab explorer & CSV auditor
+* [`sims/`](sims/), [`llm_pack/`](llm_pack/), [`responses/`](responses/), [`expected/`](expected/) — Full simulation, pre-registration (`PREREGISTRATION.md`), saved LLM hypotheses, and reference tables
+* [`claims_register.md`](claims_register.md), [`prereg_scorecard.md`](prereg_scorecard.md), [`references.bib`](references.bib) — Verified claims boundaries and deviations log
+
+---
+
+## Citation
+
+See [`CITATION.cff`](CITATION.cff) or cite the archived Zenodo release:
 
 ```bibtex
 @software{pasha_shaik_2026_claim,
@@ -99,7 +164,6 @@ See `CITATION.cff` or cite the archived release directly:
 }
 ```
 
-## Notes
-
-- `hb_loader.py` reads HypoBench files by file name and never opens the `.pkl` files shipped with the data.
-- Licences: code is licensed under the MIT License (`LICENSE`); documentation, tables, and the upstream MIT notice for the training excerpts in `llm_pack/` are detailed in `LICENSES.md`.
+## Notes & Licences
+* [`hb_loader.py`](hb_loader.py) loads HypoBench files strictly by filename and never deserializes shipped `.pkl` files.
+* **Code:** MIT License ([`LICENSE`](LICENSE)). **Documentation, tables, and upstream MIT notice for `llm_pack/` training excerpts:** [`LICENSES.md`](LICENSES.md) (CC BY 4.0).

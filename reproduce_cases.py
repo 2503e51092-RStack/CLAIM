@@ -113,16 +113,16 @@ def load_hypobench_summary():
 
 
 CASE_META = {
-    "case_01_deception.json":         dict(num=1,  data_source="empirical", evidence="Empirical Dataset",  short="#1 Deception (m=14, n=124)",        label="Deception Detection (hotel_deception)",    badge="REJECTED (underpowered m=14)",   desc="Replays archived hotel_deception summary counts across 14 deception cues; multiplicity (m=14, alpha_adj=0.00357) and text-length sanitization drop clean win rate to 62.10% (LCB=0.4966 < 0.55)."),
-    "case_02_support_distill.json":   dict(num=2,  data_source="synthetic", evidence="Synthetic Scenario", short="#2 Support Distill v2 (m=2, n=220)", label="Support Distillation (v1 -> v2)",          badge="CERTIFIED (OOD 58.0%)",          desc="Synthetic distillation scenario illustrating token-length parity and a shifted billing-escalation OOD holdout (LCB=0.5597, OOD=58.00%)."),
-    "case_03_markdown_bias.json":     dict(num=3,  data_source="synthetic", evidence="Synthetic Scenario", short="#3 Markdown Bias (m=1, n=200)",      label="LLM Judge Markdown/Length Bias",           badge="REJECTED (OOD 47.5% < 50%)",     desc="Synthetic formatting-confounder scenario: 63.50% in-domain clean win rate (LCB=0.5753) collapses to 47.50% (<50% NI floor, shift=0.160 > 0.10) on plain-text OOD."),
-    "case_04_prompt_search.json":     dict(num=4,  data_source="synthetic", evidence="Synthetic Scenario", short="#4 Prompt Search (m=20->2, n=250)",  label="Prompt Search (Two-Stage m=20->2)",        badge="CERTIFIED (OOD 57.0%)",          desc="Synthetic two-split selection scenario: 20 candidate prompts screened on validation, locking only the top m=2 survivors for independent test & OOD confirmation (LCB=0.5526)."),
-    "case_05_hypobench_768.json":     dict(num=5,  data_source="empirical", evidence="Empirical Dataset",  short="#5 HypoBench Audit (768 hyps)",      label="HypoBench 768-Hypothesis Audit",           badge="AUDIT: 32 STRICT / 53 SEL.",     desc="Empirical audit of 768 executable LLM hypotheses (Muse & Gemini in expected/layer2_*); sandbox AST execution + Bonferroni gating certify 32 strict / 53 selected."),
-    "case_06_clustered_support.json": dict(num=6,  data_source="synthetic", evidence="Synthetic Scenario", short="#6 Clustered Support (n_eff=137)",   label="Multi-Turn Clustered Support (D_eff=1.75)",badge="REJECTED (cluster n_eff=137)",   desc="Synthetic clustered-session scenario (4 turns/chat, ICC=0.25): nominal N=240 deflates via D_eff=1.75 to n_eff=137, raising k_crit to 86 so 85/137 (LCB=0.5471) fails."),
-    "case_07_legal_ties.json":        dict(num=7,  data_source="synthetic", evidence="Synthetic Scenario", short="#7 Legal Review (35% Ties, n=270)", label="Legal Clause Review (35% Ties)",           badge="CERTIFIED (OOD 59.0%)",          desc="Synthetic high-tie legal adjudication scenario (35% ties) illustrating why dropping ties (tie_rule='drop', n_clean=270, LCB=0.5905) preserves power vs. coin-flipping ties."),
-    "case_08_hybrid_judge.json":      dict(num=8,  data_source="synthetic", evidence="Synthetic Scenario", short="#8 Hybrid Budget ($1,200, n=600)",   label="Hybrid Human/LLM Judge Budget",            badge="CERTIFIED (OOD 61.3%)",          desc="Synthetic proxy-judge deployment scenario pairing n=600 LLM proxy evaluations with 200 human gold-audit items and a 150-item OOD spot-check (LCB=0.5758)."),
-    "case_09_rag_leakage.json":       dict(num=9,  data_source="synthetic", evidence="Synthetic Scenario", short="#9 RAG Copy Leakage (m=2, n=242)",   label="Enterprise RAG Citation/Copy Leakage",     badge="REJECTED (copy filter)",         desc="Synthetic RAG leakage scenario where tic/verbatim-copy filtering strips inflated raw wins (65.70% -> 59.50% clean, LCB=0.5303 < 0.55) to block memorized regurgitation."),
-    "case_10_code_sql.json":          dict(num=10, data_source="synthetic", evidence="Synthetic Scenario", short="#10 Code Boilerplate (m=3, n=220)",  label="Code/SQL Boilerplate Confounders",         badge="REJECTED (comment/AST bias)",    desc="Synthetic non-text Code/SQL scenario requiring domain ablations (ablations_for_changed_gates); AST-comment verbosity sanitization reduces 66.36% raw to 58.64% clean (LCB=0.5125)."),
+    "case_01_deception.json":         dict(num=1,  data_source="empirical", evidence="Empirical Dataset",  short="#1 [E] Deception (m=14, n=124)",       label="Deception Detection (hotel_deception)",    badge="REJECTED (underpowered m=14)",   desc="Replays archived hotel_deception summary counts across 14 deception cues; multiplicity (m=14, alpha_adj=0.00357) and text-length sanitization drop clean win rate to 62.10% (LCB=0.4966 < 0.55)."),
+    "case_02_support_distill.json":   dict(num=2,  data_source="synthetic", evidence="Synthetic Scenario", short="#2 [S] Support Distill v2 (m=2, n=220)", label="Support Distillation (v1 -> v2)",          badge="CERTIFIED (OOD 58.0%)",          desc="Synthetic distillation scenario illustrating token-length parity and a shifted billing-escalation OOD holdout (LCB=0.5597, OOD=58.00%)."),
+    "case_03_markdown_bias.json":     dict(num=3,  data_source="synthetic", evidence="Synthetic Scenario", short="#3 [S] Markdown Bias (m=1, n=200)",      label="LLM Judge Markdown/Length Bias",           badge="REJECTED (OOD 47.5% < 50%)",     desc="Synthetic formatting-confounder scenario: 63.50% in-domain clean win rate (LCB=0.5753) collapses to 47.50% (<50% NI floor, shift=0.160 > 0.10) on plain-text OOD."),
+    "case_04_prompt_search.json":     dict(num=4,  data_source="synthetic", evidence="Synthetic Scenario", short="#4 [S] Prompt Search (m=20->2, n=250)",  label="Prompt Search (Two-Stage m=20->2)",        badge="CERTIFIED (OOD 57.0%)",          desc="Synthetic two-split selection scenario: 20 candidate prompts screened on validation, locking only the top m=2 survivors for independent test & OOD confirmation (LCB=0.5526)."),
+    "case_05_hypobench_768.json":     dict(num=5,  data_source="empirical", evidence="Empirical Dataset",  short="#5 [E] HypoBench Audit (768 hyps)",      label="HypoBench 768-Hypothesis Audit",           badge="AUDIT: 32 STRICT / 53 SEL.",     desc="Empirical audit of 768 executable LLM hypotheses (Muse & Gemini in expected/layer2_*); sandbox AST execution + Bonferroni gating certify 32 strict / 53 selected."),
+    "case_06_clustered_support.json": dict(num=6,  data_source="synthetic", evidence="Synthetic Scenario", short="#6 [S] Clustered Support (n_eff=137)",   label="Multi-Turn Clustered Support (D_eff=1.75)",badge="REJECTED (cluster n_eff=137)",   desc="Synthetic clustered-session scenario (4 turns/chat, ICC=0.25): nominal N=240 deflates via D_eff=1.75 to n_eff=137, raising k_crit to 86 so 85/137 (LCB=0.5471) fails."),
+    "case_07_legal_ties.json":        dict(num=7,  data_source="synthetic", evidence="Synthetic Scenario", short="#7 [S] Legal Review (35% Ties, n=270)", label="Legal Clause Review (35% Ties)",           badge="CERTIFIED (OOD 59.0%)",          desc="Synthetic high-tie legal adjudication scenario (35% ties) illustrating why dropping ties (tie_rule='drop', n_clean=270, LCB=0.5905) preserves power vs. coin-flipping ties."),
+    "case_08_hybrid_judge.json":      dict(num=8,  data_source="synthetic", evidence="Synthetic Scenario", short="#8 [S] Hybrid Judge (n=600, 200 gold)",  label="Hybrid Human/LLM Judge Budget",            badge="CERTIFIED (OOD 61.3%)",          desc="Synthetic proxy-judge deployment scenario pairing n=600 LLM proxy evaluations with 200 human gold-audit items and a 150-item OOD spot-check (LCB=0.5758)."),
+    "case_09_rag_leakage.json":       dict(num=9,  data_source="synthetic", evidence="Synthetic Scenario", short="#9 [S] RAG Copy Leakage (m=2, n=242)",   label="Enterprise RAG Citation/Copy Leakage",     badge="REJECTED (copy filter)",         desc="Synthetic RAG leakage scenario where tic/verbatim-copy filtering strips inflated raw wins (65.70% -> 59.50% clean, LCB=0.5303 < 0.55) to block memorized regurgitation."),
+    "case_10_code_sql.json":          dict(num=10, data_source="synthetic", evidence="Synthetic Scenario", short="#10 [S] Code Boilerplate (m=3, n=220)",  label="Code/SQL Boilerplate Confounders",         badge="REJECTED (comment/AST bias)",    desc="Synthetic non-text Code/SQL scenario requiring domain ablations (ablations_for_changed_gates); AST-comment verbosity sanitization reduces 66.36% raw to 58.64% clean (LCB=0.5125)."),
 }
 
 # Deterministic case audit inputs aligned to the 10 case profiles
@@ -199,7 +199,8 @@ def plot_figure_1(rows: list, hb: dict, fig_path: str):
     ax.set_xticks(np.arange(48, 72, 2))
     ax.set_xticklabels([f"{x}%" for x in np.arange(48, 72, 2)], fontsize=8.8)
     ax.set_xlabel("Pairwise Win Rate / Family-Wise 1-Sided Exact Lower Confidence Bound (%)", fontsize=9.5, fontweight="bold")
-    ax.set_title("Raw vs. CLAIM Clean Win Rates & 1-Sided Exact Lower Bounds (Cases #1–#10)", fontsize=11.0, fontweight="bold", pad=10)
+    ax.set_title("Raw vs. CLAIM Clean Win Rates & 1-Sided Exact Lower Bounds (Cases #1–#10)", fontsize=11.0, fontweight="bold", pad=18)
+    ax.text(0.5, 1.015, "[E] Empirical dataset (#1, #5)   |   [S] Synthetic gate-behavior scenario (#2–#4, #6–#10)", transform=ax.transAxes, ha="center", va="bottom", fontsize=8.3, color="#475569")
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.23), ncol=3, frameon=True, fontsize=8.5)
     plt.tight_layout()
     os.makedirs(os.path.dirname(os.path.abspath(fig_path)), exist_ok=True)
@@ -297,7 +298,7 @@ def write_latex(rows: list, hb: dict, tex_path: str):
 
 
 def write_pdf(rows: list, hb: dict, fig_path: str, pdf_path: str):
-    """Compiles a clean, anonymous-metadata PDF report via pdflatex embedding Figure 1 and Case #1-#10."""
+    """Compiles a clean PDF report via pdflatex embedding Figure 1 and Case #1-#10."""
     pdflatex = shutil.which("pdflatex")
     if not pdflatex:
         raise RuntimeError("pdflatex not found on PATH; cannot build PDF.")
@@ -342,7 +343,7 @@ def write_pdf(rows: list, hb: dict, fig_path: str, pdf_path: str):
             r"\usepackage[margin=0.6in]{geometry}",
             r"\usepackage{amsmath,booktabs,graphicx,xcolor,enumitem,array}",
             r"\usepackage[T1]{fontenc}",
-            r"\pdfinfo{/Title (CLAIM Case Studies #1-#10) /Author () /Subject (Deterministic Gate & Power Verification) /Keywords ()}",
+            r"\pdfinfo{/Title (CLAIM Case Studies #1-#10) /Author (Mohammad Pasha, Mohammed Ali Shaik) /Subject (Deterministic Gate & Power Verification) /Keywords (CLAIM, statistical gate, LLM evaluation, pre-registration, reproducibility)}",
             r"\setlength{\parindent}{0pt}",
             r"\setlength{\parskip}{4pt}",
             r"\begin{document}",

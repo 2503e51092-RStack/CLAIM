@@ -5,10 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "claim-gate"
 version = "2.6.1"
-description = "Pre-registered statistical gate for pairwise win-rate evaluation"
+description = "Pre-registered statistical gate for defensible LLM and prompt pairwise win-rate claims"
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.12"
+requires-python = ">=3.10"
 authors = [
   { name = "Mohammad Pasha" },
   { name = "Mohammed Ali Shaik" },
@@ -16,13 +16,24 @@ authors = [
 keywords = [
   "evaluation",
   "statistical-testing",
-  "hypothesis-generation",
+  "hypothesis-validation",
+  "llm-evaluation",
   "pre-registration",
   "reproducibility",
 ]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
-  "numpy>=2.0",
-  "scipy>=1.14",
+  "numpy>=1.26",
+  "scipy>=1.11",
   "pandas>=2.0",
   "matplotlib>=3.8",
 ]
@@ -32,9 +43,12 @@ dev = ["pytest>=8.0"]
 llm = ["google-genai"]
 
 [project.urls]
-Repository = "https://github.com/2503e51092-RStack/CLAIM"
+Homepage = "https://github.com/2503e51092-RStack/CLAIM"
 DOI = "https://doi.org/10.5281/zenodo.25120855"
 
+[project.scripts]
+claim-gate = "claim_cli:main"
+
 [tool.setuptools]
-py-modules = ["claim_core", "claim_fast", "hb_loader"]
+py-modules = ["claim_core", "claim_fast", "claim_cli", "hb_loader"]
 packages = ["profiles"]
