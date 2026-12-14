@@ -1,5 +1,6 @@
 # CLAIM — Pre-Registered Statistical Gate for LLM & Prompt Claims
 
+[![PyPI version](https://img.shields.io/pypi/v/rstack-claim.svg)](https://pypi.org/project/rstack-claim/)
 [![Tests](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml/badge.svg)](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25120855.svg)](https://doi.org/10.5281/zenodo.25120855)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/2503e51092-RStack/CLAIM/blob/main/notebooks/CLAIM_Lite.ipynb)
@@ -36,7 +37,7 @@ Simulation results from [`expected/sims/tables/A_error_control.csv`](expected/si
 
 ### Option B: Install & Audit Your Own Pairwise Eval CSV
 ```bash
-pip install git+https://github.com/2503e51092-RStack/CLAIM.git
+pip install rstack-claim
 ```
 
 ```bash
