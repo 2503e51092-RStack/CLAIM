@@ -13,7 +13,7 @@
 > **Key Empirical Result (HypoBench Audit):** Across 768 executable LLM-generated hypotheses (`384` per model), strict-multiplicity CLAIM certified **32** (`24` Muse Spark 1.3 + `8` Gemini 3.5 Flash) and **53** under pre-specified top-3 selection (`28` + `25`)—whereas an uncorrected-against-chance baseline certified `122` and `133` ([`claims_register.md`](claims_register.md)).
 
 <p align="center">
-  <img src="case_studies/fig1_case_studies.png" alt="Raw vs. CLAIM Clean Win Rates and 1-Sided Exact Lower Bounds across Cases #1-#10" width="96%">
+  <img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/case_studies/fig1_case_studies.png" alt="Raw vs. CLAIM Clean Win Rates and 1-Sided Exact Lower Bounds across Cases #1-#10" width="96%">
 </p>
 
 > **Validation & Portfolio Scope ([`CASE_STUDIES.md`](CASE_STUDIES.md) | [`CASE_STUDIES.pdf`](case_studies/CASE_STUDIES.pdf)):** Empirical validation in CLAIM covers pairwise text tasks and executable text-feature hypotheses: Cases **`#1` (`hotel_deception` summary counts)** and **`#5` (HypoBench 768-hypothesis audit from `expected/layer2_*`)** (`[E]`, Tier 0). Cases **`#2–#4` and `#6–#10`** (`[S]`, Tier 2/3) are synthetic gate-behavior scenarios generated from fixed `(n, k, OOD k)` counts to demonstrate multiplicity, OOD collapse, cluster design-effect deflation, tie handling, copy leakage, and non-text AST confounders, and require domain-specific ablations before production use (see [`profiles/CLIENT_PROFILE_GUIDE.md`](profiles/CLIENT_PROFILE_GUIDE.md)).
@@ -22,7 +22,7 @@
 
 ## Error Control and Power
 
-![Error control and cross-domain power](docs/fig_error_vs_power.png)
+![Error control and cross-domain power](https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/docs/fig_error_vs_power.png)
 
 Simulation results from [`expected/sims/tables/A_error_control.csv`](expected/sims/tables/A_error_control.csv) and [`expected/sims/tables/B_power.csv`](expected/sims/tables/B_power.csv) ($N = 250$ pairs per split). Family-wise false-claim rate stays at or below $\alpha = 0.05$ on the calibration split and drops below $0.003$ across the full `Cal + Test + OOD` stack, while cross-domain power rises with true win rate $p_{\text{true}}$ and falls as family size $m$ grows.
 
