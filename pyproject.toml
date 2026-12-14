@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claim-gate"
+version = "2.6.1"
+description = "Pre-registered statistical gate for pairwise win-rate evaluation"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [
+  { name = "Mohammad Pasha" },
+  { name = "Mohammed Ali Shaik" },
+]
+keywords = [
+  "evaluation",
+  "statistical-testing",
+  "hypothesis-generation",
+  "pre-registration",
+  "reproducibility",
+]
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "pandas>=2.0",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+llm = ["google-genai"]
+
+[project.urls]
+Repository = "https://github.com/2503e51092-RStack/CLAIM"
+DOI = "https://doi.org/10.5281/zenodo.25120855"
+
+[tool.setuptools]
+py-modules = ["claim_core", "claim_fast", "hb_loader"]
+packages = ["profiles"]
