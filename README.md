@@ -4,11 +4,10 @@
 [![Tests](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml/badge.svg)](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25120855-blue)](https://doi.org/10.5281/zenodo.25120855)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/2503e51092-RStack/CLAIM/blob/main/notebooks/CLAIM_Lite.ipynb)
-[![Open In Colab (Bleeding)](https://img.shields.io/badge/Colab-bleeding--edge-orange?logo=googlecolab)](https://colab.research.google.com/github/2503e51092-RStack/CLAIM/blob/bleeding/notebooks/CLAIM_Lite.ipynb)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSES.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
-> **Channel:** `Stable (main / v2.6.1)` · [Switch to **Bleeding Edge (`bleeding`)**](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) · [Daily Experiment Book (`bleeding`)](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding#daily-experiment-book-compiled-notebooks)
+> **Channel:** `Stable (main / v2.6.1)` · [Switch to **Bleeding Edge (`bleeding`)**](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) · [Daily Experiment Book](#daily-experiment-book-compiled-notebooks)
 
 **Stop shipping noisy A/B wins.** Most pairwise LLM evaluations report raw win rates against `50%`, ignore response-length confounders, reuse holdout splits across prompt iterations, and skip multiple-testing penalties—turning chance or formatting shortcuts into "improvements."
 
@@ -65,7 +64,7 @@ pip install --upgrade "git+https://github.com/2503e51092-RStack/CLAIM.git@bleedi
 claim-gate verify
 ```
 
-Or switch directly to the [`bleeding` branch](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) on GitHub to read the **Daily Experiment Book** (1 compiled notebook spread published per day).
+Or jump directly to the [Daily Experiment Book](#daily-experiment-book-compiled-notebooks) below (updates 1 compiled notebook spread per day).
 
 </details>
 
@@ -105,6 +104,68 @@ print(verdicts[["hypothesis", "scope_status", "lcb_bonf_test", "cross_domain_con
 | **OOD Non-Inferiority** | `LCB_OOD >= 0.50` (`OOD_NI_MARGIN = 0.05`) and `|acc_cal_clean - acc_ood_clean| <= 0.10` (`require_ood=False` allowed for `IN_DOMAIN_ONLY`) | Domain-brittle heuristics that collapse under distribution shift |
 
 For custom designs (different thresholds, clustered turns, high ties, proxy judges, or non-text domains), see [`profiles/CLIENT_PROFILE_GUIDE.md`](profiles/CLIENT_PROFILE_GUIDE.md) for the Tier 0–3 validation protocol.
+
+---
+
+<!-- EXPERIMENTS_BOOK_START -->
+## Daily Experiment Book (Compiled Notebooks)
+
+> **Published `1 / 17` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
+
+**Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings)
+
+### Chapter 01 — Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings
+Published: `2026-12-15` · Source: `Optimized_Romano_Wolf_Screen_confirm.ipynb`
+
+<table width="100%">
+<tr>
+<th width="48%" align="left">Left Page · Method (Code)</th>
+<th width="52%" align="left">Right Page · Compiled Plot &amp; Explanation</th>
+</tr>
+<tr>
+<td width="48%" valign="top">
+
+```python
+import matplotlib.pyplot as plt
+
+plt.rcParams.update({"font.size": 10.2,
+    "axes.spines.top": False, "axes.spines.right":
+    False, "figure.dpi": 150})
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8,
+    5.2), gridspec_kw={"wspace": 0.25})
+
+# Panel A: Matched-Power Sample Complexity (Transitive
+    Signals)
+for col, fmt, clr, lbl in [
+    ("CP_Trans", "o--", "#4a5568", "CLAIM Gate
+        (Analytical CP, m=90)"),
+    ("SB_Trans", "v:", "#2563eb", "Cal-Screen +
+        Bonferroni"),
+    ("RW_Trans", "s-", "#d97706", "Cal-Screen +
+        Romano-Wolf Max-T"),
+]:
+    ax1.plot(df_grid["N"], df_grid[col], fmt,
+        color=clr, lw=2.2, ms=6, label=lbl)
+
+ax1.axhline(0.70, color="#0f172a", ls=":", lw=1.1,
+    alpha=0.7)
+ax1.annotate("", xy=(n_rw_trans, 0.70),
+    xytext=(n_cp_trans, 0.70),
+# ... (more in source notebook)
+```
+
+</td>
+<td width="52%" valign="top">
+
+<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/docs/experiments/ch01_romano_wolf_sample_savings.png" width="100%" alt="Chapter 01: Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings" />
+
+**Explanation:** Cal-screen + Romano-Wolf Max-T reaches matched statistical power with 29.6% fewer prompts per split on transitive signals (176 vs. 250 at 70% recall) and 21.6% fewer prompts on cyclic RPS pairs compared to exact analytical Clopper-Pearson at m=90.
+
+</td>
+</tr>
+</table>
+
+<!-- EXPERIMENTS_BOOK_END -->
 
 ---
 

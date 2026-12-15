@@ -17,10 +17,10 @@ jobs:
   publish-daily-spread:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout bleeding branch
+      - name: Checkout repository (main)
         uses: actions/checkout@v4
         with:
-          ref: bleeding
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -33,13 +33,13 @@ jobs:
           HAS_GDRIVE: ${{ secrets.GDRIVE_SA_JSON != '' && secrets.GDRIVE_FOLDER_ID != '' }}
         run: pip install --no-cache-dir google-api-python-client google-auth
 
-      - name: Pull compiled notebooks (if configured) and publish 1 chapter to bleeding
+      - name: Pull compiled notebooks (if configured) and publish 1 chapter to main README
         env:
           GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
           FORCE_NEXT: ${{ github.event.inputs.force_next }}
         run: |
-          ARGS="--img-base-url https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/bleeding/"
+          ARGS="--img-base-url https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/"
           if [ -n "$GDRIVE_SA_JSON" ] && [ -n "$GDRIVE_FOLDER_ID" ]; then
             ARGS="$ARGS --pull-gdrive-sa"
           fi
@@ -48,7 +48,7 @@ jobs:
           fi
           python scripts/build_experiment_book.py publish $ARGS
 
-      - name: Commit and push daily book update to bleeding
+      - name: Commit and push daily book update
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -57,5 +57,5 @@ jobs:
             echo "No daily book changes to commit."
             exit 0
           fi
-          git commit -m "docs(bleeding): publish daily experiment book chapter ($(date -u +%Y-%m-%d))"
-          git push origin HEAD:bleeding
+          git commit -m "docs: publish daily experiment book chapter ($(date -u +%Y-%m-%d))"
+          git push origin HEAD:main
