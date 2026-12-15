@@ -1,3 +1,5 @@
+**📦 PyPI: `pip install rstack-claim`**
+
 # CLAIM — Pre-Registered Statistical Gate for LLM & Prompt Claims
 
 [![PyPI version](https://img.shields.io/pypi/v/rstack-claim.svg)](https://pypi.org/project/rstack-claim/)
@@ -5,8 +7,6 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25120855-blue)](https://doi.org/10.5281/zenodo.25120855)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](aux_files/LICENSES.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
-
-**📦 PyPI: `pip install rstack-claim`**
 
 <table width="100%">
 <tr>
