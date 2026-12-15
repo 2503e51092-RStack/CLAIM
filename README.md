@@ -9,6 +9,7 @@
 [![Halo Science](https://img.shields.io/badge/Halo%20Science-Mohammad%20Pasha-0ea5e9)](https://www.halo.science/profile/mohammad-pasha--18453)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Mohammad%20Pasha-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohammad-pasha-603765275/)
 [![Google Scholar](https://img.shields.io/badge/Google%20Scholar-C7X__X3wAAAAJ-4285F4?logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=C7X_X3wAAAAJ&hl=en)
+[![ORCID](https://img.shields.io/badge/ORCID-0000--0002--0596--1682-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-0596-1682)
 [![GitHub](https://img.shields.io/badge/GitHub-2503e51092--RStack-181717?logo=github)](https://github.com/2503e51092-RStack)
 [![Research Profile](https://img.shields.io/badge/Research%20Profile-pasha--cse2026-10b981)](https://pasha-cse2026.page.gd/?i=2)
 
@@ -240,6 +241,7 @@ python reproduce_cases.py --simulate --reps 5000 --out case_studies \
 * **Halo Partnering Listing (`CLAIM v2.6.1`):** [Pre-Registered Statistical Decision Gate for R&D & AI Evaluation](https://www.halo.science/solution_listings/claim-v2-6-1-pre-registered-statistical-decision-gate-for-r-d-ai-evaluation)
 * **LinkedIn:** [`in/mohammad-pasha-603765275`](https://www.linkedin.com/in/mohammad-pasha-603765275/)
 * **Google Scholar:** [`user=C7X_X3wAAAAJ`](https://scholar.google.com/citations?user=C7X_X3wAAAAJ&hl=en)
+* **ORCID:** [`0000-0002-0596-1682`](https://orcid.org/0000-0002-0596-1682)
 * **GitHub:** [`2503e51092-RStack`](https://github.com/2503e51092-RStack)
 * **Research Website:** [`pasha-cse2026.page.gd`](https://pasha-cse2026.page.gd/?i=2)
 
