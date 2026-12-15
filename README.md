@@ -12,7 +12,7 @@
 <th width="65%" align="left">Author &amp; Social Media</th>
 </tr>
 <tr>
-<td width="35%" valign="top">
+<td width="40%" valign="top">
 
 <a href="aux_files/QUICKSTART.md"><img src="https://img.shields.io/badge/%20-334155?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cG9seWxpbmUgcG9pbnRzPSI0IDE3IDEwIDExIDQgNSIvPjxsaW5lIHgxPSIxMiIgeTE9IjE5IiB4Mj0iMjAiIHkyPSIxOSIvPjwvc3ZnPg%3D%3D" alt="Quickstart" align="absmiddle" />&nbsp;<strong>Quickstart&nbsp;&amp;&nbsp;CLI</strong></a><br/>
 <a href="aux_files/SPECIFICATION.md"><img src="https://img.shields.io/badge/%20-0369a1?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMjJzOC00IDgtMTBWNWwtOC0zLTggM3Y3YzAgNiA4IDEwIDggMTB6Ii8%2BPHBvbHlsaW5lIHBvaW50cz0iOSAxMiAxMSAxNCAxNSAxMCIvPjwvc3ZnPg%3D%3D" alt="Specification" align="absmiddle" />&nbsp;<strong>Gate&nbsp;Specification&nbsp;&amp;&nbsp;Power</strong></a><br/>
