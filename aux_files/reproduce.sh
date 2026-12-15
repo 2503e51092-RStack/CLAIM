@@ -4,7 +4,7 @@
 #   bash reproduce.sh <step>     # data | tests | prompts | sims | extension | layer1 | layer2 | mech | extras | check
 # Requires: Python 3.12 with requirements.txt, git, network access to github.com for the pinned HypoBench data.
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 PY=${PYTHON:-python3}
 WORK=work
 DATASETS_SHA=7e4bbc341ee90b7efaa607f67a81543cd68cdf2e
