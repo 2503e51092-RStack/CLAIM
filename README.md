@@ -6,6 +6,11 @@
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/2503e51092-RStack/CLAIM/blob/main/notebooks/CLAIM_Lite.ipynb)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSES.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Halo Science](https://img.shields.io/badge/Halo%20Science-Mohammad%20Pasha-0ea5e9)](https://www.halo.science/profile/mohammad-pasha--18453)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mohammad%20Pasha-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohammad-pasha-603765275/)
+[![Google Scholar](https://img.shields.io/badge/Google%20Scholar-C7X__X3wAAAAJ-4285F4?logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=C7X_X3wAAAAJ&hl=en)
+[![GitHub](https://img.shields.io/badge/GitHub-2503e51092--RStack-181717?logo=github)](https://github.com/2503e51092-RStack)
+[![Research Profile](https://img.shields.io/badge/Research%20Profile-pasha--cse2026-10b981)](https://pasha-cse2026.page.gd/?i=2)
 
 > **Channel:** `Stable (main / v2.6.1)` · [Switch to **Bleeding Edge (`bleeding`)**](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) · [Daily Experiment Book](#daily-experiment-book-compiled-notebooks)
 
@@ -224,6 +229,19 @@ python reproduce_cases.py --simulate --reps 5000 --out case_studies \
 * [`notebooks/CLAIM_Lite.ipynb`](notebooks/CLAIM_Lite.ipynb) — Zero-setup Colab explorer & CSV auditor
 * [`sims/`](sims/), [`llm_pack/`](llm_pack/), [`responses/`](responses/), [`expected/`](expected/) — Full simulation, pre-registration (`PREREGISTRATION.md`), saved LLM hypotheses, and reference tables
 * [`claims_register.md`](claims_register.md), [`prereg_scorecard.md`](prereg_scorecard.md), [`references.bib`](references.bib) — Verified claims boundaries and deviations log
+
+---
+
+## Author & Profiles
+
+**Mohammad Pasha** — Postdoctoral Scientist, Shadan Women's College of Engineering and Technology (`22` publications indexed on Halo Science)
+
+* **Halo Science Profile:** [`mohammad-pasha--18453`](https://www.halo.science/profile/mohammad-pasha--18453)
+* **Halo Partnering Listing (`CLAIM v2.6.1`):** [Pre-Registered Statistical Decision Gate for R&D & AI Evaluation](https://www.halo.science/solution_listings/claim-v2-6-1-pre-registered-statistical-decision-gate-for-r-d-ai-evaluation)
+* **LinkedIn:** [`in/mohammad-pasha-603765275`](https://www.linkedin.com/in/mohammad-pasha-603765275/)
+* **Google Scholar:** [`user=C7X_X3wAAAAJ`](https://scholar.google.com/citations?user=C7X_X3wAAAAJ&hl=en)
+* **GitHub:** [`2503e51092-RStack`](https://github.com/2503e51092-RStack)
+* **Research Website:** [`pasha-cse2026.page.gd`](https://pasha-cse2026.page.gd/?i=2)
 
 ---
 
