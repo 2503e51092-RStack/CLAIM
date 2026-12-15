@@ -6,6 +6,8 @@
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](aux_files/LICENSES.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
+**📦 PyPI: `pip install rstack-claim`**
+
 <table width="100%">
 <tr>
 <th width="35%" align="left">Documentation &amp; Links</th>
