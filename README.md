@@ -4,8 +4,11 @@
 [![Tests](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml/badge.svg)](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25120855-blue)](https://doi.org/10.5281/zenodo.25120855)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/2503e51092-RStack/CLAIM/blob/main/notebooks/CLAIM_Lite.ipynb)
+[![Open In Colab (Bleeding)](https://img.shields.io/badge/Colab-bleeding--edge-orange?logo=googlecolab)](https://colab.research.google.com/github/2503e51092-RStack/CLAIM/blob/bleeding/notebooks/CLAIM_Lite.ipynb)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSES.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+
+> **Channel:** `Stable (main / v2.6.1)` · [Switch to **Bleeding Edge (`bleeding`)**](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) · [Daily Experiment Book (`bleeding`)](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding#daily-experiment-book-compiled-notebooks)
 
 **Stop shipping noisy A/B wins.** Most pairwise LLM evaluations report raw win rates against `50%`, ignore response-length confounders, reuse holdout splits across prompt iterations, and skip multiple-testing penalties—turning chance or formatting shortcuts into "improvements."
 
@@ -50,6 +53,21 @@ claim-gate plan profiles/client_profile_template.json --simulate
 # Verify frozen v2.6.1 core checksums against FREEZE.md
 claim-gate verify
 ```
+
+<details>
+<summary><strong>Opt into Bleeding Edge (<code>bleeding</code> branch: unreleased tools &amp; daily experiments)</strong></summary>
+
+```bash
+# Install directly from the bleeding branch
+pip install --upgrade "git+https://github.com/2503e51092-RStack/CLAIM.git@bleeding"
+
+# Still verifies the frozen v2.6.1 core checksums
+claim-gate verify
+```
+
+Or switch directly to the [`bleeding` branch](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) on GitHub to read the **Daily Experiment Book** (1 compiled notebook spread published per day).
+
+</details>
 
 ### Option C: Python API (`claim_core.evaluate_hypotheses`)
 ```python
