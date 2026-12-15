@@ -55,5 +55,5 @@ print(verdicts[["hypothesis", "scope_status", "lcb_bonf_test", "cross_domain_con
 
 ## Practitioner & Client Brief
 
-* **One-Page Practitioner & Client Brief (PDF):** [`docs/claim_practitioner_takeaway.pdf`](../docs/claim_practitioner_takeaway.pdf)
+* **One-Page Practitioner & Client Brief (PDF):** [`aux_files/docs/claim_practitioner_takeaway.pdf`](docs/claim_practitioner_takeaway.pdf)
 * **Custom Profiles & Tier 0–3 Validation Guide:** [`profiles/CLIENT_PROFILE_GUIDE.md`](../profiles/CLIENT_PROFILE_GUIDE.md)

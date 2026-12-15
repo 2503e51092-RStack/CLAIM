@@ -4,7 +4,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "aux_files" / "scripts"))
 
 import build_experiment_book as B  # noqa: E402
 
@@ -53,8 +53,8 @@ def test_ingest_deduplicates_identical_png_and_skips_non_claim(tmp_path: pathlib
     _make_nb(nb_c, "import claim_fast\nprint('second')", PNG_2, md="# Beta Experiment")
     _make_nb(nb_other, "import math\nprint(math.pi)", PNG_2, md="# Weather Plot")
 
-    manifest_path = tmp_path / "experiments" / "book_manifest.json"
-    queue_dir = tmp_path / "experiments" / "queue_assets"
+    manifest_path = tmp_path / "aux_files" / "experiments" / "book_manifest.json"
+    queue_dir = tmp_path / "aux_files" / "experiments" / "queue_assets"
 
     stats = B.ingest_notebooks(
         [nb_a, nb_b, nb_c, nb_other],
@@ -73,8 +73,8 @@ def test_publish_one_per_day_and_preserve_readme_bounds(tmp_path: pathlib.Path) 
     _make_nb(nb_1, "import claim_core\nx = 1", PNG_1, md="# Day One Exp")
     _make_nb(nb_2, "import claim_core\nx = 2", PNG_2, md="# Day Two Exp")
 
-    manifest_path = tmp_path / "experiments" / "book_manifest.json"
-    queue_dir = tmp_path / "experiments" / "queue_assets"
+    manifest_path = tmp_path / "aux_files" / "experiments" / "book_manifest.json"
+    queue_dir = tmp_path / "aux_files" / "experiments" / "queue_assets"
     readme_path = tmp_path / "README.md"
     readme_path.write_text("# Header\n\nIntro paragraph.\n\n## Reproduce the Paper\nFooter.\n", encoding="utf-8")
 
@@ -106,4 +106,4 @@ def test_publish_one_per_day_and_preserve_readme_bounds(tmp_path: pathlib.Path) 
     text2 = readme_path.read_text(encoding="utf-8")
     assert "### Chapter 01" in text2
     assert "### Chapter 02" in text2
-    assert (tmp_path / "docs" / "experiments" / f"{res2['published_slug']}.png").exists()
+    assert (tmp_path / "aux_files" / "docs" / "experiments" / f"{res2['published_slug']}.png").exists()

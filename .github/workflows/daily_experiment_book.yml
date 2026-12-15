@@ -46,13 +46,13 @@ jobs:
           if [ "$FORCE_NEXT" = "true" ]; then
             ARGS="$ARGS --force-next"
           fi
-          python scripts/build_experiment_book.py publish $ARGS
+          python aux_files/scripts/build_experiment_book.py publish $ARGS
 
       - name: Commit and push daily book update
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md experiments/ docs/experiments/
+          git add README.md aux_files/experiments/ aux_files/docs/experiments/
           if git diff --cached --quiet; then
             echo "No daily book changes to commit."
             exit 0

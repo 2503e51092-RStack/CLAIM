@@ -4,7 +4,7 @@
 
 ## Error Control and Power
 
-![Error control and cross-domain power](https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/docs/fig_error_vs_power.png)
+![Error control and cross-domain power](https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/aux_files/docs/fig_error_vs_power.png)
 
 Simulation results from [`expected/sims/tables/A_error_control.csv`](../expected/sims/tables/A_error_control.csv) and [`expected/sims/tables/B_power.csv`](../expected/sims/tables/B_power.csv) ($N = 250$ pairs per split). Family-wise false-claim rate stays at or below $\alpha = 0.05$ on the calibration split and drops below $0.003$ across the full `Cal + Test + OOD` stack, while cross-domain power rises with true win rate $p_{\text{true}}$ and falls as family size $m$ grows.
 
@@ -30,4 +30,4 @@ For custom designs (different thresholds, clustered turns, high ties, proxy judg
 |---|---|---|
 | **Frozen Core (`v2.6.1`)** | [`src/claim_core.py`](../src/claim_core.py), [`src/claim_fast.py`](../src/claim_fast.py) | **Semantically frozen** (SHA-256 locked in [`FREEZE.md`](FREEZE.md); verify with `claim-gate verify`). Safe to depend on directly. |
 | **Paper Reproduction Archive** | [`aux_files/reproduce.sh`](reproduce.sh), [`sims/`](../sims/), [`llm_pack/`](../llm_pack/), [`responses/`](../responses/), [`expected/`](../expected/), [`tests/`](../tests/) | **Verified artifact** — matches all 29 tables in `expected/` (`1e-6` tolerance) and passes unit/equivalence tests. |
-| **Practitioner Extensions** | [`profiles/`](../profiles/), [`case_studies/`](../case_studies/), [`src/claim_cli.py`](../src/claim_cli.py), [`notebooks/CLAIM_Lite.ipynb`](../notebooks/CLAIM_Lite.ipynb), [`docs/`](../docs/) | **Downstream tooling** — planning, CLI, interactive UI, and case-study portfolio built on top of the frozen core without altering it. |
+| **Practitioner Extensions** | [`profiles/`](../profiles/), [`aux_files/case_studies/`](case_studies/), [`src/claim_cli.py`](../src/claim_cli.py), [`aux_files/notebooks/CLAIM_Lite.ipynb`](notebooks/CLAIM_Lite.ipynb), [`aux_files/docs/`](docs/) | **Downstream tooling** — planning, CLI, interactive UI, and case-study portfolio built on top of the frozen core without altering it. |

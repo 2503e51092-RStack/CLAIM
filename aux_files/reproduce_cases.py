@@ -10,7 +10,7 @@ and Case #1 replays archived hotel_deception summary counts.
 
 Usage:
   python aux_files/reproduce_cases.py
-  python aux_files/reproduce_cases.py --simulate --reps 5000 --out case_studies --fig case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf
+  python aux_files/reproduce_cases.py --simulate --reps 5000 --out aux_files/case_studies --fig aux_files/case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md --tex aux_files/case_studies/case_studies_table.tex --pdf aux_files/case_studies/CASE_STUDIES.pdf
 """
 import argparse
 import glob
@@ -256,7 +256,7 @@ def write_markdown(rows: list, hb: dict, md_path: str):
         "## Reproduce Everything",
         "",
         "```bash",
-        "python aux_files/reproduce_cases.py --simulate --reps 5000 --out case_studies --fig case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf",
+        "python aux_files/reproduce_cases.py --simulate --reps 5000 --out aux_files/case_studies --fig aux_files/case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md --tex aux_files/case_studies/case_studies_table.tex --pdf aux_files/case_studies/CASE_STUDIES.pdf",
         "```",
         "",
     ]
@@ -373,9 +373,9 @@ def write_pdf(rows: list, hb: dict, fig_path: str, pdf_path: str):
             r"\section*{4. Reproducibility}",
             r"Reproduce all profiles, CSV/JSON/LaTeX summaries, Figure 1, \texttt{CASE\_STUDIES.md}, and this PDF with:",
             r"\begin{verbatim}",
-            "python aux_files/reproduce_cases.py --simulate --reps 5000 --out case_studies \\",
-            "  --fig case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md \\",
-            "  --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf",
+            "python aux_files/reproduce_cases.py --simulate --reps 5000 --out aux_files/case_studies \\",
+            "  --fig aux_files/case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md \\",
+            "  --tex aux_files/case_studies/case_studies_table.tex --pdf aux_files/case_studies/CASE_STUDIES.pdf",
             r"\end{verbatim}",
             r"\end{document}",
         ])
@@ -395,11 +395,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--simulate", action="store_true", help="Run profile_check.simulate() on every profile")
     ap.add_argument("--reps", type=int, default=5000)
-    ap.add_argument("--out", default=os.path.join(ROOT, "case_studies"), help="Directory to write summary JSON/CSV (pass '' to skip)")
-    ap.add_argument("--fig", default=os.path.join(ROOT, "case_studies", "fig1_case_studies.png"), help="Path to save 300-DPI Figure 1 PNG (pass '' to skip)")
+    ap.add_argument("--out", default=os.path.join(ROOT, "aux_files", "case_studies"), help="Directory to write summary JSON/CSV (pass '' to skip)")
+    ap.add_argument("--fig", default=os.path.join(ROOT, "aux_files", "case_studies", "fig1_case_studies.png"), help="Path to save 300-DPI Figure 1 PNG (pass '' to skip)")
     ap.add_argument("--md", default=os.path.join(ROOT, "aux_files", "CASE_STUDIES.md"), help="Path to save Markdown CASE_STUDIES.md (pass '' to skip)")
-    ap.add_argument("--tex", default=os.path.join(ROOT, "case_studies", "case_studies_table.tex"), help="Path to save LaTeX table .tex (pass '' to skip)")
-    ap.add_argument("--pdf", default=os.path.join(ROOT, "case_studies", "CASE_STUDIES.pdf"), help="Path to compile descriptive PDF report (pass '' to skip)")
+    ap.add_argument("--tex", default=os.path.join(ROOT, "aux_files", "case_studies", "case_studies_table.tex"), help="Path to save LaTeX table .tex (pass '' to skip)")
+    ap.add_argument("--pdf", default=os.path.join(ROOT, "aux_files", "case_studies", "CASE_STUDIES.pdf"), help="Path to compile descriptive PDF report (pass '' to skip)")
     args = ap.parse_args()
 
     prof_paths = sorted(glob.glob(os.path.join(ROOT, "profiles", "case_*.json")))

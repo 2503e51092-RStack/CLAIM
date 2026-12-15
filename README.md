@@ -41,7 +41,7 @@
 **CLAIM (`v2.6.1`, frozen core)** is a pre-registered statistical gate that certifies a pairwise win-rate claim **only** when a multiplicity-corrected exact Clopper-Pearson lower confidence bound clears `0.55` across two locked splits (`cal` and `test`), after train-fitted confounder residualization, label-free shortcut filtering, a selection-bias guard, and an out-of-distribution (OOD) non-inferiority check.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/case_studies/fig1_case_studies.png" alt="Raw vs. CLAIM Clean Win Rates and 1-Sided Exact Lower Bounds across Cases #1-#10" width="96%">
+  <img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/aux_files/case_studies/fig1_case_studies.png" alt="Raw vs. CLAIM Clean Win Rates and 1-Sided Exact Lower Bounds across Cases #1-#10" width="96%">
 </p>
 
 ---
@@ -96,7 +96,7 @@ ax1.annotate("", xy=(n_rw_trans, 0.70),
 </td>
 <td width="52%" valign="top">
 
-<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/docs/experiments/ch01_romano_wolf_sample_savings.png" width="100%" alt="Chapter 01: Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings" />
+<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/aux_files/docs/experiments/ch01_romano_wolf_sample_savings.png" width="100%" alt="Chapter 01: Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings" />
 
 **Explanation:** Cal-screen + Romano-Wolf Max-T reaches matched statistical power with 29.6% fewer prompts per split on transitive signals (176 vs. 250 at 70% recall) and 21.6% fewer prompts on cyclic RPS pairs compared to exact analytical Clopper-Pearson at m=90.
 

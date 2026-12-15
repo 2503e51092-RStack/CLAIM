@@ -5,7 +5,7 @@ Pull-only Daily Experiment Book builder for CLAIM.
 Extracts pre-compiled plots (`image/png` / `image/svg+xml`) and their paired
 method code and explanations from local and Google Drive `.ipynb` notebooks
 without re-executing any notebook code, queues deduplicated chapters in
-`experiments/book_manifest.json`, and publishes 1 spread per day directly into
+`aux_files/experiments/book_manifest.json`, and publishes 1 spread per day directly into
 `README.md` inside bounded markers:
     <!-- EXPERIMENTS_BOOK_START --> ... <!-- EXPERIMENTS_BOOK_END -->
 """
@@ -413,8 +413,8 @@ def extract_compiled_entries_from_notebook(
                     "cell_index": ci,
                     "output_index": oi,
                     "image_sha256": sha_full,
-                    "asset_relpath": f"experiments/queue_assets/{slug}.png",
-                    "published_relpath": f"docs/experiments/{slug}.png",
+                    "asset_relpath": f"aux_files/experiments/queue_assets/{slug}.png",
+                    "published_relpath": f"aux_files/docs/experiments/{slug}.png",
                     "method_code": _clean_method_snippet(method_src),
                     "explanation": explanation,
                     "published_date": None,
@@ -544,7 +544,7 @@ def _render_book_markdown(
     ]
 
     if not published:
-        lines.extend(["*No chapters published yet. Run `python scripts/build_experiment_book.py publish` to publish Chapter 1.*", "", BOOK_END])
+        lines.extend(["*No chapters published yet. Run `python aux_files/scripts/build_experiment_book.py publish` to publish Chapter 1.*", "", BOOK_END])
         return "\n".join(lines)
 
     toc_links = []
@@ -714,28 +714,28 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     p_ing = sub.add_parser("ingest", help="Scan local/downloaded .ipynb files and update queue manifest")
     p_ing.add_argument("inputs", nargs="+", help="Notebook files or directories to scan recursively")
-    p_ing.add_argument("--manifest", default="experiments/book_manifest.json")
-    p_ing.add_argument("--queue-assets", default="experiments/queue_assets")
-    p_ing.add_argument("--docs-assets", default="docs/experiments")
+    p_ing.add_argument("--manifest", default="aux_files/experiments/book_manifest.json")
+    p_ing.add_argument("--queue-assets", default="aux_files/experiments/queue_assets")
+    p_ing.add_argument("--docs-assets", default="aux_files/docs/experiments")
     p_ing.add_argument("--all-notebooks", action="store_true", help="Include non-CLAIM notebooks too")
 
     p_pub = sub.add_parser("publish", help="Publish up to 1 queued chapter per day into README.md")
-    p_pub.add_argument("--manifest", default="experiments/book_manifest.json")
+    p_pub.add_argument("--manifest", default="aux_files/experiments/book_manifest.json")
     p_pub.add_argument("--readme", default="README.md")
     p_pub.add_argument("--date", default=None, help="Override YYYY-MM-DD UTC date")
     p_pub.add_argument("--force-next", action="store_true", help="Publish next chapter even if one was already published today")
-    p_pub.add_argument("--relative-img", action="store_true", help="Use repo-relative docs/experiments/... paths")
+    p_pub.add_argument("--relative-img", action="store_true", help="Use repo-relative aux_files/docs/experiments/... paths")
     p_pub.add_argument("--img-base-url", default=DEFAULT_IMG_BASE_URL)
     p_pub.add_argument("--pull-gdrive-sa", action="store_true", help="Pull fresh .ipynb files from GDRIVE_FOLDER_ID using GDRIVE_SA_JSON before publishing")
 
     p_ren = sub.add_parser("render", help="Re-render README.md from current manifest without advancing a day")
-    p_ren.add_argument("--manifest", default="experiments/book_manifest.json")
+    p_ren.add_argument("--manifest", default="aux_files/experiments/book_manifest.json")
     p_ren.add_argument("--readme", default="README.md")
     p_ren.add_argument("--relative-img", action="store_true")
     p_ren.add_argument("--img-base-url", default=DEFAULT_IMG_BASE_URL)
 
     args = parser.parse_args(argv)
-    repo_root = pathlib.Path(__file__).resolve().parents[1]
+    repo_root = pathlib.Path(__file__).resolve().parents[2]
 
     if args.cmd == "ingest":
         nb_paths: List[pathlib.Path] = []
@@ -772,8 +772,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                     ingest_notebooks(
                         [p for p, _ in pulled],
                         manifest_path=repo_root / args.manifest,
-                        queue_assets_dir=repo_root / "experiments/queue_assets",
-                        docs_assets_dir=repo_root / "docs/experiments",
+                        queue_assets_dir=repo_root / "aux_files/experiments/queue_assets",
+                        docs_assets_dir=repo_root / "aux_files/docs/experiments",
                         drive_ids={p: fid for p, fid in pulled},
                     )
         img_base = "" if args.relative_img else args.img_base_url

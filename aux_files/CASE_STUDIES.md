@@ -45,5 +45,5 @@ All numbers below are computed deterministically from `claim_core.py`, `profiles
 ## Reproduce Everything
 
 ```bash
-python aux_files/reproduce_cases.py --simulate --reps 5000 --out case_studies --fig case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf
+python aux_files/reproduce_cases.py --simulate --reps 5000 --out aux_files/case_studies --fig aux_files/case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md --tex aux_files/case_studies/case_studies_table.tex --pdf aux_files/case_studies/CASE_STUDIES.pdf
 ```
