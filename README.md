@@ -41,16 +41,10 @@
 </tr>
 </table>
 
-> **Channel:** `Stable (main / v2.6.1)` · [Switch to **Bleeding Edge (`bleeding`)**](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) · [Daily Experiment Book](#daily-experiment-book-compiled-notebooks)
-
-**CLAIM (`v2.6.1`, frozen core)** is a pre-registered statistical gate that certifies a pairwise win-rate claim **only** when a multiplicity-corrected exact Clopper-Pearson lower confidence bound clears `0.55` across two locked splits (`cal` and `test`), after train-fitted confounder residualization, label-free shortcut filtering, a selection-bias guard, and an out-of-distribution (OOD) non-inferiority check.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/aux_files/case_studies/fig1_case_studies.png" alt="Raw vs. CLAIM Clean Win Rates and 1-Sided Exact Lower Bounds across Cases #1-#10" width="96%">
-</p>
-
+**Channel:** `Stable (main / v2.6.1)` · [Switch to **Bleeding Edge (`bleeding`)**](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) · [Daily Experiment Book](#daily-experiment-book-compiled-notebooks)
+<p style="text-aligned: justified";>
+**CLAIM (`v2.6.1`, frozen core)** is a pre-registered statistical gate that certifies a pairwise win-rate claim **only** when a multiplicity-corrected exact Clopper-Pearson lower confidence bound clears `0.55` across two locked splits (`cal` and `test`), after train-fitted confounder residualization, label-free shortcut filtering, a selection-bias guard, and an out-of-distribution (OOD) non-inferiority check.</p>
 ---
-
 <!-- EXPERIMENTS_BOOK_START -->
 ## Daily Experiment Book (Compiled Notebooks)
 
