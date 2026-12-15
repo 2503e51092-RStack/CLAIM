@@ -9,8 +9,8 @@ not empirical measurements. Case #5 aggregates shipped expected/layer2_* CSVs,
 and Case #1 replays archived hotel_deception summary counts.
 
 Usage:
-  python reproduce_cases.py
-  python reproduce_cases.py --simulate --reps 5000 --out case_studies --fig case_studies/fig1_case_studies.png --md CASE_STUDIES.md --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf
+  python aux_files/reproduce_cases.py
+  python aux_files/reproduce_cases.py --simulate --reps 5000 --out case_studies --fig case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf
 """
 import argparse
 import glob
@@ -23,7 +23,7 @@ import tempfile
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "profiles"))
@@ -212,7 +212,7 @@ def write_markdown(rows: list, hb: dict, md_path: str):
     lines = [
         "# CLAIM Case Studies (#1–#10)",
         "",
-        "All numbers below are computed deterministically from `claim_core.py`, `profiles/profile_check.py`, `profiles/case_*.json`, and `expected/layer2_*` via `python reproduce_cases.py --simulate`.",
+        "All numbers below are computed deterministically from `claim_core.py`, `profiles/profile_check.py`, `profiles/case_*.json`, and `expected/layer2_*` via `python aux_files/reproduce_cases.py --simulate`.",
         "",
         "> **Evidence Scope:** Cases **#2–#4 and #6–#10** are **Synthetic Scenarios** whose win vectors are generated from the stated `(n, k_clean, k_ood)` counts to demonstrate gate behaviour; they are not empirical measurements. Case **#5** computes yields directly from shipped `expected/layer2_*` CSVs; Case **#1** replays archived `hotel_deception` summary counts.",
         "",
@@ -255,7 +255,7 @@ def write_markdown(rows: list, hb: dict, md_path: str):
         "## Reproduce Everything",
         "",
         "```bash",
-        "python reproduce_cases.py --simulate --reps 5000 --out case_studies --fig case_studies/fig1_case_studies.png --md CASE_STUDIES.md --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf",
+        "python aux_files/reproduce_cases.py --simulate --reps 5000 --out case_studies --fig case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf",
         "```",
         "",
     ]
@@ -372,8 +372,8 @@ def write_pdf(rows: list, hb: dict, fig_path: str, pdf_path: str):
             r"\section*{4. Reproducibility}",
             r"Reproduce all profiles, CSV/JSON/LaTeX summaries, Figure 1, \texttt{CASE\_STUDIES.md}, and this PDF with:",
             r"\begin{verbatim}",
-            "python reproduce_cases.py --simulate --reps 5000 --out case_studies \\",
-            "  --fig case_studies/fig1_case_studies.png --md CASE_STUDIES.md \\",
+            "python aux_files/reproduce_cases.py --simulate --reps 5000 --out case_studies \\",
+            "  --fig case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md \\",
             "  --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf",
             r"\end{verbatim}",
             r"\end{document}",
@@ -396,7 +396,7 @@ def main():
     ap.add_argument("--reps", type=int, default=5000)
     ap.add_argument("--out", default=os.path.join(ROOT, "case_studies"), help="Directory to write summary JSON/CSV (pass '' to skip)")
     ap.add_argument("--fig", default=os.path.join(ROOT, "case_studies", "fig1_case_studies.png"), help="Path to save 300-DPI Figure 1 PNG (pass '' to skip)")
-    ap.add_argument("--md", default=os.path.join(ROOT, "CASE_STUDIES.md"), help="Path to save Markdown CASE_STUDIES.md (pass '' to skip)")
+    ap.add_argument("--md", default=os.path.join(ROOT, "aux_files", "CASE_STUDIES.md"), help="Path to save Markdown CASE_STUDIES.md (pass '' to skip)")
     ap.add_argument("--tex", default=os.path.join(ROOT, "case_studies", "case_studies_table.tex"), help="Path to save LaTeX table .tex (pass '' to skip)")
     ap.add_argument("--pdf", default=os.path.join(ROOT, "case_studies", "CASE_STUDIES.pdf"), help="Path to compile descriptive PDF report (pass '' to skip)")
     args = ap.parse_args()

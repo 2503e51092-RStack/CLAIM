@@ -4,14 +4,14 @@
 [![Tests](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml/badge.svg)](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25120855-blue)](https://doi.org/10.5281/zenodo.25120855)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/2503e51092-RStack/CLAIM/blob/main/notebooks/CLAIM_Lite.ipynb)
-[![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSES.md)
+[![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](aux_files/LICENSES.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
-[![Halo Science](https://img.shields.io/badge/Halo%20Science-Mohammad%20Pasha-0ea5e9)](https://www.halo.science/profile/mohammad-pasha--18453)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mohammad%20Pasha-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohammad-pasha-603765275/)
+[![Halo Science](https://img.shields.io/badge/Halo%20Science-Mohammad%20Pasha-0ea5e9?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMyI%2BPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOSIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMuNSIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg%3D%3D)](https://www.halo.science/profile/mohammad-pasha--18453)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mohammad%20Pasha-0A66C2?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZmZmZiI%2BPHBhdGggZD0iTTE5IDNhMiAyIDAgMCAxIDIgMnYxNGEyIDIgMCAwIDEtMiAySDVhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMTRtLS41IDE1LjV2LTUuM2EzLjI2IDMuMjYgMCAwIDAtMy4yNi0zLjI2Yy0uODUgMC0xLjg0LjUyLTIuMjggMS4zdi0xLjExaC0yLjc5djguMzdoMi43OXYtNC45M2MwLS43Ny42Mi0xLjQgMS4zOS0xLjRhMS40IDEuNCAwIDAgMSAxLjQgMS40djQuOTNoMi43NU02Ljg4IDguNTZhMS42OCAxLjY4IDAgMCAwIDEuNjgtMS42OGMwLS45My0uNzUtMS42OS0xLjY4LTEuNjlhMS42OSAxLjY5IDAgMCAwLTEuNjkgMS42OWMwIC45My43NiAxLjY4IDEuNjkgMS42OG0xLjM5IDkuOTR2LTguMzdINS41djguMzdoMi43N3oiLz48L3N2Zz4%3D)](https://www.linkedin.com/in/mohammad-pasha-603765275/)
 [![Google Scholar](https://img.shields.io/badge/Google%20Scholar-C7X__X3wAAAAJ-4285F4?logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=C7X_X3wAAAAJ&hl=en)
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--0596--1682-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-0596-1682)
-[![GitHub](https://img.shields.io/badge/GitHub-2503e51092--RStack-181717?logo=github)](https://github.com/2503e51092-RStack)
-[![Research Profile](https://img.shields.io/badge/Research%20Profile-pasha--cse2026-10b981)](https://pasha-cse2026.page.gd/?i=2)
+[![GitHub](https://img.shields.io/badge/GitHub-2503e51092--RStack-181717?logo=github&logoColor=white)](https://github.com/2503e51092-RStack)
+[![Research Site](https://img.shields.io/badge/Research%20Site-pasha--cse2026-10b981?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNMy42IDloMTYuOE0zLjYgMTVoMTYuOE0xMiAzYTE0IDE0IDAgMCAxIDAgMThNMTIgM2ExNCAxNCAwIDAgMCAwIDE4Ii8%2BPC9zdmc%2B)](https://pasha-cse2026.page.gd/?i=2)
 
 > **Channel:** `Stable (main / v2.6.1)` · [Switch to **Bleeding Edge (`bleeding`)**](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) · [Daily Experiment Book](#daily-experiment-book-compiled-notebooks)
 
@@ -19,13 +19,13 @@
 
 **CLAIM (`v2.6.1`, frozen core)** is a pre-registered statistical gate that certifies a pairwise win-rate claim **only** when a multiplicity-corrected exact Clopper-Pearson lower confidence bound clears a pre-registered margin (`0.55`) across two locked splits (`cal` and `test`), after train-fitted confounder residualization, label-free shortcut/tic filtering, a selection-bias guard, and an out-of-distribution (OOD) non-inferiority check.
 
-> **Key Empirical Result (HypoBench Audit):** Across 768 executable LLM-generated hypotheses (`384` per model), strict-multiplicity CLAIM certified **32** (`24` Muse Spark 1.3 + `8` Gemini 3.5 Flash) and **53** under pre-specified top-3 selection (`28` + `25`)—whereas an uncorrected-against-chance baseline certified `122` and `133` ([`claims_register.md`](claims_register.md)).
+> **Key Empirical Result (HypoBench Audit):** Across 768 executable LLM-generated hypotheses (`384` per model), strict-multiplicity CLAIM certified **32** (`24` Muse Spark 1.3 + `8` Gemini 3.5 Flash) and **53** under pre-specified top-3 selection (`28` + `25`)—whereas an uncorrected-against-chance baseline certified `122` and `133` ([`aux_files/claims_register.md`](aux_files/claims_register.md)).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/case_studies/fig1_case_studies.png" alt="Raw vs. CLAIM Clean Win Rates and 1-Sided Exact Lower Bounds across Cases #1-#10" width="96%">
 </p>
 
-> **Validation & Portfolio Scope ([`CASE_STUDIES.md`](CASE_STUDIES.md) | [`CASE_STUDIES.pdf`](case_studies/CASE_STUDIES.pdf)):** Empirical validation in CLAIM covers pairwise text tasks and executable text-feature hypotheses: Cases **`#1` (`hotel_deception` summary counts)** and **`#5` (HypoBench 768-hypothesis audit from `expected/layer2_*`)** (`[E]`, Tier 0). Cases **`#2–#4` and `#6–#10`** (`[S]`, Tier 2/3) are synthetic gate-behavior scenarios generated from fixed `(n, k, OOD k)` counts to demonstrate multiplicity, OOD collapse, cluster design-effect deflation, tie handling, copy leakage, and non-text AST confounders, and require domain-specific ablations before production use (see [`profiles/CLIENT_PROFILE_GUIDE.md`](profiles/CLIENT_PROFILE_GUIDE.md)).
+> **Validation & Portfolio Scope ([`aux_files/CASE_STUDIES.md`](aux_files/CASE_STUDIES.md) | [`CASE_STUDIES.pdf`](case_studies/CASE_STUDIES.pdf)):** Empirical validation in CLAIM covers pairwise text tasks and executable text-feature hypotheses: Cases **`#1` (`hotel_deception` summary counts)** and **`#5` (HypoBench 768-hypothesis audit from `expected/layer2_*`)** (`[E]`, Tier 0). Cases **`#2–#4` and `#6–#10`** (`[S]`, Tier 2/3) are synthetic gate-behavior scenarios generated from fixed `(n, k, OOD k)` counts to demonstrate multiplicity, OOD collapse, cluster design-effect deflation, tie handling, copy leakage, and non-text AST confounders, and require domain-specific ablations before production use (see [`profiles/CLIENT_PROFILE_GUIDE.md`](profiles/CLIENT_PROFILE_GUIDE.md)).
 
 ---
 
@@ -55,7 +55,7 @@ claim-gate audit eval.csv --m 4
 # Plan sample size & run Monte Carlo error-control checks BEFORE touching test data
 claim-gate plan profiles/client_profile_template.json --simulate
 
-# Verify frozen v2.6.1 core checksums against FREEZE.md
+# Verify frozen v2.6.1 core checksums against aux_files/FREEZE.md
 claim-gate verify
 ```
 
@@ -196,10 +196,10 @@ Steps (also runnable individually via `bash reproduce.sh <step>`):
 * `mech` & `extras` — mechanism clustering and auxiliary paper statistics
 * `check` — compares all 29 generated output tables against [`expected/`](expected/) (`1e-6` tolerance)
 
-To regenerate the 10-case portfolio ([`CASE_STUDIES.md`](CASE_STUDIES.md), `fig1_case_studies.png`, LaTeX table, and PDF):
+To regenerate the 10-case portfolio ([`aux_files/CASE_STUDIES.md`](aux_files/CASE_STUDIES.md), `fig1_case_studies.png`, LaTeX table, and PDF):
 ```bash
-python reproduce_cases.py --simulate --reps 5000 --out case_studies \
-  --fig case_studies/fig1_case_studies.png --md CASE_STUDIES.md \
+python aux_files/reproduce_cases.py --simulate --reps 5000 --out case_studies \
+  --fig case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md \
   --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf
 ```
 
@@ -214,7 +214,7 @@ python reproduce_cases.py --simulate --reps 5000 --out case_studies \
 
 | Tier | Contents | Stability Guarantee |
 |---|---|---|
-| **Frozen Core (`v2.6.1`)** | [`claim_core.py`](claim_core.py), [`claim_fast.py`](claim_fast.py) | **Semantically frozen** (SHA-256 locked in [`FREEZE.md`](FREEZE.md); verify with `claim-gate verify`). Safe to depend on directly. |
+| **Frozen Core (`v2.6.1`)** | [`claim_core.py`](claim_core.py), [`claim_fast.py`](claim_fast.py) | **Semantically frozen** (SHA-256 locked in [`aux_files/FREEZE.md`](aux_files/FREEZE.md); verify with `claim-gate verify`). Safe to depend on directly. |
 | **Paper Reproduction Archive** | [`reproduce.sh`](reproduce.sh), [`sims/`](sims/), [`llm_pack/`](llm_pack/), [`responses/`](responses/), [`expected/`](expected/), [`tests/`](tests/) | **Verified artifact** — matches all 29 tables in `expected/` (`1e-6` tolerance) and passes unit/equivalence tests. |
 | **Practitioner Extensions** | [`profiles/`](profiles/), [`case_studies/`](case_studies/), [`claim_cli.py`](claim_cli.py), [`notebooks/CLAIM_Lite.ipynb`](notebooks/CLAIM_Lite.ipynb), [`docs/`](docs/) | **Downstream tooling** — planning, CLI, interactive UI, and case-study portfolio built on top of the frozen core without altering it. |
 
@@ -222,14 +222,11 @@ python reproduce_cases.py --simulate --reps 5000 --out case_studies \
 
 ## Repository Layout
 
-* [`claim_core.py`](claim_core.py) — Frozen v2.6.1 core (SHA-256 and changelog in [`FREEZE.md`](FREEZE.md))
-* [`claim_fast.py`](claim_fast.py) — Vectorized decision rule used for large simulations (tested equivalent to `claim_core`)
-* [`claim_cli.py`](claim_cli.py) — CLI (`audit`, `plan`, `verify`) and [`pyproject.toml`](pyproject.toml) package metadata
-* [`profiles/`](profiles/) — Client profile template, validator/simulator (`profile_check.py`), Tier 0–3 guide, and 10 case profiles
-* [`case_studies/`](case_studies/) & [`CASE_STUDIES.md`](CASE_STUDIES.md) — 10-scenario verification portfolio (`CASE_STUDIES.pdf`, Figure 1, LaTeX table)
-* [`notebooks/CLAIM_Lite.ipynb`](notebooks/CLAIM_Lite.ipynb) — Zero-setup Colab explorer & CSV auditor
+* [`claim_core.py`](claim_core.py), [`claim_fast.py`](claim_fast.py), [`claim_cli.py`](claim_cli.py), [`hb_loader.py`](hb_loader.py) — Frozen v2.6.1 core, vectorized gate, CLI (`audit`, `plan`, `verify`), and safe dataset loader
+* [`profiles/`](profiles/) & [`case_studies/`](case_studies/) — Client profile validator/simulator, Tier 0–3 guide, and 10-scenario verification portfolio (`CASE_STUDIES.pdf`, Figure 1, LaTeX table)
 * [`sims/`](sims/), [`llm_pack/`](llm_pack/), [`responses/`](responses/), [`expected/`](expected/) — Full simulation, pre-registration (`PREREGISTRATION.md`), saved LLM hypotheses, and reference tables
-* [`claims_register.md`](claims_register.md), [`prereg_scorecard.md`](prereg_scorecard.md), [`references.bib`](references.bib) — Verified claims boundaries and deviations log
+* [`scripts/`](scripts/), [`experiments/`](experiments/), [`docs/`](docs/), [`notebooks/`](notebooks/) — Pull-only Daily Experiment Book builder, interactive notebook, and published figures
+* [`aux_files/`](aux_files/) — Auxiliary docs and registers ([`CASE_STUDIES.md`](aux_files/CASE_STUDIES.md), [`FREEZE.md`](aux_files/FREEZE.md), [`LICENSES.md`](aux_files/LICENSES.md), [`CHANGELOG.md`](aux_files/CHANGELOG.md), [`claims_register.md`](aux_files/claims_register.md), [`prereg_scorecard.md`](aux_files/prereg_scorecard.md), [`references.bib`](aux_files/references.bib), [`reproduce_cases.py`](aux_files/reproduce_cases.py))
 
 ---
 
@@ -237,13 +234,12 @@ python reproduce_cases.py --simulate --reps 5000 --out case_studies \
 
 **Mohammad Pasha** — Postdoctoral Scientist, Shadan Women's College of Engineering and Technology (`22` publications indexed on Halo Science)
 
-* **Halo Science Profile:** [`mohammad-pasha--18453`](https://www.halo.science/profile/mohammad-pasha--18453)
-* **Halo Partnering Listing (`CLAIM v2.6.1`):** [Pre-Registered Statistical Decision Gate for R&D & AI Evaluation](https://www.halo.science/solution_listings/claim-v2-6-1-pre-registered-statistical-decision-gate-for-r-d-ai-evaluation)
-* **LinkedIn:** [`in/mohammad-pasha-603765275`](https://www.linkedin.com/in/mohammad-pasha-603765275/)
-* **Google Scholar:** [`user=C7X_X3wAAAAJ`](https://scholar.google.com/citations?user=C7X_X3wAAAAJ&hl=en)
-* **ORCID:** [`0000-0002-0596-1682`](https://orcid.org/0000-0002-0596-1682)
-* **GitHub:** [`2503e51092-RStack`](https://github.com/2503e51092-RStack)
-* **Research Website:** [`pasha-cse2026.page.gd`](https://pasha-cse2026.page.gd/?i=2)
+* [![Halo Science](https://img.shields.io/badge/Halo%20Science-0ea5e9?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMyI%2BPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOSIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMuNSIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg%3D%3D)](https://www.halo.science/profile/mohammad-pasha--18453) [`mohammad-pasha--18453`](https://www.halo.science/profile/mohammad-pasha--18453) · [CLAIM Partnering Listing](https://www.halo.science/solution_listings/claim-v2-6-1-pre-registered-statistical-decision-gate-for-r-d-ai-evaluation)
+* [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZmZmZiI%2BPHBhdGggZD0iTTE5IDNhMiAyIDAgMCAxIDIgMnYxNGEyIDIgMCAwIDEtMiAySDVhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMTRtLS41IDE1LjV2LTUuM2EzLjI2IDMuMjYgMCAwIDAtMy4yNi0zLjI2Yy0uODUgMC0xLjg0LjUyLTIuMjggMS4zdi0xLjExaC0yLjc5djguMzdoMi43OXYtNC45M2MwLS43Ny42Mi0xLjQgMS4zOS0xLjRhMS40IDEuNCAwIDAgMSAxLjQgMS40djQuOTNoMi43NU02Ljg4IDguNTZhMS42OCAxLjY4IDAgMCAwIDEuNjgtMS42OGMwLS45My0uNzUtMS42OS0xLjY4LTEuNjlhMS42OSAxLjY5IDAgMCAwLTEuNjkgMS42OWMwIC45My43NiAxLjY4IDEuNjkgMS42OG0xLjM5IDkuOTR2LTguMzdINS41djguMzdoMi43N3oiLz48L3N2Zz4%3D)](https://www.linkedin.com/in/mohammad-pasha-603765275/) [`in/mohammad-pasha-603765275`](https://www.linkedin.com/in/mohammad-pasha-603765275/)
+* [![Google Scholar](https://img.shields.io/badge/Google%20Scholar-4285F4?logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=C7X_X3wAAAAJ&hl=en) [`user=C7X_X3wAAAAJ`](https://scholar.google.com/citations?user=C7X_X3wAAAAJ&hl=en)
+* [![ORCID](https://img.shields.io/badge/ORCID-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-0596-1682) [`0000-0002-0596-1682`](https://orcid.org/0000-0002-0596-1682)
+* [![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)](https://github.com/2503e51092-RStack) [`2503e51092-RStack`](https://github.com/2503e51092-RStack)
+* [![Research Site](https://img.shields.io/badge/Research%20Site-10b981?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNMy42IDloMTYuOE0zLjYgMTVoMTYuOE0xMiAzYTE0IDE0IDAgMCAxIDAgMThNMTIgM2ExNCAxNCAwIDAgMCAwIDE4Ii8%2BPC9zdmc%2B)](https://pasha-cse2026.page.gd/?i=2) [`pasha-cse2026.page.gd`](https://pasha-cse2026.page.gd/?i=2)
 
 ---
 
@@ -266,4 +262,4 @@ See [`CITATION.cff`](CITATION.cff) or cite the archived Zenodo release:
 
 ## Notes & Licences
 * [`hb_loader.py`](hb_loader.py) loads HypoBench files strictly by filename and never deserializes shipped `.pkl` files.
-* **Code:** MIT License ([`LICENSE`](LICENSE)). **Documentation, tables, and upstream MIT notice for `llm_pack/` training excerpts:** [`LICENSES.md`](LICENSES.md) (CC BY 4.0).
+* **Code:** MIT License ([`LICENSE`](LICENSE)). **Documentation, tables, and upstream MIT notice for `llm_pack/` training excerpts:** [`aux_files/LICENSES.md`](aux_files/LICENSES.md) (CC BY 4.0).

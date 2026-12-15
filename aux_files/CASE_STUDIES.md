@@ -1,6 +1,6 @@
 # CLAIM Case Studies (#1–#10)
 
-All numbers below are computed deterministically from `claim_core.py`, `profiles/profile_check.py`, `profiles/case_*.json`, and `expected/layer2_*` via `python reproduce_cases.py --simulate`.
+All numbers below are computed deterministically from `claim_core.py`, `profiles/profile_check.py`, `profiles/case_*.json`, and `expected/layer2_*` via `python aux_files/reproduce_cases.py --simulate`.
 
 > **Evidence Scope:** Cases **#2–#4 and #6–#10** are **Synthetic Scenarios** whose win vectors are generated from the stated `(n, k_clean, k_ood)` counts to demonstrate gate behaviour; they are not empirical measurements. Case **#5** computes yields directly from shipped `expected/layer2_*` CSVs; Case **#1** replays archived `hotel_deception` summary counts.
 
@@ -45,5 +45,5 @@ All numbers below are computed deterministically from `claim_core.py`, `profiles
 ## Reproduce Everything
 
 ```bash
-python reproduce_cases.py --simulate --reps 5000 --out case_studies --fig case_studies/fig1_case_studies.png --md CASE_STUDIES.md --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf
+python aux_files/reproduce_cases.py --simulate --reps 5000 --out case_studies --fig case_studies/fig1_case_studies.png --md aux_files/CASE_STUDIES.md --tex case_studies/case_studies_table.tex --pdf case_studies/CASE_STUDIES.pdf
 ```
