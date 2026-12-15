@@ -10,8 +10,13 @@
 
 <table width="100%">
 <tr>
-<th width="45%" align="left">Documentation&nbsp;&amp;&nbsp;Links&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</th>
-<th width="55%" align="left">Author&nbsp;&amp;&nbsp;Social&nbsp;Media&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</th>
+<table width="100%">
+  <thead>
+    <tr>
+      <th align="left">Documentation&nbsp;&amp;&nbsp;Links&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</th>
+      <th align="left">Author&nbsp;&amp;&nbsp;Social&nbsp;Media&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</th>
+    </tr>
+  </thead>
 </tr>
 <tr>
 <td width="36%" valign="top">
