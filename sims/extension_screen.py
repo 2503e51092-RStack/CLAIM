@@ -5,7 +5,9 @@ World: m = 14 hypotheses, 2 true signals at p_sig, 12 nulls at the threshold. No
 import argparse, os, sys
 import numpy as np, pandas as pd
 from scipy.stats import binom
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+sys.path.insert(0, ROOT)
 import claim_core as C
 
 def ptable(n, thr): ks = np.arange(n + 1); return np.where(ks > 0, binom.sf(ks - 1, n, thr), 1.0)

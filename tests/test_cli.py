@@ -27,7 +27,8 @@ def test_cli_audit_csv(tmp_path, capsys):
 
 def test_cli_plan_template():
     prof = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "profiles", "client_profile_template.json")
-    res = subprocess.run([sys.executable, "claim_cli.py", "plan", prof], capture_output=True, text=True)
+    cli_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "claim_cli.py")
+    res = subprocess.run([sys.executable, cli_path, "plan", prof], capture_output=True, text=True)
     assert res.returncode == 0
     payload = json.loads(res.stdout)
     assert payload["plan"]["status"] == "VALIDATED"

@@ -174,7 +174,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True); ap.add_argument("--out", default="layer1_out")
     ap.add_argument("--reps", type=int, default=300); ap.add_argument("--seed", type=int, default=20261205)
-    ap.add_argument("--claim-src", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "claim_core.py"))
+    ap.add_argument("--claim-src", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "claim_core.py"))
     a = ap.parse_args()
     S.load_claim(a.claim_src); os.makedirs(a.out, exist_ok=True)
     rng = np.random.default_rng(a.seed)

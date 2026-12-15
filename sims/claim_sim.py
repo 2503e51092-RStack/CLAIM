@@ -765,7 +765,7 @@ def main():
     ap.add_argument("--exp", nargs="+", default=["check", "A", "B", "C", "D", "E", "F", "G", "H", "I"])
     ap.add_argument("--reps", type=int, default=20000)
     ap.add_argument("--rep-real", type=int, default=600, help="reps for experiments that call real sanitizer/detector")
-    ap.add_argument("--claim-src", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "claim_core.py"))
+    ap.add_argument("--claim-src", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "claim_core.py"))
     ap.add_argument("--out", default="claim_sim_out")
     ap.add_argument("--seed", type=int, default=20261203)
     a = ap.parse_args()

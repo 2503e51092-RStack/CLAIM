@@ -39,7 +39,7 @@ python aux_files/reproduce_cases.py --simulate --reps 5000 --out case_studies \
 
 ## Repository Layout
 
-* [`claim_core.py`](../claim_core.py), [`claim_fast.py`](../claim_fast.py), [`claim_cli.py`](../claim_cli.py), [`hb_loader.py`](../hb_loader.py) — Frozen v2.6.1 core, vectorized gate, CLI (`audit`, `plan`, `verify`), and safe dataset loader
+* [`src/`](../src/) — Core package modules: [`claim_core.py`](../src/claim_core.py) (frozen v2.6.1), [`claim_fast.py`](../src/claim_fast.py), [`claim_cli.py`](../src/claim_cli.py) (`audit`, `plan`, `verify`), and [`hb_loader.py`](../src/hb_loader.py)
 * [`profiles/`](../profiles/) & [`case_studies/`](../case_studies/) — Client profile validator/simulator, Tier 0–3 guide, and 10-scenario verification portfolio (`CASE_STUDIES.pdf`, Figure 1, LaTeX table)
 * [`sims/`](../sims/), [`llm_pack/`](../llm_pack/), [`responses/`](../responses/), [`expected/`](../expected/) — Full simulation, pre-registration (`PREREGISTRATION.md`), saved LLM hypotheses, and reference tables
 * [`scripts/`](../scripts/), [`experiments/`](../experiments/), [`docs/`](../docs/), [`notebooks/`](../notebooks/) — Pull-only Daily Experiment Book builder, interactive notebook, and published figures

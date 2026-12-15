@@ -6,7 +6,9 @@ non-text domain, clustered units or a judge is reported as NOT VALIDATED until t
 import argparse, hashlib, json, os, sys
 import numpy as np
 from scipy.stats import binom
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+sys.path.insert(0, ROOT)
 import claim_core as C, claim_fast as F
 
 REF = {"thr": C.THR, "alpha": C.ALPHA, "min_clean_n": C.MIN_CLEAN_N, "max_difficulty_gap": C.MAX_DIFFICULTY_GAP,

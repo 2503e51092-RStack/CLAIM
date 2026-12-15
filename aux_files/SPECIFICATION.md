@@ -28,6 +28,6 @@ For custom designs (different thresholds, clustered turns, high ties, proxy judg
 
 | Tier | Contents | Stability Guarantee |
 |---|---|---|
-| **Frozen Core (`v2.6.1`)** | [`claim_core.py`](../claim_core.py), [`claim_fast.py`](../claim_fast.py) | **Semantically frozen** (SHA-256 locked in [`FREEZE.md`](FREEZE.md); verify with `claim-gate verify`). Safe to depend on directly. |
+| **Frozen Core (`v2.6.1`)** | [`src/claim_core.py`](../src/claim_core.py), [`src/claim_fast.py`](../src/claim_fast.py) | **Semantically frozen** (SHA-256 locked in [`FREEZE.md`](FREEZE.md); verify with `claim-gate verify`). Safe to depend on directly. |
 | **Paper Reproduction Archive** | [`aux_files/reproduce.sh`](reproduce.sh), [`sims/`](../sims/), [`llm_pack/`](../llm_pack/), [`responses/`](../responses/), [`expected/`](../expected/), [`tests/`](../tests/) | **Verified artifact** — matches all 29 tables in `expected/` (`1e-6` tolerance) and passes unit/equivalence tests. |
-| **Practitioner Extensions** | [`profiles/`](../profiles/), [`case_studies/`](../case_studies/), [`claim_cli.py`](../claim_cli.py), [`notebooks/CLAIM_Lite.ipynb`](../notebooks/CLAIM_Lite.ipynb), [`docs/`](../docs/) | **Downstream tooling** — planning, CLI, interactive UI, and case-study portfolio built on top of the frozen core without altering it. |
+| **Practitioner Extensions** | [`profiles/`](../profiles/), [`case_studies/`](../case_studies/), [`src/claim_cli.py`](../src/claim_cli.py), [`notebooks/CLAIM_Lite.ipynb`](../notebooks/CLAIM_Lite.ipynb), [`docs/`](../docs/) | **Downstream tooling** — planning, CLI, interactive UI, and case-study portfolio built on top of the frozen core without altering it. |

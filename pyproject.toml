@@ -50,5 +50,6 @@ DOI = "https://doi.org/10.5281/zenodo.25120855"
 claim-gate = "claim_cli:main"
 
 [tool.setuptools]
+package-dir = {"" = "src", "profiles" = "profiles"}
 py-modules = ["claim_core", "claim_fast", "claim_cli", "hb_loader"]
 packages = ["profiles"]

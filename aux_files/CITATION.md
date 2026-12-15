@@ -33,5 +33,5 @@ See [`CITATION.cff`](../CITATION.cff) or cite the archived Zenodo release:
 ```
 
 ## Notes & Licences
-* [`hb_loader.py`](../hb_loader.py) loads HypoBench files strictly by filename and never deserializes shipped `.pkl` files.
+* [`src/hb_loader.py`](../src/hb_loader.py) loads HypoBench files strictly by filename and never deserializes shipped `.pkl` files.
 * **Code:** MIT License ([`LICENSE`](../LICENSE)). **Documentation, tables, and upstream MIT notice for `llm_pack/` training excerpts:** [`LICENSES.md`](LICENSES.md) (CC BY 4.0).

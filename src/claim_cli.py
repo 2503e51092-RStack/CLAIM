@@ -105,7 +105,10 @@ def cmd_audit(args: argparse.Namespace) -> int:
 
 
 def cmd_plan(args: argparse.Namespace) -> int:
-    prof_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "profiles")
+    here = os.path.dirname(os.path.abspath(__file__))
+    prof_dir = os.path.join(here, "profiles")
+    if not os.path.isdir(prof_dir):
+        prof_dir = os.path.join(os.path.dirname(here), "profiles")
     if prof_dir not in sys.path:
         sys.path.insert(0, prof_dir)
     import profile_check as P

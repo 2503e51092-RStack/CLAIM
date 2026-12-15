@@ -24,9 +24,10 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(ROOT, "profiles"))
+SRC = os.path.join(ROOT, "src")
+for p in (SRC, ROOT, os.path.join(ROOT, "profiles")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
 import claim_core as C
 import profile_check as P

@@ -15,5 +15,5 @@ Thank you for your interest in CLAIM!
 ```bash
 pip install -e ".[dev]"
 python -m pytest -q tests
-python claim_cli.py verify
+python src/claim_cli.py verify
 ```
