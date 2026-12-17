@@ -45,15 +45,36 @@ def density_ratio_weights(X_src, X_tgt, clip_prob=0.05):
     return w, ess_ratio
 
 def sensitivity_worst_case_lcb(lcb_raw, phi_std, gamma=1.0):
-    """
-    Approximate worst-case lower bound under an unmeasured confounder of odds ratio gamma >= 1.
-    At gamma=1.0 (no hidden confounding), penalty is 0.0.
-    For gamma > 1.0, shifts the LCB downward proportional to ((gamma - 1) / (gamma + 1)) * phi_std.
-    """
+    """Approximate worst-case lower bound under an unmeasured confounder of strength gamma >= 1."""
     if gamma <= 1.0:
         return float(lcb_raw), 0.0
     penalty = float(((gamma - 1.0) / (gamma + 1.0)) * phi_std)
     return float(lcb_raw - penalty), penalty
+
+def run_falsification_checks(T_test, Y_test, Y_nc=None, max_abs_diff=0.05, seed=0):
+    """
+    Step 6 pre-conditions:
+      1. Placebo treatment check: permuted T should show ~0 effect on Y.
+      2. Negative-control outcome check: T should show ~0 effect on unaffected outcome Y_nc.
+    Returns (passed: bool, details: dict).
+    """
+    rng = np.random.default_rng(seed)
+    T_placebo = rng.permutation(T_test)
+    placebo_diff = float(np.mean(Y_test[T_placebo == 1]) - np.mean(Y_test[T_placebo == 0]))
+    placebo_ok = abs(placebo_diff) <= max_abs_diff
+
+    nc_diff = None
+    nc_ok = True
+    if Y_nc is not None:
+        nc_diff = float(np.mean(Y_nc[T_test == 1]) - np.mean(Y_nc[T_test == 0]))
+        nc_ok = abs(nc_diff) <= max_abs_diff
+
+    return (placebo_ok and nc_ok), {
+        "placebo_diff": placebo_diff,
+        "placebo_ok": placebo_ok,
+        "nc_diff": nc_diff,
+        "nc_ok": nc_ok,
+    }
 
 def simulate_dgp(n, true_ate, shift=0.0, seed=0):
     """Randomized A/B test with covariates X, binary treatment T, bounded outcome Y in [0, 1]."""
@@ -69,24 +90,32 @@ def run_claim_c_gate(
     X_test, T_test, Y_test,
     X_ood, T_ood, Y_ood,
     tau=0.05, alpha=0.05, min_ess_ratio=0.3, gamma=1.0,
+    Y_nc=None, falsify_tol=0.05, seed=0,
 ):
-    """Randomized CLAIM-C gate with AIPW, EB-LCB, density-ratio transport, and Gamma sensitivity check."""
+    """Randomized CLAIM-C gate with falsification pre-conditions (Step 6), EB-LCB, transport, and Gamma sensitivity."""
+    # Step 6: Falsification pre-conditions run BEFORE the main gate
+    falsify_ok, falsify_details = run_falsification_checks(T_test, Y_test, Y_nc=Y_nc, max_abs_diff=falsify_tol, seed=seed)
+    if not falsify_ok:
+        return {
+            "decision": "ABSTAIN (falsification check failed)",
+            "falsification": falsify_details,
+        }
+
     phi_test = aipw_scores(X_cal, T_cal, Y_cal, X_test, T_test, Y_test)
     phi_low, phi_high = -1.0, 1.0
     phi_clipped = np.clip(phi_test, phi_low, phi_high)
     lcb_test = empirical_bernstein_lcb(phi_clipped, alpha=alpha, low=phi_low, high=phi_high)
 
-    # Step 5: Sensitivity to hidden confounding at pre-registered Gamma
-    lcb_gamma, gamma_penalty = sensitivity_worst_case_lcb(lcb_test, np.std(phi_clipped, ddof=1), gamma=gamma)
+    # Step 5: Sensitivity to hidden confounding
+    lcb_gamma, _ = sensitivity_worst_case_lcb(lcb_test, np.std(phi_clipped, ddof=1), gamma=gamma)
 
-    # Step 4: Density-ratio transport to target/OOD population
+    # Step 4: Density-ratio transport
     w_transport, ess_ratio = density_ratio_weights(X_test, X_ood)
     ate_transported = float(np.mean(w_transport * phi_test))
 
     phi_ood = aipw_scores(X_cal, T_cal, Y_cal, X_ood, T_ood, Y_ood)
     ate_ood = float(np.mean(phi_ood))
 
-    # Gate decision
     if ess_ratio < min_ess_ratio:
         decision = "ABSTAIN (poor transport overlap)"
     elif lcb_gamma > tau and ate_transported > 0.0 and ate_ood > 0.0:
@@ -107,4 +136,5 @@ def run_claim_c_gate(
         "ate_transported": ate_transported,
         "ess_ratio": ess_ratio,
         "ate_ood": ate_ood,
+        "falsification": falsify_details,
     }
