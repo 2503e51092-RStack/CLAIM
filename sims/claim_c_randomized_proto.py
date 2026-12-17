@@ -30,6 +30,23 @@ def aipw_scores(X_fit, T_fit, Y_fit, X_eval, T_eval, Y_eval, e_clip=0.05):
         - ((1 - T_eval) * (Y_eval - mu0_hat) / (1 - e_hat))
     )
 
+def density_ratio_weights(X_src, X_tgt, clip_prob=0.05):
+    """
+    Estimate density ratio w(x) = p_tgt(x) / p_src(x) using a domain classifier.
+    Returns normalized weights for X_src and the effective sample size ratio (ESS / n).
+    """
+    X_dom = np.vstack([X_src, X_tgt])
+    S_dom = np.concatenate([np.zeros(len(X_src)), np.ones(len(X_tgt))])
+    clf = LogisticRegression().fit(X_dom, S_dom)
+
+    p_tgt = np.clip(clf.predict_proba(X_src)[:, 1], clip_prob, 1.0 - clip_prob)
+    prior_ratio = len(X_src) / len(X_tgt)
+    w = (p_tgt / (1.0 - p_tgt)) * prior_ratio
+    w = w / np.mean(w)  # normalize to mean 1
+
+    ess_ratio = float((np.sum(w) ** 2) / (len(w) * np.sum(w ** 2)))
+    return w, ess_ratio
+
 def simulate_dgp(n, true_ate, shift=0.0, seed=0):
     """Randomized A/B test with covariates X, binary treatment T, bounded outcome Y in [0, 1]."""
     rng = np.random.default_rng(seed)
@@ -39,8 +56,13 @@ def simulate_dgp(n, true_ate, shift=0.0, seed=0):
     Y = np.clip(0.5 + latent, 0.0, 1.0)
     return X, T, Y
 
-def run_claim_c_gate(X_cal, T_cal, Y_cal, X_test, T_test, Y_test, X_ood, T_ood, Y_ood, tau=0.05, alpha=0.05):
-    """Randomized CLAIM-C gate with AIPW, empirical-Bernstein LCB ([-1, 1]), and OOD check."""
+def run_claim_c_gate(
+    X_cal, T_cal, Y_cal,
+    X_test, T_test, Y_test,
+    X_ood, T_ood, Y_ood,
+    tau=0.05, alpha=0.05, min_ess_ratio=0.3,
+):
+    """Randomized CLAIM-C gate with AIPW, empirical-Bernstein LCB, density-ratio transport, and OOD check."""
     phi_test = aipw_scores(X_cal, T_cal, Y_cal, X_test, T_test, Y_test)
     phi_low, phi_high = -1.0, 1.0
     lcb_test = empirical_bernstein_lcb(
@@ -50,10 +72,17 @@ def run_claim_c_gate(X_cal, T_cal, Y_cal, X_test, T_test, Y_test, X_ood, T_ood, 
         high=phi_high,
     )
 
+    # Density-ratio transport from test/source population to target/OOD population
+    w_transport, ess_ratio = density_ratio_weights(X_test, X_ood)
+    ate_transported = float(np.mean(w_transport * phi_test))
+
     phi_ood = aipw_scores(X_cal, T_cal, Y_cal, X_ood, T_ood, Y_ood)
     ate_ood = float(np.mean(phi_ood))
 
-    if lcb_test > tau and ate_ood > 0.0:
+    # Gate decision: must pass test LCB, have sufficient overlap (ESS), and stay positive in transported & OOD
+    if ess_ratio < min_ess_ratio:
+        decision = "ABSTAIN (poor transport overlap)"
+    elif lcb_test > tau and ate_transported > 0.0 and ate_ood > 0.0:
         decision = "GO"
     elif lcb_test <= tau and float(np.mean(phi_test)) > tau:
         decision = "ABSTAIN (underpowered)"
@@ -64,5 +93,7 @@ def run_claim_c_gate(X_cal, T_cal, Y_cal, X_test, T_test, Y_test, X_ood, T_ood, 
         "decision": decision,
         "ate_test": float(np.mean(phi_test)),
         "lcb_test": float(lcb_test),
+        "ate_transported": ate_transported,
+        "ess_ratio": ess_ratio,
         "ate_ood": ate_ood,
     }
