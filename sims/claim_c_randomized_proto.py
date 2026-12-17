@@ -31,10 +31,7 @@ def aipw_scores(X_fit, T_fit, Y_fit, X_eval, T_eval, Y_eval, e_clip=0.05):
     )
 
 def density_ratio_weights(X_src, X_tgt, clip_prob=0.05):
-    """
-    Estimate density ratio w(x) = p_tgt(x) / p_src(x) using a domain classifier.
-    Returns normalized weights for X_src and the effective sample size ratio (ESS / n).
-    """
+    """Estimate density ratio w(x) = p_tgt(x) / p_src(x) using a domain classifier."""
     X_dom = np.vstack([X_src, X_tgt])
     S_dom = np.concatenate([np.zeros(len(X_src)), np.ones(len(X_tgt))])
     clf = LogisticRegression().fit(X_dom, S_dom)
@@ -42,10 +39,21 @@ def density_ratio_weights(X_src, X_tgt, clip_prob=0.05):
     p_tgt = np.clip(clf.predict_proba(X_src)[:, 1], clip_prob, 1.0 - clip_prob)
     prior_ratio = len(X_src) / len(X_tgt)
     w = (p_tgt / (1.0 - p_tgt)) * prior_ratio
-    w = w / np.mean(w)  # normalize to mean 1
+    w = w / np.mean(w)
 
     ess_ratio = float((np.sum(w) ** 2) / (len(w) * np.sum(w ** 2)))
     return w, ess_ratio
+
+def sensitivity_worst_case_lcb(lcb_raw, phi_std, gamma=1.0):
+    """
+    Approximate worst-case lower bound under an unmeasured confounder of odds ratio gamma >= 1.
+    At gamma=1.0 (no hidden confounding), penalty is 0.0.
+    For gamma > 1.0, shifts the LCB downward proportional to ((gamma - 1) / (gamma + 1)) * phi_std.
+    """
+    if gamma <= 1.0:
+        return float(lcb_raw), 0.0
+    penalty = float(((gamma - 1.0) / (gamma + 1.0)) * phi_std)
+    return float(lcb_raw - penalty), penalty
 
 def simulate_dgp(n, true_ate, shift=0.0, seed=0):
     """Randomized A/B test with covariates X, binary treatment T, bounded outcome Y in [0, 1]."""
@@ -60,30 +68,31 @@ def run_claim_c_gate(
     X_cal, T_cal, Y_cal,
     X_test, T_test, Y_test,
     X_ood, T_ood, Y_ood,
-    tau=0.05, alpha=0.05, min_ess_ratio=0.3,
+    tau=0.05, alpha=0.05, min_ess_ratio=0.3, gamma=1.0,
 ):
-    """Randomized CLAIM-C gate with AIPW, empirical-Bernstein LCB, density-ratio transport, and OOD check."""
+    """Randomized CLAIM-C gate with AIPW, EB-LCB, density-ratio transport, and Gamma sensitivity check."""
     phi_test = aipw_scores(X_cal, T_cal, Y_cal, X_test, T_test, Y_test)
     phi_low, phi_high = -1.0, 1.0
-    lcb_test = empirical_bernstein_lcb(
-        np.clip(phi_test, phi_low, phi_high),
-        alpha=alpha,
-        low=phi_low,
-        high=phi_high,
-    )
+    phi_clipped = np.clip(phi_test, phi_low, phi_high)
+    lcb_test = empirical_bernstein_lcb(phi_clipped, alpha=alpha, low=phi_low, high=phi_high)
 
-    # Density-ratio transport from test/source population to target/OOD population
+    # Step 5: Sensitivity to hidden confounding at pre-registered Gamma
+    lcb_gamma, gamma_penalty = sensitivity_worst_case_lcb(lcb_test, np.std(phi_clipped, ddof=1), gamma=gamma)
+
+    # Step 4: Density-ratio transport to target/OOD population
     w_transport, ess_ratio = density_ratio_weights(X_test, X_ood)
     ate_transported = float(np.mean(w_transport * phi_test))
 
     phi_ood = aipw_scores(X_cal, T_cal, Y_cal, X_ood, T_ood, Y_ood)
     ate_ood = float(np.mean(phi_ood))
 
-    # Gate decision: must pass test LCB, have sufficient overlap (ESS), and stay positive in transported & OOD
+    # Gate decision
     if ess_ratio < min_ess_ratio:
         decision = "ABSTAIN (poor transport overlap)"
-    elif lcb_test > tau and ate_transported > 0.0 and ate_ood > 0.0:
+    elif lcb_gamma > tau and ate_transported > 0.0 and ate_ood > 0.0:
         decision = "GO"
+    elif lcb_test > tau and lcb_gamma <= tau:
+        decision = "ABSTAIN (sensitive to hidden confounding)"
     elif lcb_test <= tau and float(np.mean(phi_test)) > tau:
         decision = "ABSTAIN (underpowered)"
     else:
@@ -93,6 +102,8 @@ def run_claim_c_gate(
         "decision": decision,
         "ate_test": float(np.mean(phi_test)),
         "lcb_test": float(lcb_test),
+        "lcb_gamma": float(lcb_gamma),
+        "gamma": float(gamma),
         "ate_transported": ate_transported,
         "ess_ratio": ess_ratio,
         "ate_ood": ate_ood,
