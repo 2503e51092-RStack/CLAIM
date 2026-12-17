@@ -48,9 +48,9 @@
 <!-- EXPERIMENTS_BOOK_START -->
 ## Daily Experiment Book (Compiled Notebooks)
 
-> **Published `2 / 17` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
+> **Published `3 / 17` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
 
-**Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings) · [Ch. 02](#chapter-02--calibration-screen-leniency-vs-fwer--signal-power-m14-n250)
+**Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings) · [Ch. 02](#chapter-02--calibration-screen-leniency-vs-fwer--signal-power-m14-n250) · [Ch. 03](#chapter-03--nominal-alpha-sweep-error-control-vs-certification-recall-m14)
 
 ### Chapter 01 — Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings
 Published: `2026-12-15` · Source: `Optimized_Romano_Wolf_Screen_confirm.ipynb`
@@ -149,6 +149,57 @@ mixed_rates = np.array([0.65]*4 + [0.50]*10)  # Power
 <img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/aux_files/docs/experiments/ch02_calibration_leniency_sweep.png" width="100%" alt="Chapter 02: Calibration-Screen Leniency vs. FWER &amp; Signal Power (m=14, N=250)" />
 
 **Explanation:** Sweeps the calibration screening p-value threshold across null and mixed worlds (m=14, N=250, 20,000 runs). Relaxed pre-screening recovers test-split power toward pooled Bonferroni while preserving strict worst-null FWER control.
+
+</td>
+</tr>
+</table>
+
+### Chapter 03 — Nominal Alpha Sweep: Error Control vs. Certification Recall (m=14)
+Published: `2026-12-17` · Source: `CLAIM V26.ipynb`
+
+<table width="100%">
+<tr>
+<th width="48%" align="left">Left Page · Method (Code)</th>
+<th width="52%" align="left">Right Page · Compiled Plot &amp; Explanation</th>
+</tr>
+<tr>
+<td width="48%" valign="top">
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import binom
+
+# Reuse parameters from the environment
+rng = np.random.default_rng(42)
+T = 0.55
+M = 14
+N = 250
+R_sim = 20000
+
+def get_k_crit(n, alpha_val):
+    ks = np.arange(n + 2)
+    sf = binom.sf(ks - 1, n, T)
+    return int(ks[np.argmax(sf <= alpha_val)]) if (sf
+        <= alpha_val).any() else n + 1
+
+# Define the scenarios
+null_rates = np.full(M, 0.55)   # Worst-case null
+    scenario to measure FWER
+mixed_rates = np.array([0.65]*4 + [0.50]*10)  # Power
+    scenario (4 active splits, 10 nulls)
+
+# Generate simulation data once for consistency
+kc_null = rng.binomial(N, null_rates, (R_sim, M))
+# ... (more in source notebook)
+```
+
+</td>
+<td width="52%" valign="top">
+
+<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/aux_files/docs/experiments/ch03_nominal_alpha_sensitivity.png" width="100%" alt="Chapter 03: Nominal Alpha Sweep: Error Control vs. Certification Recall (m=14)" />
+
+**Explanation:** Evaluates empirical FWER and per-signal power as nominal family-wise alpha varies under composite null p0=0.55. Illustrates the conservative margin of double-split Clopper-Pearson relative to nominal alpha budgets.
 
 </td>
 </tr>
