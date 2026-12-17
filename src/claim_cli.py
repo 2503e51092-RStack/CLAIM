@@ -114,6 +114,11 @@ def cmd_audit(args: argparse.Namespace) -> int:
     ood_leak = tic.flag_shortcuts(ood_df["output_a"].tolist(), ood_df["output_b"].tolist()) if (tic and ood_df is not None) else None
 
     score_col = args.score_col
+    if score_col and train_df is None:
+        raise ValueError(
+            "--score-col requires a separate training split (--train-csv or 'train' rows in --split-col) "
+            "so TextLengthSanitizer is not fitted on 'cal' before gating 'cal'."
+        )
     fit_df = train_df if train_df is not None else cal_df
     fit_source = "train" if train_df is not None else "cal"
 
@@ -248,7 +253,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_audit.add_argument("--test-csv", default=None, help="Pre-locked test CSV (must be paired with --cal-csv)")
     p_audit.add_argument("--train-csv", default=None, help="Optional dedicated training CSV for fitting TextLengthSanitizer with --score-col")
     p_audit.add_argument("--ood-csv", default=None, help="Optional OOD pairwise CSV for cross-domain non-inferiority")
-    p_audit.add_argument("--score-col", default=None, help="Optional continuous pairwise score column (A minus B); when set, TextLengthSanitizer residualizes scores before binarizing into the gate")
+    p_audit.add_argument("--score-col", default=None, help="Optional continuous hypothesis score (A minus B); requires --train-csv (or 'train' rows in --split-col) so TextLengthSanitizer residualizes scores before binarizing into the gate")
     p_audit.add_argument("--hypothesis", default="H1", help="Hypothesis label (default: H1)")
     p_audit.add_argument("--m", type=int, default=1, help="Pre-registered family size for Bonferroni alpha/m (default: 1)")
     p_audit.add_argument("--alpha", type=float, default=C.ALPHA, help=f"Family-wise alpha (default: {C.ALPHA})")

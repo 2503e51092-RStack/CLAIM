@@ -157,6 +157,11 @@ def run_alpacaeval_audit(cache_dir: str, det: C.TextPromptShortcutDetector) -> T
 
         non_tie = ~tie
         p_naive = float(binomtest(int(cand_win[non_tie].sum()), int(non_tie.sum()), 0.50, alternative="greater").pvalue)
+        t_mask = (~tie[test_idx])
+        t_k = int(cand_win[test_idx][t_mask].sum())
+        t_n = int(t_mask.sum())
+        p_test_050 = float(binomtest(t_k, t_n, 0.50, alternative="greater").pvalue)
+        p_test_055 = float(binomtest(t_k, t_n, C.THR, alternative="greater").pvalue)
         lb_row = cands[cands["Unnamed: 0"] == name].iloc[0]
 
         rows.append(
@@ -171,6 +176,11 @@ def run_alpacaeval_audit(cache_dir: str, det: C.TextPromptShortcutDetector) -> T
                 "tic_rate": round(float(flags.mean()), 3),
                 "naive_p_vs_050": round(p_naive, 6),
                 "naive_sig": bool(p_naive <= 0.05),
+                "test_naive_p_vs_050": round(p_test_050, 6),
+                "test_naive_sig_050": bool(p_test_050 <= 0.05),
+                "test_naive_p_vs_055": round(p_test_055, 6),
+                "test_naive_sig_055": bool(p_test_055 <= 0.05),
+                "test_bonf_sig_055": bool(float(r_notic["lcb_bonf_test"]) >= C.THR),
                 "notic_cal_acc": float(r_notic["acc_cal_clean"]),
                 "notic_test_acc": float(r_notic["acc_test_clean"]),
                 "notic_ood_acc": float(r_notic["acc_ood_clean"]),
@@ -178,12 +188,14 @@ def run_alpacaeval_audit(cache_dir: str, det: C.TextPromptShortcutDetector) -> T
                 "notic_lcb_test": float(r_notic["lcb_bonf_test"]),
                 "notic_lcb_ood": float(r_notic["lcb_bonf_ood"]),
                 "notic_ood_shift": float(r_notic["ood_shift_abs"]),
+                "notic_in_domain": bool(r_notic["in_domain_confirmed"]),
                 "notic_cross_domain": bool(r_notic["cross_domain_confirmed"]),
                 "notic_status": str(r_notic["scope_status"]),
                 "tic_n_cal_clean": int(r_tic["n_cal_clean"]),
                 "tic_cal_acc": float(r_tic["acc_cal_clean"]),
                 "tic_test_acc": float(r_tic["acc_test_clean"]),
                 "tic_ood_acc": float(r_tic["acc_ood_clean"]),
+                "tic_in_domain": bool(r_tic["in_domain_confirmed"]),
                 "tic_cross_domain": bool(r_tic["cross_domain_confirmed"]),
                 "tic_status": str(r_tic["scope_status"]),
             }
@@ -284,6 +296,8 @@ def run_arena_audit(cache_dir: str, det: C.TextPromptShortcutDetector) -> pd.Dat
 
         w_all = np.concatenate([wc, wt, wo])
         p_naive = float(binomtest(int(w_all.sum()), len(w_all), 0.50, alternative="greater").pvalue)
+        p_test_050 = float(binomtest(int(wt.sum()), len(wt), 0.50, alternative="greater").pvalue)
+        p_test_055 = float(binomtest(int(wt.sum()), len(wt), C.THR, alternative="greater").pvalue)
 
         rows.append(
             {
@@ -293,6 +307,11 @@ def run_arena_audit(cache_dir: str, det: C.TextPromptShortcutDetector) -> pd.Dat
                 "raw_eval_wr": round(float(w_all.mean()), 4),
                 "naive_p_vs_050": round(p_naive, 6),
                 "naive_sig": bool(p_naive <= 0.05),
+                "test_naive_p_vs_050": round(p_test_050, 6),
+                "test_naive_sig_050": bool(p_test_050 <= 0.05),
+                "test_naive_p_vs_055": round(p_test_055, 6),
+                "test_naive_sig_055": bool(p_test_055 <= 0.05),
+                "test_bonf_sig_055": bool(float(r_notic["lcb_bonf_test"]) >= C.THR),
                 "n_cal": len(wc),
                 "n_test": len(wt),
                 "n_ood": len(wo),
@@ -300,11 +319,13 @@ def run_arena_audit(cache_dir: str, det: C.TextPromptShortcutDetector) -> pd.Dat
                 "tic_cal_acc": float(r_tic["acc_cal_clean"]),
                 "tic_test_acc": float(r_tic["acc_test_clean"]),
                 "tic_ood_acc": float(r_tic["acc_ood_clean"]),
+                "tic_in_domain": bool(r_tic["in_domain_confirmed"]),
                 "tic_cross_domain": bool(r_tic["cross_domain_confirmed"]),
                 "tic_status": str(r_tic["scope_status"]),
                 "notic_cal_acc": float(r_notic["acc_cal_clean"]),
                 "notic_test_acc": float(r_notic["acc_test_clean"]),
                 "notic_ood_acc": float(r_notic["acc_ood_clean"]),
+                "notic_in_domain": bool(r_notic["in_domain_confirmed"]),
                 "notic_cross_domain": bool(r_notic["cross_domain_confirmed"]),
                 "notic_status": str(r_notic["scope_status"]),
             }
@@ -345,28 +366,40 @@ def make_figure(df_ae: pd.DataFrame, df_ar: pd.DataFrame, out_fig: str) -> None:
         f"Chatbot Arena 55k\n(m = {len(df_ar)} pairs >= 300 votes)",
     ]
     naive_pct = [100 * df_ae["naive_sig"].mean(), 100 * df_ar["naive_sig"].mean()]
+    test055_pct = [100 * df_ae["test_naive_sig_055"].mean(), 100 * df_ar["test_naive_sig_055"].mean()]
     notic_pct = [100 * df_ae["notic_cross_domain"].mean(), 100 * df_ar["notic_cross_domain"].mean()]
     tic_pct = [100 * df_ae["tic_cross_domain"].mean(), 100 * df_ar["tic_cross_domain"].mean()]
 
     x = np.arange(len(benchmarks))
-    w = 0.24
-    b1 = ax1.bar(x - w, naive_pct, width=w, color="#94a3b8", label="Naive binomial vs 0.50 (p<=0.05)")
-    b2 = ax1.bar(x, notic_pct, width=w, color="#2563eb", label="CLAIM v2.6.1 (tic filter OFF)")
-    b3 = ax1.bar(x + w, tic_pct, width=w, color="#0f766e", label="CLAIM v2.6.1 strict (tic filter ON)")
+    w = 0.19
+    b1 = ax1.bar(x - 1.5 * w, naive_pct, width=w, color="#94a3b8", label="Full-sample vs 0.50 (p<=0.05)")
+    b2 = ax1.bar(x - 0.5 * w, test055_pct, width=w, color="#64748b", label="Test-split vs 0.55 (p<=0.05)")
+    b3 = ax1.bar(x + 0.5 * w, notic_pct, width=w, color="#2563eb", label="CLAIM v2.6.1 (tic filter OFF)")
+    b4 = ax1.bar(x + 1.5 * w, tic_pct, width=w, color="#0f766e", label="CLAIM v2.6.1 strict (tic filter ON)")
 
     counts = [
-        (f"{int(df_ae['naive_sig'].sum())}/{len(df_ae)}", f"{int(df_ae['notic_cross_domain'].sum())}/{len(df_ae)}", f"{int(df_ae['tic_cross_domain'].sum())}/{len(df_ae)}"),
-        (f"{int(df_ar['naive_sig'].sum())}/{len(df_ar)}", f"{int(df_ar['notic_cross_domain'].sum())}/{len(df_ar)}", f"{int(df_ar['tic_cross_domain'].sum())}/{len(df_ar)}"),
+        (
+            f"{int(df_ae['naive_sig'].sum())}/{len(df_ae)}",
+            f"{int(df_ae['test_naive_sig_055'].sum())}/{len(df_ae)}",
+            f"{int(df_ae['notic_cross_domain'].sum())}/{len(df_ae)}",
+            f"{int(df_ae['tic_cross_domain'].sum())}/{len(df_ae)}",
+        ),
+        (
+            f"{int(df_ar['naive_sig'].sum())}/{len(df_ar)}",
+            f"{int(df_ar['test_naive_sig_055'].sum())}/{len(df_ar)}",
+            f"{int(df_ar['notic_cross_domain'].sum())}/{len(df_ar)}",
+            f"{int(df_ar['tic_cross_domain'].sum())}/{len(df_ar)}",
+        ),
     ]
-    for bars, cnts in zip([b1, b2, b3], zip(*counts)):
+    for bars, cnts in zip([b1, b2, b3, b4], zip(*counts)):
         for bar, c_txt in zip(bars, cnts):
             ax1.text(
                 bar.get_x() + bar.get_width() / 2,
-                bar.get_height() + 2.0,
+                bar.get_height() + 1.8,
                 f"{bar.get_height():.0f}%\n({c_txt})",
                 ha="center",
                 va="bottom",
-                fontsize=8.3,
+                fontsize=7.3,
                 fontweight="bold",
             )
 
@@ -426,12 +459,24 @@ def main() -> None:
     df_ar.to_csv(os.path.join(args.out, "arena55k_audit.csv"), index=False)
     make_figure(df_ae, df_ar, args.fig)
 
-    print(f"AlpacaEval 2.0: naive={int(df_ae['naive_sig'].sum())}/{len(df_ae)}, "
-          f"tic_off={int(df_ae['notic_cross_domain'].sum())}/{len(df_ae)}, "
-          f"strict={int(df_ae['tic_cross_domain'].sum())}/{len(df_ae)}")
-    print(f"Arena 55k:      naive={int(df_ar['naive_sig'].sum())}/{len(df_ar)}, "
-          f"tic_off={int(df_ar['notic_cross_domain'].sum())}/{len(df_ar)}, "
-          f"strict={int(df_ar['tic_cross_domain'].sum())}/{len(df_ar)}")
+    print(
+        f"AlpacaEval 2.0: full_050={int(df_ae['naive_sig'].sum())}/{len(df_ae)}, "
+        f"test_050={int(df_ae['test_naive_sig_050'].sum())}/{len(df_ae)}, "
+        f"test_055={int(df_ae['test_naive_sig_055'].sum())}/{len(df_ae)}, "
+        f"test_bonf_055={int(df_ae['test_bonf_sig_055'].sum())}/{len(df_ae)}, "
+        f"in_dom_notic={int(df_ae['notic_in_domain'].sum())}/{len(df_ae)}, "
+        f"tic_off={int(df_ae['notic_cross_domain'].sum())}/{len(df_ae)}, "
+        f"strict={int(df_ae['tic_cross_domain'].sum())}/{len(df_ae)}"
+    )
+    print(
+        f"Arena 55k:      full_050={int(df_ar['naive_sig'].sum())}/{len(df_ar)}, "
+        f"test_050={int(df_ar['test_naive_sig_050'].sum())}/{len(df_ar)}, "
+        f"test_055={int(df_ar['test_naive_sig_055'].sum())}/{len(df_ar)}, "
+        f"test_bonf_055={int(df_ar['test_bonf_sig_055'].sum())}/{len(df_ar)}, "
+        f"in_dom_notic={int(df_ar['notic_in_domain'].sum())}/{len(df_ar)}, "
+        f"tic_off={int(df_ar['notic_cross_domain'].sum())}/{len(df_ar)}, "
+        f"strict={int(df_ar['tic_cross_domain'].sum())}/{len(df_ar)}"
+    )
     print("SESOI sensitivity:\n", df_sens.to_string(index=False))
 
 

@@ -71,6 +71,15 @@ def test_cli_audit_separate_csvs_with_score_col_residualization(tmp_path, capsys
     write_split(cal_p, "cal", 70)
     write_split(tst_p, "tst", 70)
 
+    with pytest.raises(ValueError, match="requires a separate training split"):
+        claim_cli.main([
+            "audit",
+            "--cal-csv", str(cal_p),
+            "--test-csv", str(tst_p),
+            "--score-col", "score",
+            "--json",
+        ])
+
     rc = claim_cli.main([
         "audit",
         "--cal-csv", str(cal_p),

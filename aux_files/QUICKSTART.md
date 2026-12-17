@@ -15,8 +15,8 @@ claim-gate audit --cal-csv cal.csv --test-csv test.csv --m 4
 # Or audit a single CSV that already carries a pre-committed 'split' column ('cal'/'test'/'ood')
 claim-gate audit eval.csv --split-col split --m 4
 
-# When continuous hypothesis scores (A minus B) exist, fit TextLengthSanitizer before binarizing:
-claim-gate audit eval.csv --split-col split --score-col score --m 4
+# When continuous hypothesis scores (A minus B) exist, fit TextLengthSanitizer on a separate train split before binarizing:
+claim-gate audit --cal-csv cal.csv --test-csv test.csv --train-csv train.csv --score-col score --m 4
 
 # Plan sample size & run Monte Carlo error-control checks BEFORE touching test data
 claim-gate plan profiles/client_profile_template.json --simulate

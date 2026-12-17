@@ -41,6 +41,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 llm = ["google-genai"]
+audit = ["requests>=2.31", "huggingface_hub>=0.20"]
 
 [project.urls]
 Homepage = "https://github.com/2503e51092-RStack/CLAIM"
