@@ -52,15 +52,20 @@
 
 Applying frozen `src/claim_core.py` (`v2.6.1`, `SEED = 20261214`) to two public pairwise benchmarks (`sims/public_leaderboard_audit.py`, optional deps `pip install ".[audit]"`, outputs in [`public_audit/`](public_audit/)). These cuts are reproducible post-hoc protocols rather than pre-registered splits (`C13` in [`aux_files/claims_register.md`](aux_files/claims_register.md)):
 
-- **AlpacaEval 2.0 (`m = 25` models with full-sample `discrete_win_rate > 50%` vs `gpt4_1106_preview`):** `24 / 25` pass full-sample `p <= 0.05` vs `0.50`; on the matched `test` split (`269` prompts), `22 / 25` pass `p <= 0.05` vs `0.50`, `19 / 25` vs `0.55`, and `17 / 25` Bonferroni vs `0.55`; `12 / 25` clear `cal + test`; `12 / 25` clear `+ OOD` (`tic` off); `10 / 25` clear strict `claim_core.py`. Under `thr` sensitivity (`0.50`, `0.52`, `0.55`, `0.60`), strict survivors are `14`, `14`, `10`, and `5 / 25`.
-- **LMSYS Chatbot Arena 55k (`m = 10` pairs >= `300` decisive human votes; `50` votes held out for orientation):** `8 / 10` pass `test`-split `p <= 0.05` vs `0.50`, `6 / 10` vs `0.55`, `4 / 10` `test` Bonferroni / `cal + test`, and `3 / 10` strict `claim_core.py` (`3 / 10` with `tic` off). `gpt-4-1106-preview` vs `gpt-4-0613` (`67.1%` overall across `623` eval votes) fails OOD shift (`0.745` cal to `0.578` on prompts `>= 200` chars, shift `0.166 > 0.10`).
+- **AlpacaEval 2.0 (`m = 25` models with full-sample `discrete_win_rate > 50%` vs `gpt4_1106_preview`; `24/25` pass full-sample `p <= 0.05` vs `0.50`):**
+  - Tic-off: `22/25` test vs `0.50` -> `19/25` test vs `0.55` -> `17/25` test Bonferroni -> `12/25` `cal+test` = `12/25` `+OOD` (OOD removes nobody on this track).
+  - Tic-on (strict): `13/25` `cal+test` -> `10/25` `+OOD` (dropping `NullModel`, `blendaxai-gm-l3-v35`, `blendaxai-gm-l6-vo31`).
+  - Not nested: only `8` models are in both cross-domain sets; tic-on adds `FuseChat-Qwen-2.5-7B-Instruct` and `Llama3-PBM-Nova-70B`, while tic-off adds `NullModel`, both `blendaxai-gm-*`, and `gemma-2-9b-it-DPO`. Under `thr` sensitivity (`0.50`, `0.52`, `0.55`, `0.60`), strict survivors are `14`, `14`, `10`, and `5/25`.
+- **LMSYS Chatbot Arena 55k (`m = 10` pairs >= `300` decisive votes; `50` votes held out for orientation):**
+  - Tic-off: `8/10` test vs `0.50` -> `6/10` test vs `0.55` -> `4/10` test Bonferroni = `4/10` `cal+test` -> `3/10` `+OOD` (`gpt-4-1106-preview` vs `gpt-4-0613` fails OOD shift `0.153 > 0.10`).
+  - Tic-on (strict): `5/10` `cal+test` -> `3/10` `+OOD` (extra in-domain pair `gpt-4-1106-preview` vs `mistral-medium` fails `46 < 50` clean OOD votes; the `+OOD` three match tic-off).
 
 ---
 > **Note on the section below:** The Daily Experiment Book spreads are exploratory and post-hoc notebook summaries, not part of the frozen `v2.6.1` specification ([`aux_files/SPECIFICATION.md`](aux_files/SPECIFICATION.md)). In Chapter 01, screened Romano-Wolf Max-T is a Tier-3 exploratory candidate (its pre-OOD FWER at `N = 100` reaches `0.0580`, SE `0.0037` under the global `0.55` boundary null, whereas `Screen_Bonf` stays at `0.0375`). Ongoing daily updates are routed to [`bleeding`](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding).
 <!-- EXPERIMENTS_BOOK_START -->
 ## Daily Experiment Book (Compiled Notebooks)
 
-> **Published `3 / 17` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
+> **Published `3 / 18` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
 
 **Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings) · [Ch. 02](#chapter-02--calibration-screen-leniency-vs-fwer--signal-power-m14-n250) · [Ch. 03](#chapter-03--nominal-alpha-sweep-error-control-vs-certification-recall-m14)
 

@@ -272,6 +272,22 @@
       "explanation": "Locked single-touch test evaluation comparing baseline (MAE 0.0913) against candidate (MAE 0.0539, 41.00% relative error reduction) using both error histogram/KDE and ECDF dominance.",
       "published_date": null,
       "chapter_num": 17
+    },
+    {
+      "slug": "ch18_split_alpha_stress",
+      "title": "Per-Split Alpha Stress Test: Shared vs. Single-Split Nulls (m=14, N=100)",
+      "source_name": "sims/split_alpha_stress.py",
+      "drive_id": null,
+      "colab_url": null,
+      "cell_index": 0,
+      "output_index": 0,
+      "image_sha256": "6b13900055ab9abb32a800dc54ef01b6834e3870c17f14446ac136eba3247003",
+      "asset_relpath": "aux_files/experiments/queue_assets/ch18_split_alpha_stress.png",
+      "published_relpath": "aux_files/docs/experiments/ch18_split_alpha_stress.png",
+      "method_code": "for s_name, (ac, at, ao) in schemes:\n    for sc_name, (pc, pt, po) in scenarios:\n        rc = exact_pass_prob(n, pc, C.THR, ac)\n        rt = exact_pass_prob(n, pt, C.THR, at)\n        ro = exact_pass_prob(n, po, C.THR - C.OOD_NI_MARGIN, ao)\n        p_hyp = rc * rt * ro\n        fwer = 1.0 - (1.0 - p_hyp) ** m",
+      "explanation": "Loosening cal and test from alpha/m to sqrt(alpha/m) keeps FWER <= 0.05 only when cal and test share the same null (0.0258 at 0.55/0.55/0.80), but hits FWER = 0.4587 when only one in-domain split is null (0.55/0.85/0.85). Current (alpha/m, alpha/m, alpha/m) holds <= 0.0452 across all five configurations.",
+      "published_date": null,
+      "chapter_num": 18
     }
   ]
 }
