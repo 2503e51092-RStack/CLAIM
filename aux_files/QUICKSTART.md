@@ -9,8 +9,14 @@ pip install rstack-claim
 ```
 
 ```bash
-# Audit a CSV with columns: prompt, output_a, output_b, winner ('A' / 'B' / 'tie')
-claim-gate audit eval.csv --m 4
+# Audit pre-locked calibration and test CSVs (columns: output_a, output_b, winner)
+claim-gate audit --cal-csv cal.csv --test-csv test.csv --m 4
+
+# Or audit a single CSV that already carries a pre-committed 'split' column ('cal'/'test'/'ood')
+claim-gate audit eval.csv --split-col split --m 4
+
+# When continuous hypothesis scores (A minus B) exist, fit TextLengthSanitizer before binarizing:
+claim-gate audit eval.csv --split-col split --score-col score --m 4
 
 # Plan sample size & run Monte Carlo error-control checks BEFORE touching test data
 claim-gate plan profiles/client_profile_template.json --simulate
@@ -18,6 +24,8 @@ claim-gate plan profiles/client_profile_template.json --simulate
 # Verify frozen v2.6.1 core checksums against aux_files/FREEZE.md
 claim-gate verify
 ```
+
+> **Note:** `claim-gate audit` refuses unsplit CSVs without `--split-col` or `--cal-csv`/`--test-csv` (to block seed-fishing). When `--score-col` is omitted on pre-computed binary judge labels, `test_length_adjusted_win_rate` is printed as a diagnostic only and does not modify the binary gate verdict.
 
 <details>
 <summary><strong>Opt into Bleeding Edge (<code>bleeding</code> branch: unreleased tools &amp; daily experiments)</strong></summary>

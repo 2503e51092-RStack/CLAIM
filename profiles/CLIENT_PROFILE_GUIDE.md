@@ -5,7 +5,7 @@
 2. **Fill in a profile** (`client_profile_template.json`): constants, number of hypotheses m, selection rule, planned pairs per split, expected true win rate, confounders, leakage filter, dependence, judge, domain.
 3. **Plan**: `python profiles/profile_check.py <profile>.json --simulate`. It prints the minimum detectable win rate, the power at the expected win rate, the pairs needed for the target power, an error-control simulation under *your* constants, and the profile fingerprint. If the plan is unreachable, change the design (more pairs, fewer hypotheses) or tell the client now.
 4. **Freeze**: record the fingerprint and date, commit the profile. Later changes are deviations and go in the report.
-5. **Lock splits** with the ledger (cal, test, optional OOD), by identifier hash. No evaluation before this.
+5. **Lock splits** with the ledger (cal, test, optional OOD), by identifier hash. No evaluation before this. Note that `ValidationLedger` enforces single-touch discipline within a single Python process; commit the split token externally (e.g. git tag or archive record) if cross-restart auditability is required.
 6. **Run** `claim_core.evaluate_hypotheses` with the profile's constants.
 7. **Report** (below).
 
@@ -19,7 +19,7 @@
 
 ## What to tell the client
 - **Promise:** error control at the stated alpha for the pre-registered hypotheses, under the stated assumptions.
-- **Do not promise:** that a real effect will be certified (the power cost is real and depends on pairs per split), that a pass identifies a mechanism, or effect sizes.
+- **Do not promise:** that a real effect will be certified (the power cost is real and depends on pairs per split), that a pass identifies a mechanism, effect sizes, or validity under clustered units without `D_eff` / single-unit-per-cluster preprocessing (the `0.55` margin is a SESOI threshold assuming independent pairs).
 - If the plan says the effect is out of reach at the available sample size, say so before the work starts. That is a finding, not a failure.
 
 ## Report outline (one page plus appendix)

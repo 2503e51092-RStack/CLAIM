@@ -17,10 +17,10 @@ jobs:
   publish-daily-spread:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository (main)
+      - name: Checkout repository (bleeding)
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: bleeding
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -39,7 +39,7 @@ jobs:
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
           FORCE_NEXT: ${{ github.event.inputs.force_next }}
         run: |
-          ARGS="--img-base-url https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/"
+          ARGS="--img-base-url https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/bleeding/"
           if [ -n "$GDRIVE_SA_JSON" ] && [ -n "$GDRIVE_FOLDER_ID" ]; then
             ARGS="$ARGS --pull-gdrive-sa"
           fi
@@ -58,4 +58,4 @@ jobs:
             exit 0
           fi
           git commit -m "docs: publish daily experiment book chapter ($(date -u +%Y-%m-%d))"
-          git push origin HEAD:main
+          git push origin HEAD:bleeding

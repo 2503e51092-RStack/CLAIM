@@ -9,16 +9,14 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
 <table width="100%">
-<tr>
-<table width="100%">
   <thead>
     <tr>
       <th align="left">Documentation&nbsp;&amp;&nbsp;Links&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</th>
       <th align="left">Author&nbsp;&amp;&nbsp;Social&nbsp;Media&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</th>
     </tr>
   </thead>
-</tr>
-<tr>
+  <tbody>
+  <tr>
 <td width="40%" valign="top">
 
 <a href="aux_files/QUICKSTART.md"><img src="https://img.shields.io/badge/%20-334155?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cG9seWxpbmUgcG9pbnRzPSI0IDE3IDEwIDExIDQgNSIvPjxsaW5lIHgxPSIxMiIgeTE9IjE5IiB4Mj0iMjAiIHkyPSIxOSIvPjwvc3ZnPg%3D%3D" alt="Quickstart" align="absmiddle" />&nbsp;<strong>Quickstart&nbsp;&amp;&nbsp;CLI</strong></a><br/>
@@ -39,12 +37,26 @@
 
 </td>
 </tr>
+  </tbody>
 </table>
 
 **Channel:** `Stable (main / v2.6.1)` · [Switch to **Bleeding Edge (`bleeding`)**](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) · [Daily Experiment Book](#daily-experiment-book-compiled-notebooks)
-<p style="text-aligned: justified";>
-**CLAIM (`v2.6.1`, frozen core)** is a pre-registered statistical gate that certifies a pairwise win-rate claim **only** when a multiplicity-corrected exact Clopper-Pearson lower confidence bound clears `0.55` across two locked splits (`cal` and `test`), after train-fitted confounder residualization, label-free shortcut filtering, a selection-bias guard, and an out-of-distribution (OOD) non-inferiority check.</p>
+
+**CLAIM (`v2.6.1`, frozen core)** is a pre-registered statistical gate that certifies a pairwise win-rate claim only when a multiplicity-corrected exact Clopper-Pearson lower confidence bound clears `0.55` across two locked splits (`cal` and `test`), with label-free shortcut filtering (`TextPromptShortcutDetector`), a selection-bias guard, an optional out-of-distribution (OOD) non-inferiority check, and a single-shot within-process `ValidationLedger`.
+
+`TextLengthSanitizer` fits on a dedicated `train` split to residualize continuous scores before binarization (used in `sims/layer2_audit.py` and in `claim-gate audit --score-col`). When auditing pre-computed binary judge labels without continuous scores, length confounding must be controlled upstream before gating.
+
+## Public Leaderboard Audit (`v2.6.1`)
+
+![Public leaderboard survival and verdict breakdown under CLAIM v2.6.1](aux_files/docs/fig_public_audit.png)
+
+Applying frozen `src/claim_core.py` (`v2.6.1`, `SEED = 20261214`) to two public pairwise benchmarks (`sims/public_leaderboard_audit.py`, outputs in [`public_audit/`](public_audit/)):
+
+- **AlpacaEval 2.0 (`m = 25` models with `discrete_win_rate > 50%` vs `gpt4_1106_preview`):** `24 / 25` pass a naive `p <= 0.05` binomial test against `0.50`, while `10 / 25` survive strict `claim_core.py` (`12 / 25` with the tic filter off). Under `thr` sensitivity (`0.50`, `0.52`, `0.55`, `0.60`), strict survivors drop from `14 / 25` to `14 / 25`, `10 / 25`, and `5 / 25`.
+- **LMSYS Chatbot Arena 55k (`m = 10` pairs with at least `300` decisive human votes):** `8 / 10` pass a naive test against `0.50`, while `3 / 10` survive strict `claim_core.py` (both tic on and tic off). `gpt-4-1106-preview` vs `gpt-4-0613` (`67.1%` overall across `623` eval votes) fails OOD shift (`0.745` cal to `0.578` on prompts `>= 200` chars, shift `0.166 > 0.10`).
+
 ---
+> **Note on the section below:** The Daily Experiment Book spreads are exploratory and post-hoc notebook summaries, not part of the frozen `v2.6.1` specification ([`aux_files/SPECIFICATION.md`](aux_files/SPECIFICATION.md)). In Chapter 01, screened Romano-Wolf Max-T is a Tier-3 exploratory candidate (its pre-OOD FWER at `N = 100` reaches `0.0580`, SE `0.0037` under the global `0.55` boundary null, whereas `Screen_Bonf` stays at `0.0375`). Ongoing daily updates are routed to [`bleeding`](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding).
 <!-- EXPERIMENTS_BOOK_START -->
 ## Daily Experiment Book (Compiled Notebooks)
 
