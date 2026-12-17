@@ -7,7 +7,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25120855-blue)](https://doi.org/10.5281/zenodo.25120855)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](aux_files/LICENSES.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
-![Visitor Count](https://komarev.com/ghpvc/?username=2503e51092-RStack-CLAIM&label=VISITORS&color=0056B3&style=flat)
+![Visitor Count](https://visitor-badge.laobi.icu/badge?page_id=2503e51092-RStack.CLAIM)
 
 <table width="100%">
   <thead>
