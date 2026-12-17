@@ -40,10 +40,15 @@ def simulate_dgp(n, true_ate, shift=0.0, seed=0):
     return X, T, Y
 
 def run_claim_c_gate(X_cal, T_cal, Y_cal, X_test, T_test, Y_test, X_ood, T_ood, Y_ood, tau=0.05, alpha=0.05):
-    """Randomized CLAIM-C gate with AIPW, empirical-Bernstein LCB, and OOD check."""
+    """Randomized CLAIM-C gate with AIPW, empirical-Bernstein LCB ([-1, 1]), and OOD check."""
     phi_test = aipw_scores(X_cal, T_cal, Y_cal, X_test, T_test, Y_test)
-    phi_low, phi_high = -2.0, 2.0
-    lcb_test = empirical_bernstein_lcb(np.clip(phi_test, phi_low, phi_high), alpha=alpha, low=phi_low, high=phi_high)
+    phi_low, phi_high = -1.0, 1.0
+    lcb_test = empirical_bernstein_lcb(
+        np.clip(phi_test, phi_low, phi_high),
+        alpha=alpha,
+        low=phi_low,
+        high=phi_high,
+    )
 
     phi_ood = aipw_scores(X_cal, T_cal, Y_cal, X_ood, T_ood, Y_ood)
     ate_ood = float(np.mean(phi_ood))
