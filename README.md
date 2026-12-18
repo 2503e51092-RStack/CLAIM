@@ -47,6 +47,12 @@
 
 `TextLengthSanitizer` fits on a dedicated `train` split to residualize continuous scores before binarization (used in `sims/layer2_audit.py` and in `claim-gate audit --score-col`). When auditing pre-computed binary judge labels without continuous scores, length confounding must be controlled upstream before gating.
 
+## Experimental Causal Gate Prototype
+
+An unintegrated CLAIM-C v2 prototype and its simulation results are in [`sims/claim_c_v2.py`](sims/claim_c_v2.py). This exploratory code is separate from the frozen `v2.6.1` package gate and is not part of the released CLI or PyPI API. The reported bar results are simulations from one data-generating process, not real-world validation; see [`sims/CLAIM_C_V2_NOTES.md`](sims/CLAIM_C_V2_NOTES.md) and [`sims/causal_bar_v2_results.csv`](sims/causal_bar_v2_results.csv).
+
+Observational-mode results depend on the negative-control outcome being informative about hidden confounding; an uninformative negative control can fail to prevent false GO decisions. The randomized-mode balance check only detects assignment imbalance in observed pre-treatment covariates, not hidden confounding. The reported Γ sensitivity adjustment is heuristic, not a formal sensitivity bound, and Γ=1.5 substantially reduces power. Real-data validation and broader data-generating processes remain open.
+
 ## Public Leaderboard Audit (`v2.6.1`)
 
 ![Public leaderboard survival and verdict breakdown under CLAIM v2.6.1](aux_files/docs/fig_public_audit.png)
