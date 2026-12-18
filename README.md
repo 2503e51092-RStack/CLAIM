@@ -65,9 +65,9 @@ Applying frozen `src/claim_core.py` (`v2.6.1`, `SEED = 20261214`) to two public 
 <!-- EXPERIMENTS_BOOK_START -->
 ## Daily Experiment Book (Compiled Notebooks)
 
-> **Published `3 / 18` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
+> **Published `4 / 18` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
 
-**Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings) · [Ch. 02](#chapter-02--calibration-screen-leniency-vs-fwer--signal-power-m14-n250) · [Ch. 03](#chapter-03--nominal-alpha-sweep-error-control-vs-certification-recall-m14)
+**Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings) · [Ch. 02](#chapter-02--calibration-screen-leniency-vs-fwer--signal-power-m14-n250) · [Ch. 03](#chapter-03--nominal-alpha-sweep-error-control-vs-certification-recall-m14) · [Ch. 04](#chapter-04--sample-size-scaling-curve-n50600-across-gate-variants)
 
 ### Chapter 01 — Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings
 Published: `2026-12-15` · Source: `Optimized_Romano_Wolf_Screen_confirm.ipynb`
@@ -112,7 +112,7 @@ ax1.annotate("", xy=(n_rw_trans, 0.70),
 </td>
 <td width="52%" valign="top">
 
-<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/aux_files/docs/experiments/ch01_romano_wolf_sample_savings.png" width="100%" alt="Chapter 01: Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings" />
+<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/bleeding/aux_files/docs/experiments/ch01_romano_wolf_sample_savings.png" width="100%" alt="Chapter 01: Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings" />
 
 **Explanation:** Cal-screen + Romano-Wolf Max-T reaches matched statistical power with 29.6% fewer prompts per split on transitive signals (176 vs. 250 at 70% recall) and 21.6% fewer prompts on cyclic RPS pairs compared to exact analytical Clopper-Pearson at m=90.
 
@@ -163,7 +163,7 @@ mixed_rates = np.array([0.65]*4 + [0.50]*10)  # Power
 </td>
 <td width="52%" valign="top">
 
-<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/aux_files/docs/experiments/ch02_calibration_leniency_sweep.png" width="100%" alt="Chapter 02: Calibration-Screen Leniency vs. FWER &amp; Signal Power (m=14, N=250)" />
+<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/bleeding/aux_files/docs/experiments/ch02_calibration_leniency_sweep.png" width="100%" alt="Chapter 02: Calibration-Screen Leniency vs. FWER &amp; Signal Power (m=14, N=250)" />
 
 **Explanation:** Sweeps the calibration screening p-value threshold across null and mixed worlds (m=14, N=250, 20,000 runs). Relaxed pre-screening recovers test-split power toward pooled Bonferroni while preserving strict worst-null FWER control.
 
@@ -214,9 +214,60 @@ kc_null = rng.binomial(N, null_rates, (R_sim, M))
 </td>
 <td width="52%" valign="top">
 
-<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/aux_files/docs/experiments/ch03_nominal_alpha_sensitivity.png" width="100%" alt="Chapter 03: Nominal Alpha Sweep: Error Control vs. Certification Recall (m=14)" />
+<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/bleeding/aux_files/docs/experiments/ch03_nominal_alpha_sensitivity.png" width="100%" alt="Chapter 03: Nominal Alpha Sweep: Error Control vs. Certification Recall (m=14)" />
 
 **Explanation:** Evaluates empirical FWER and per-signal power as nominal family-wise alpha varies under composite null p0=0.55. Illustrates the conservative margin of double-split Clopper-Pearson relative to nominal alpha budgets.
+
+</td>
+</tr>
+</table>
+
+### Chapter 04 — Sample-Size Scaling Curve (N=50..600) Across Gate Variants
+Published: `2026-12-18` · Source: `CLAIM V26.ipynb`
+
+<table width="100%">
+<tr>
+<th width="48%" align="left">Left Page · Method (Code)</th>
+<th width="52%" align="left">Right Page · Compiled Plot &amp; Explanation</th>
+</tr>
+<tr>
+<td width="48%" valign="top">
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import binom
+
+rng = np.random.default_rng(42)
+T = 0.55
+M = 14
+A = 0.05
+R_sim = 20000
+
+def get_k_crit(n, alpha_val):
+    ks = np.arange(n + 2)
+    sf = binom.sf(ks - 1, n, T)
+    return int(ks[np.argmax(sf <= alpha_val)]) if (sf
+        <= alpha_val).any() else n + 1
+
+# Define the sample sizes to evaluate
+N_sizes = [50, 100, 150, 200, 250, 300, 350, 400, 450,
+    500]
+fwer_list = []
+power_list = []
+
+null_rates = np.full(M, 0.55)
+mixed_rates = np.array([0.65]*4 + [0.50]*10)
+sig_mask = mixed_rates > T
+# ... (more in source notebook)
+```
+
+</td>
+<td width="52%" valign="top">
+
+<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/bleeding/aux_files/docs/experiments/ch04_sample_size_scaling.png" width="100%" alt="Chapter 04: Sample-Size Scaling Curve (N=50..600) Across Gate Variants" />
+
+**Explanation:** Compares CLAIM certification power as pairs per split scale from N=50 upward (20,000 Monte Carlo replications), quantifying the minimum N needed to clear 80% power once Bonferroni multiplicity (alpha/14) is enforced.
 
 </td>
 </tr>
