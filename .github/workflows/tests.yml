@@ -16,8 +16,9 @@ jobs:
           if [ "${{ matrix.python-version }}" = "3.12" ]; then
             pip install -r aux_files/requirements.txt
             pip install --no-deps .
+            pip install scikit-learn
           else
-            pip install ".[dev]"
+            pip install ".[dev,sims]"
           fi
       - run: python -m pytest -q tests
       - name: Verify installed package and CLI outside repo root

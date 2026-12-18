@@ -64,12 +64,16 @@ def main(trials=200, seed=20261220, output_path=None):
     for conf in [0.0, 0.5, 1.0, 2.0]:
         for ate in ([0.0] if conf > 0 else [0.0, 0.15]):
             cfg = dict(ate=ate, het=0.0, conf=conf, kappa=1.0 if conf > 0 else 0.0); tru = truth(0, ate, 0.0, cfg["kappa"] if conf > 0 else 0.0)
-            go = fz = 0; tg = []; N = trials//2
+            go_heuristic = go_msm = fz = 0; tg = []; N = trials//2
             for _ in range(N):
                 r = run(rng, 600, 300, cfg, cfg, mode="observational", gamma=1.5, use_nc=True)
-                go += cat(r["decision"]) == "GO"; fz += "negative-control" in r["decision"]; tg.append(r.get("tipping_gamma", np.nan))
+                go_heuristic += cat(r.get("decision_heuristic", r["decision"])) == "GO"
+                go_msm += cat(r.get("decision_msm", r["decision"])) == "GO"
+                fz += "negative-control" in r["decision"]; tg.append(r.get("tipping_gamma", np.nan))
             median_tipping_gamma = float(np.nanmedian(tg)) if np.isfinite(tg).any() else np.nan
-            rows.append(dict(exp="R2_obs_validNC_g1.5", conf=conf, true_ate=round(tru, 4), GO=go/N, falsify_abstain=fz/N, median_tipping_gamma=median_tipping_gamma))
+            rows.append(dict(exp="R2_obs_validNC_g1.5", conf=conf, true_ate=round(tru, 4),
+                             GO_heuristic=go_heuristic/N, GO_msm=go_msm/N,
+                             falsify_abstain=fz/N, median_tipping_gamma=median_tipping_gamma))
             print(rows[-1], flush=True)
     ref = 0; N = 50
     for _ in range(N):
@@ -83,9 +87,15 @@ def main(trials=200, seed=20261220, output_path=None):
         for _ in range(N): det += run(rng, 400, 200, cfg, cfg, mode="randomized")["decision"].startswith("ABSTAIN (assignment")
         rows.append(dict(exp="R4_balance", xconf=xconf, detect_rate=det/N)); print(rows[-1], flush=True)
     for conf in [0.5, 1.0, 2.0]:
-        cfg = dict(ate=0.0, het=0.0, conf=conf, kappa=1.0, nc_informative=False); go = 0; N = trials//2
-        for _ in range(N): go += cat(run(rng, 600, 300, cfg, cfg, mode="observational", gamma=1.5, use_nc=True)["decision"]) == "GO"
-        rows.append(dict(exp="R5_uninformative_NC_g1.5", conf=conf, false_GO=go/N)); print(rows[-1], flush=True)
+        cfg = dict(ate=0.0, het=0.0, conf=conf, kappa=1.0, nc_informative=False)
+        go_heuristic = go_msm = 0; N = trials//2
+        for _ in range(N):
+            r = run(rng, 600, 300, cfg, cfg, mode="observational", gamma=1.5, use_nc=True)
+            go_heuristic += cat(r.get("decision_heuristic", r["decision"])) == "GO"
+            go_msm += cat(r.get("decision_msm", r["decision"])) == "GO"
+        rows.append(dict(exp="R5_uninformative_NC_g1.5", conf=conf,
+                         false_GO_heuristic=go_heuristic/N, false_GO_msm=go_msm/N))
+        print(rows[-1], flush=True)
     if output_path is None:
         output_path = Path(__file__).with_name("causal_bar_v2_results.csv")
     pd.DataFrame(rows).to_csv(output_path, index=False)
