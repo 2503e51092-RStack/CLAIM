@@ -65,9 +65,9 @@ Applying frozen `src/claim_core.py` (`v2.6.1`, `SEED = 20261214`) to two public 
 <!-- EXPERIMENTS_BOOK_START -->
 ## Daily Experiment Book (Compiled Notebooks)
 
-> **Published `4 / 18` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
+> **Published `5 / 18` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
 
-**Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings) · [Ch. 02](#chapter-02--calibration-screen-leniency-vs-fwer--signal-power-m14-n250) · [Ch. 03](#chapter-03--nominal-alpha-sweep-error-control-vs-certification-recall-m14) · [Ch. 04](#chapter-04--sample-size-scaling-curve-n50600-across-gate-variants)
+**Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings) · [Ch. 02](#chapter-02--calibration-screen-leniency-vs-fwer--signal-power-m14-n250) · [Ch. 03](#chapter-03--nominal-alpha-sweep-error-control-vs-certification-recall-m14) · [Ch. 04](#chapter-04--sample-size-scaling-curve-n50600-across-gate-variants) · [Ch. 05](#chapter-05--analytical-sample-planner-required-pairs-n-vs-target-alpha)
 
 ### Chapter 01 — Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings
 Published: `2026-12-15` · Source: `Optimized_Romano_Wolf_Screen_confirm.ipynb`
@@ -268,6 +268,57 @@ sig_mask = mixed_rates > T
 <img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/bleeding/aux_files/docs/experiments/ch04_sample_size_scaling.png" width="100%" alt="Chapter 04: Sample-Size Scaling Curve (N=50..600) Across Gate Variants" />
 
 **Explanation:** Compares CLAIM certification power as pairs per split scale from N=50 upward (20,000 Monte Carlo replications), quantifying the minimum N needed to clear 80% power once Bonferroni multiplicity (alpha/14) is enforced.
+
+</td>
+</tr>
+</table>
+
+### Chapter 05 — Analytical Sample Planner: Required Pairs N vs. Target Alpha
+Published: `2026-12-19` · Source: `CLAIM V26.ipynb`
+
+<table width="100%">
+<tr>
+<th width="48%" align="left">Left Page · Method (Code)</th>
+<th width="52%" align="left">Right Page · Compiled Plot &amp; Explanation</th>
+</tr>
+<tr>
+<td width="48%" valign="top">
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define the sweep range for custom alpha levels
+alphas = np.linspace(0.001, 0.20, 40)
+optimal_ns = []
+
+# Sweep alpha values using the refactored N-solver
+    function
+for a in alphas:
+    opt_n, _, _, _ = calculate_optimal_n(
+        m_splits=14,
+        target_power=0.80,
+        alpha=a,
+        target_win_rate=0.55,
+        true_win_rate=0.65
+    )
+    optimal_ns.append(opt_n)
+
+# Create the plot
+plt.figure(figsize=(10, 6))
+plt.plot(alphas, optimal_ns, color='tab:purple',
+    linewidth=2.5, marker='o', markersize=4,
+    label='Required Sample Size N')
+plt.axvline(x=0.05, color='green', linestyle='-.',
+# ... (more in source notebook)
+```
+
+</td>
+<td width="52%" valign="top">
+
+<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/bleeding/aux_files/docs/experiments/ch05_optimal_n_vs_alpha.png" width="100%" alt="Chapter 05: Analytical Sample Planner: Required Pairs N vs. Target Alpha" />
+
+**Explanation:** Uses calculate_optimal_n across alpha in [0.001, 0.20] for m=14, target power 0.80, null p0=0.55, and true p1=0.65 to size pre-registered splits before touching test data.
 
 </td>
 </tr>

@@ -78,7 +78,7 @@
       "published_relpath": "aux_files/docs/experiments/ch05_optimal_n_vs_alpha.png",
       "method_code": "import numpy as np\nimport matplotlib.pyplot as plt\n\n# Define the sweep range for custom alpha levels\nalphas = np.linspace(0.001, 0.20, 40)\noptimal_ns = []\n\n# Sweep alpha values using the refactored N-solver function\nfor a in alphas:\n    opt_n, _, _, _ = calculate_optimal_n(\n        m_splits=14,\n        target_power=0.80,\n        alpha=a,\n        target_win_rate=0.55,\n        true_win_rate=0.65\n    )\n    optimal_ns.append(opt_n)\n\n# Create the plot\nplt.figure(figsize=(10, 6))\nplt.plot(alphas, optimal_ns, color='tab:purple', linewidth=2.5, marker='o', markersize=4, label='Required Sample Size N')\nplt.axvline(x=0.05, color='green', linestyle='-.', label='Default CLAIM \u03b1 = 0.05')\n\n# Customize chart\nplt.title('Required Sample Size (N) per Split vs. Significance Level (\u03b1)', fontsize=14, fontweight='bold')\nplt.xlabel('Significance Level (\u03b1)', fontsize=12)\nplt.ylabel('Optimal Sample Size N per Split', fontsize=12)\nplt.grid(True, linestyle=':', alpha=0.6)\nplt.legend(loc='upper right')\nplt.tight_layout()\nplt.show()",
       "explanation": "Uses calculate_optimal_n across alpha in [0.001, 0.20] for m=14, target power 0.80, null p0=0.55, and true p1=0.65 to size pre-registered splits before touching test data.",
-      "published_date": null,
+      "published_date": "2026-12-19",
       "chapter_num": 5
     },
     {
