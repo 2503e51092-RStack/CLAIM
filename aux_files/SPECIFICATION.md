@@ -1,4 +1,4 @@
-# Frozen Gate Specification, Error Control & Stability (`v2.6.1`)
+# Frozen Gate Specification, Error Control & Stability (`v2.6.2 (bug-fix-only)`)
 
 [← Back to README](../README.md)
 

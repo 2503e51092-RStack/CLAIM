@@ -2,6 +2,8 @@
 
 # CLAIM — Pre-Registered Statistical Gate for LLM & Prompt Claims
 
+> **Freeze & Scope Notice:** The frozen artifact for **Target: TMLR, Jan 2027** is `v2.6.2` (bug-fix-only): `src/claim_core.py` and `src/claim_fast.py` (SHA-256 hashes in `aux_files/FREEZE.md`). Any experimental **CLAIM-C** modules (AIPW, density-ratio/ESS, Gamma bounds, placebo/negative control, subgroup CATE, sequential early stopping) are **unfrozen** and excluded from the `v2.6.2` core. Historical public audit numbers in this README are post-hoc `v2.6.1` results unless explicitly noted as re-run on `v2.6.2`.
+
 [![PyPI version](https://img.shields.io/pypi/v/rstack-claim.svg)](https://pypi.org/project/rstack-claim/)
 [![Tests](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml/badge.svg)](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25120855-blue)](https://doi.org/10.5281/zenodo.25120855)
@@ -41,7 +43,7 @@
   </tbody>
 </table>
 
-**Channel:** `Stable (main / v2.6.1)` · [Switch to **Bleeding Edge (`bleeding`)**](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) · [Daily Experiment Book](#daily-experiment-book-compiled-notebooks)
+**Channel:** `Stable (main / v2.6.2)` · [Switch to **Bleeding Edge (`bleeding`)**](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) · [Daily Experiment Book](#daily-experiment-book-compiled-notebooks)
 
 **CLAIM (`v2.6.1`, frozen core)** is a pre-registered statistical gate that certifies a pairwise win-rate claim only when a multiplicity-corrected exact Clopper-Pearson lower confidence bound clears `0.55` across two locked splits (`cal` and `test`), with label-free shortcut filtering (`TextPromptShortcutDetector`), a selection-bias guard, an optional out-of-distribution (OOD) non-inferiority check, and a single-shot within-process `ValidationLedger`.
 
