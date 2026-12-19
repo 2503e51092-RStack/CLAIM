@@ -1,3 +1,18 @@
+# CLAIM v2.6.2 freeze record (bug-fix-only)
+
+Date: 2026-12-19. Status: frozen candidate for Target TMLR Jan 2027 submission.
+Supersedes v2.6.1 (`2fc2fc1f249f...`) with bug fixes and validation hardening only;
+no change to the statistical gate, sanitizer residualisation, tic detector pattern,
+selection/leakage guards, two-sided OOD rule, output rounding, or constants.
+
+## What is frozen
+| file | sha256 |
+|---|---|
+| claim_core.py | `c630e0b948ba47a310edd088229f85805b3b4ee7ab7c7000d140cc136d914c28` |
+| claim_fast.py | `e104800b6ea704ce03e325a5b25015512c32626942cac11a867558d3428ffde4` |
+
+---
+
 # CLAIM v2.6.1 freeze record
 
 Date: 2026-12-05. Status: frozen for the paper. Do not edit `claim_core.py`; any change is a new version.

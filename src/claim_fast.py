@@ -55,7 +55,7 @@ def decide(cal, test, ood, m, *, alpha=None, thr=None, min_n=None, require_ood=T
     claim = cs & ~(cl & g["leak"]) & ~(cse & g["sel"])
     in_dom = claim & ts & ~(tl & g["leak"]) & ~(tse & g["sel"])
     if ood is None:
-        cross = in_dom if not require_ood else np.zeros_like(in_dom)
+        cross = np.zeros_like(in_dom)  # v2.6.2: no OOD evaluated -> cross-domain is never confirmed
     else:
         os_, ol, ose, oacc = split_flags(ood, a_m, C.OOD_NI_MARGIN, thr, min_n)
         ok = os_ & (np.abs(cacc - oacc) <= C.OOD_MAX_SHIFT) & ~(ol & g["leak"]) & ~(ose & g["sel"])

@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def test_frozen_constants():
     assert (C.THR, C.ALPHA, C.MIN_CLEAN_N, C.MAX_DIFFICULTY_GAP, C.OOD_MAX_SHIFT, C.OOD_NI_MARGIN, C.RIDGE_ALPHA) == (0.55, 0.05, 50, 0.05, 0.10, 0.05, 1.0)
-    assert C.__version__ == "2.6.1"
+    assert C.__version__ == "2.6.2"
 
 
 def test_lcb_iff_pvalue():
@@ -90,6 +90,9 @@ def test_confirmed_cross_domain_and_in_domain_only():
     assert df.scope_status.iloc[0] == "CONFIRMED_CROSS_DOMAIN" and bool(df.claim.iloc[0])
     df = C.evaluate_hypotheses(c, t, ids("c"), ids("t"), ledger=C.ValidationLedger(), require_ood=False)
     assert df.scope_status.iloc[0] == "IN_DOMAIN_ONLY"
+    assert bool(df.in_domain_confirmed.iloc[0])
+    assert not bool(df.cross_domain_confirmed.iloc[0])
+    assert not bool(df.ood_evaluated.iloc[0])
 
 
 def test_ood_shift_blocks_cross_domain():
