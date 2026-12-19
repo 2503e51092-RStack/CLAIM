@@ -2,7 +2,7 @@
 
 # CLAIM — Pre-Registered Statistical Gate for LLM & Prompt Claims
 
-> **Freeze & Scope Notice:** The frozen artifact for **Target: TMLR, Jan 2027** is `v2.6.2` (bug-fix-only): `src/claim_core.py` and `src/claim_fast.py` (SHA-256 hashes in `aux_files/FREEZE.md`). Any experimental **CLAIM-C** modules (AIPW, density-ratio/ESS, Gamma bounds, placebo/negative control, subgroup CATE, sequential early stopping) are **unfrozen** and excluded from the `v2.6.2` core. Historical public audit numbers in this README are post-hoc `v2.6.1` results unless explicitly noted as re-run on `v2.6.2`.
+> **Freeze & Scope Notice:** The frozen artifact for **Target: Jan 2027** is `v2.6.2` (bug-fix-only): `src/claim_core.py` and `src/claim_fast.py` (SHA-256 hashes in `aux_files/FREEZE.md`). Any experimental **CLAIM-C** modules (AIPW, density-ratio/ESS, Gamma bounds, placebo/negative control, subgroup CATE, sequential early stopping) are **unfrozen** and excluded from the `v2.6.2` core. Historical public audit numbers in this README are post-hoc `v2.6.1` results unless explicitly noted as re-run on `v2.6.2`.
 
 [![PyPI version](https://img.shields.io/pypi/v/rstack-claim.svg)](https://pypi.org/project/rstack-claim/)
 [![Tests](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml/badge.svg)](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml)
