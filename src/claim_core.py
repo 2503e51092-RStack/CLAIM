@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CLAIM v2.6.1 (Frozen Text-Only Core; v2.6 + reviewer patches R1, R2, R4):
+CLAIM v2.6.2 (fixed Text-Only Core; v2.6.1 plus audit fixes):
 Locked specification for pairwise NLP/LLM evaluation:
 1. Statistical Gate: Exact composite-null Binomial test (H0: p <= 0.55,
    p_exact <= alpha / m <=> LCB_{1 - alpha/m} >= 0.55) on clean pairs (n_clean >= 50).
@@ -14,19 +14,19 @@ Locked specification for pairwise NLP/LLM evaluation:
    OOD non-inferiority (LCB_OOD >= 0.50, |acc_cal_clean - acc_ood_clean| <= 0.10);
    supports `require_ood=False` -> `IN_DOMAIN_ONLY` (e.g., WP_aigc_detect).
 
-Changes from v2.6 (see FREEZE.md): R1 small n is no longer reported as leakage; R2 leakage requires
-acc_raw - acc_clean > MAX_DIFFICULTY_GAP; R4 ledger token is safe for NumPy ood_ids.
-No change to the statistical gate, sanitizer, tic detector, or constants.
+Changes from v2.6.1 (see FIXES.md): explicit ledger required, family_size recorded,
+cross-domain is false without OOD, gate parameters recorded in every result, selection
+guard uses the same gap margin in both directions, OOD shift is one-sided drop, and
+input validation rejects complex wins, fractional counts, and string ID lists.
 """
 
-__version__ = "2.6.1"
+__version__ = "2.6.2"
 
 import hashlib
 import json
 import re
 import unicodedata
-import zipfile
-import os
+import uuid
 from dataclasses import dataclass, asdict
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
@@ -75,8 +75,12 @@ class TextLengthSanitizer:
         q_low: float = WINSOR_Q_LOW,
         q_high: float = WINSOR_Q_HIGH,
     ):
+        if isinstance(confounder_cols, (str, bytes)):
+            raise TypeError("confounder_cols must be a sequence of column names, not a string.")
         if len(confounder_cols) == 0:
             raise ValueError("At least one confounder column must be specified.")
+        if len(set(confounder_cols)) != len(confounder_cols):
+            raise ValueError("confounder_cols contains duplicates.")
         if ridge_alpha < 0.0:
             raise ValueError("`ridge_alpha` must be >= 0.")
         if not (0.0 <= q_low < q_high <= 1.0):
@@ -115,10 +119,21 @@ class TextLengthSanitizer:
     def fit(self, X_train: pd.DataFrame, feature_cols: Optional[Sequence[str]] = None) -> "TextLengthSanitizer":
         if len(X_train) == 0:
             raise ValueError("X_train cannot be empty.")
+        if X_train.columns.duplicated().any():
+            raise ValueError("X_train contains duplicate column names.")
+        if feature_cols is not None and isinstance(feature_cols, (str, bytes)):
+            raise TypeError("feature_cols must be a sequence of column names, not a string.")
+        if feature_cols is not None:
+            if len(set(feature_cols)) != len(feature_cols):
+                raise ValueError("feature_cols contains duplicates.")
+            overlap = set(feature_cols) & set(self.confounder_cols)
+            if overlap:
+                raise ValueError(f"feature_cols overlap confounder_cols: {sorted(overlap)}")
 
         self.confounder_stats_ = {}
         self.z_means_ = None
         self.params_ = {}
+        self.feature_cols_: List[str] = []
 
         for c_col in self.confounder_cols:
             if c_col not in X_train.columns:
@@ -142,15 +157,27 @@ class TextLengthSanitizer:
         Z_centered = Z - self.z_means_
         gram = Z_centered.T @ Z_centered + self.ridge_alpha * np.eye(Z_centered.shape[1])
 
-        target_cols = (
-            list(feature_cols)
-            if feature_cols is not None
-            else [
-                c
-                for c in X_train.columns
-                if c not in self.confounder_cols and self._is_valid_numeric_series(X_train[c])
+        if feature_cols is not None:
+            target_cols = list(feature_cols)
+        else:
+            protected_exact = {"id", "win", "winner", "label", "y", "target", "split", "pair_id"}
+            def _protected(col: str) -> bool:
+                name = str(col).lower()
+                return (
+                    name in protected_exact
+                    or name.startswith("id_")
+                    or name.endswith("_id")
+                    or name in {str(c).lower() for c in self.confounder_cols}
+                )
+            target_cols = [
+                c for c in X_train.columns
+                if not _protected(c) and self._is_valid_numeric_series(X_train[c])
             ]
-        )
+            if not target_cols:
+                raise ValueError(
+                    "No numeric feature columns selected; pass feature_cols explicitly."
+                )
+        self.feature_cols_ = list(target_cols)
         if len(target_cols) == 0:
             raise ValueError("No valid numeric feature columns available to sanitize.")
 
@@ -166,16 +193,29 @@ class TextLengthSanitizer:
 
             med_val = float(np.median(finite_vals))
             vals = self._impute_strict(raw_vals, med_val)
-            slopes = np.linalg.solve(gram, Z_centered.T @ (vals - np.mean(vals)))
+            try:
+                slopes = np.linalg.solve(gram, Z_centered.T @ (vals - np.mean(vals)))
+            except np.linalg.LinAlgError as exc:
+                raise ValueError(
+                    "Confounder design is singular; remove collinear confounders or use ridge_alpha > 0."
+                ) from exc
             train_res = vals - (Z_centered @ slopes)
             res_lo = float(np.quantile(train_res, self.q_low))
             res_hi = float(np.quantile(train_res, self.q_high))
             self.params_[col] = LinearSanitizerParams(med_val, res_lo, res_hi, [float(b) for b in slopes])
         return self
 
-    def transform(self, X: pd.DataFrame) -> pd.DataFrame:
+    def transform(self, X: pd.DataFrame, clip: bool = True) -> pd.DataFrame:
+        """Residualize features.
+
+        clip=True winsorizes residuals to train quantile caps. Use clip=False when
+        the next step binarizes by residual sign, because one-sided train caps can
+        otherwise flip the sign of an out-of-range score.
+        """
         if self.z_means_ is None:
             raise RuntimeError("Sanitizer must be fitted before calling transform().")
+        if X.columns.duplicated().any():
+            raise ValueError("Input DataFrame contains duplicate column names.")
         if len(X) == 0:
             return pd.DataFrame(index=X.index, columns=list(self.params_.keys()), dtype=float)
 
@@ -187,7 +227,7 @@ class TextLengthSanitizer:
                 raise KeyError(f"Feature column '{col}' missing from input DataFrame.")
             vals = self._impute_strict(X[col].to_numpy(), p.median_impute)
             raw_residual = vals - (Z_centered @ np.array(p.slope_vec, dtype=float))
-            out[col] = np.clip(raw_residual, p.res_low_cap, p.res_high_cap)
+            out[col] = np.clip(raw_residual, p.res_low_cap, p.res_high_cap) if clip else raw_residual
         return out
 
 
@@ -212,10 +252,14 @@ class TextPromptShortcutDetector:
     def _normalize_text(text: Any) -> str:
         if text is None or (isinstance(text, float) and not np.isfinite(text)):
             return ""
+        if isinstance(text, bytes):
+            text = text.decode("utf-8", errors="replace")
         s = unicodedata.normalize("NFKC", str(text))
         return "".join(ch for ch in s if unicodedata.category(ch) != "Cf")
 
     def flag_shortcuts(self, texts_a: Sequence[Any], texts_b: Sequence[Any]) -> np.ndarray:
+        if isinstance(texts_a, (str, bytes)) or isinstance(texts_b, (str, bytes)):
+            raise TypeError("texts_a and texts_b must be sequences of texts, not a single string.")
         if len(texts_a) != len(texts_b):
             raise ValueError(f"Pair length mismatch: len(texts_a)={len(texts_a)} != len(texts_b)={len(texts_b)}.")
         return np.array(
@@ -258,11 +302,33 @@ class ClaimResult:
     in_domain_confirmed: bool
     cross_domain_confirmed: bool
     scope_status: str
+    thr: float = THR
+    alpha: float = ALPHA
+    family_size: int = 1
+    min_clean_n: int = MIN_CLEAN_N
+    require_ood: bool = True
+    ood_evaluated: bool = False
+    frozen_parameters: bool = True
+    ledger_id: str = ""
+    ledger_token: str = ""
+
+
+def _validate_count(value: Any, name: str) -> int:
+    if isinstance(value, bool) or isinstance(value, np.bool_):
+        raise ValueError(f"{name} must be an integer count, got {value!r}.")
+    if isinstance(value, (int, np.integer)):
+        return int(value)
+    raise ValueError(f"{name} must be an integer count, got {value!r}.")
 
 
 def clopper_pearson_lcb(k: int, n: int, alpha_family: float) -> float:
-    if not (0.0 < alpha_family < 1.0):
+    """One-sided Clopper-Pearson lower bound at level alpha_family.
+
+    alpha_family is the per-hypothesis level actually used, for example alpha/m.
+    """
+    if not np.isfinite(alpha_family) or not (0.0 < alpha_family < 1.0):
         raise ValueError(f"alpha_family must be in (0, 1), got {alpha_family}.")
+    k, n = _validate_count(k, "k"), _validate_count(n, "n")
     if n < 0 or k < 0 or k > n:
         raise ValueError(f"Invalid binomial counts k={k}, n={n}.")
     if k == 0 or n == 0:
@@ -271,8 +337,9 @@ def clopper_pearson_lcb(k: int, n: int, alpha_family: float) -> float:
 
 
 def exact_binom_pval_composite(k: int, n: int, p0: float = THR) -> float:
-    if not (0.0 < p0 < 1.0):
+    if not np.isfinite(p0) or not (0.0 < p0 < 1.0):
         raise ValueError(f"p0 must be in (0, 1), got {p0}.")
+    k, n = _validate_count(k, "k"), _validate_count(n, "n")
     if n < 0 or k < 0 or k > n:
         raise ValueError(f"Invalid binomial counts k={k}, n={n}.")
     if k == 0 or n == 0:
@@ -281,11 +348,20 @@ def exact_binom_pval_composite(k: int, n: int, p0: float = THR) -> float:
 
 
 class ValidationLedger:
-    """Single-shot (cal, test, ood) split lock preventing replay, role rotation, and subset fishing."""
+    """Single-shot (cal, test, ood) split lock preventing replay, role rotation, and subset fishing.
 
-    def __init__(self) -> None:
+    IDs are stored only as SHA-256 hashes, so a ledger can be persisted with
+    save()/load() and reused across processes without storing raw row IDs.
+    """
+
+    def __init__(self, ledger_id: Optional[str] = None) -> None:
+        self.ledger_id = ledger_id or uuid.uuid4().hex
         self._evaluated_eval_ids: set[str] = set()
         self._seen_train_ids: set[str] = set()
+
+    @staticmethod
+    def _hash_id(value: Any) -> str:
+        return hashlib.sha256(str(value).encode("utf-8")).hexdigest()
 
     @staticmethod
     def _hash_ids(ids: Sequence[str]) -> str:
@@ -294,13 +370,46 @@ class ValidationLedger:
 
     @staticmethod
     def _validate_id_list(ids: Sequence[str], name: str) -> set[str]:
+        if isinstance(ids, (str, bytes)):
+            raise TypeError(f"{name} must be a sequence of IDs, not a single string.")
         if len(ids) == 0:
             raise ValueError(f"{name} cannot be empty.")
-        str_ids = [str(x) for x in ids]
-        s = set(str_ids)
-        if len(s) != len(str_ids):
+        hashed = []
+        for x in ids:
+            if x is None or (isinstance(x, float) and not np.isfinite(x)):
+                raise ValueError(f"{name} contains a missing ID.")
+            text = str(x).strip()
+            if not text or text.lower() in {"nan", "none", "<na>"}:
+                raise ValueError(f"{name} contains a missing ID.")
+            hashed.append(ValidationLedger._hash_id(text))
+        s = set(hashed)
+        if len(s) != len(hashed):
             raise ValueError(f"Duplicate IDs detected within {name}.")
         return s
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "ledger_id": self.ledger_id,
+            "evaluated_eval_id_hashes": sorted(self._evaluated_eval_ids),
+            "seen_train_id_hashes": sorted(self._seen_train_ids),
+        }
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "ValidationLedger":
+        ledger = cls(ledger_id=str(data.get("ledger_id") or uuid.uuid4().hex))
+        ledger._evaluated_eval_ids = set(data.get("evaluated_eval_id_hashes", []))
+        ledger._seen_train_ids = set(data.get("seen_train_id_hashes", []))
+        return ledger
+
+    def save(self, path: str) -> None:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(self.to_dict(), f, indent=2, sort_keys=True)
+            f.write("\n")
+
+    @classmethod
+    def load(cls, path: str) -> "ValidationLedger":
+        with open(path, encoding="utf-8") as f:
+            return cls.from_dict(json.load(f))
 
     def check_splits(
         self,
@@ -352,12 +461,14 @@ class ValidationLedger:
 
 
 def _validate_binary_wins(arr: Any, expected_len: int, hyp: str, split_name: str) -> np.ndarray:
+    if isinstance(arr, (str, bytes)):
+        raise ValueError(f"Hypothesis '{hyp}' {split_name} wins must be a sequence of binary values.")
     raw = np.asarray(arr)
     if raw.ndim != 1 or len(raw) != expected_len:
         raise ValueError(f"Hypothesis '{hyp}' {split_name} wins must be 1D of length {expected_len}.")
     if np.issubdtype(raw.dtype, np.bool_):
         return raw.astype(int)
-    if not np.issubdtype(raw.dtype, np.number):
+    if np.issubdtype(raw.dtype, np.complexfloating) or not np.issubdtype(raw.dtype, np.number):
         raise ValueError(f"Hypothesis '{hyp}' {split_name} wins must be numeric/bool binary.")
     vals = raw.astype(float)
     if not np.all(np.isfinite(vals)) or not np.all((vals == 0.0) | (vals == 1.0)):
@@ -368,7 +479,11 @@ def _validate_binary_wins(arr: Any, expected_len: int, hyp: str, split_name: str
 def _validate_flag_array(flag: Optional[Sequence[bool]], expected_len: int, name: str) -> np.ndarray:
     if flag is None:
         return np.zeros(expected_len, dtype=bool)
+    if isinstance(flag, (str, bytes)):
+        raise ValueError(f"{name} must be a sequence of booleans or {{0, 1}}.")
     arr = np.asarray(flag)
+    if np.issubdtype(arr.dtype, np.complexfloating):
+        raise ValueError(f"{name} must contain booleans or {{0, 1}}.")
     if arr.ndim != 1 or len(arr) != expected_len:
         raise ValueError(f"{name} must be 1D of length {expected_len}.")
     if not np.issubdtype(arr.dtype, np.bool_):
@@ -430,20 +545,38 @@ def evaluate_hypotheses(
     thr: float = THR,
     alpha: float = ALPHA,
     min_clean_n: int = MIN_CLEAN_N,
+    family_size: Optional[int] = None,
 ) -> pd.DataFrame:
-    if not (0.0 < thr < 1.0) or not (0.0 < alpha < 1.0) or min_clean_n < 1:
-        raise ValueError("Invalid thr, alpha, or min_clean_n.")
+    """Evaluate hypotheses. A ledger must be supplied explicitly.
+
+    alpha is the family-wise level. family_size is the pre-registered family
+    size m; it defaults to the number of hypotheses in this call and must not
+    be smaller than that number. Use family_size when auditing one hypothesis
+    from a larger pre-registered family instead of pre-dividing alpha.
+    """
+    if ledger is None:
+        raise ValueError(
+            "ledger must be supplied explicitly; pass a ValidationLedger and reuse "
+            "or persist it across calls so split replay is blocked."
+        )
+    if not np.isfinite(thr) or not np.isfinite(alpha) or not (0.0 < thr < 1.0) or not (0.0 < alpha < 1.0):
+        raise ValueError("Invalid thr or alpha.")
+    min_clean_n = _validate_count(min_clean_n, "min_clean_n")
+    if min_clean_n < 1:
+        raise ValueError("min_clean_n must be at least 1.")
     if (ood_wins is not None) != (ood_ids is not None):
         raise ValueError("`ood_wins` and `ood_ids` must either both be provided or both be None.")
 
     hypotheses = list(cal_wins.keys())
-    m = len(hypotheses)
-    if m == 0 or set(test_wins.keys()) != set(hypotheses):
+    if len(hypotheses) == 0 or set(test_wins.keys()) != set(hypotheses):
         raise ValueError("`cal_wins` must be non-empty and match `test_wins` keys.")
     if ood_wins is not None and set(ood_wins.keys()) != set(hypotheses):
         raise ValueError("`ood_wins` keys must match `cal_wins` keys.")
+    m = len(hypotheses) if family_size is None else _validate_count(family_size, "family_size")
+    if m < len(hypotheses):
+        raise ValueError("family_size must be at least the number of hypotheses in this call.")
 
-    active_ledger = ledger if ledger is not None else ValidationLedger()
+    active_ledger = ledger
     active_ledger.check_splits(cal_ids=cal_ids, test_ids=test_ids, train_ids=train_ids, ood_ids=ood_ids)
 
     n_cal_total, n_test_total = len(cal_ids), len(test_ids)
@@ -465,7 +598,10 @@ def evaluate_hypotheses(
         else {}
     )
 
-    active_ledger.verify_and_lock_splits(cal_ids=cal_ids, test_ids=test_ids, train_ids=train_ids, ood_ids=ood_ids)
+    ledger_token = active_ledger.verify_and_lock_splits(
+        cal_ids=cal_ids, test_ids=test_ids, train_ids=train_ids, ood_ids=ood_ids
+    )
+    frozen_parameters = bool(thr == THR and alpha == ALPHA and min_clean_n == MIN_CLEAN_N)
 
     alpha_m = alpha / m
     results: List[ClaimResult] = []
@@ -488,11 +624,14 @@ def evaluate_hypotheses(
         else:
             n_ood_c, acc_ood_c, lcb_ood, ood_shift_abs = None, None, None, None
             ood_leak, ood_sel, ood_gap = False, False, 0.0
+            # No OOD evaluation means cross-domain is not confirmed, even when
+            # the caller only asked for an in-domain verdict. ood_blocked only
+            # says whether missing OOD blocks the requested scope.
             ood_blocked = bool(require_ood)
 
         claim = bool(cal_pass and not cal_leak and not cal_sel)
         in_dom = bool(claim and test_pass and not test_leak and not test_sel)
-        cross_dom = bool(in_dom and not ood_blocked)
+        cross_dom = bool(in_dom and has_ood and not ood_blocked)
 
         if n_cal_c < min_clean_n:
             scope = f"REJECTED_CAL_INSUFFICIENT_CLEAN_N ({n_cal_c} < {min_clean_n})"
@@ -554,6 +693,15 @@ def evaluate_hypotheses(
                 in_domain_confirmed=in_dom,
                 cross_domain_confirmed=cross_dom,
                 scope_status=scope,
+                thr=float(thr),
+                alpha=float(alpha),
+                family_size=int(m),
+                min_clean_n=int(min_clean_n),
+                require_ood=bool(require_ood),
+                ood_evaluated=bool(has_ood),
+                frozen_parameters=frozen_parameters,
+                ledger_id=active_ledger.ledger_id,
+                ledger_token=ledger_token,
             )
         )
 
