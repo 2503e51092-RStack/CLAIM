@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "CLAIM: a pre-registered gate for defensible pairwise win-rate claims"
-version: "2.6.1"
-date-released: "2026-12-12"
+version: "2.6.2"
+date-released: "2026-12-19"
 license: MIT
 authors:
   - family-names: Pasha

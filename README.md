@@ -45,11 +45,13 @@
 
 **Channel:** `Stable (main / v2.6.2)` · [Switch to **Bleeding Edge (`bleeding`)**](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) · [Daily Experiment Book](#daily-experiment-book-compiled-notebooks)
 
-**CLAIM (`v2.6.1`, frozen core)** is a pre-registered statistical gate that certifies a pairwise win-rate claim only when a multiplicity-corrected exact Clopper-Pearson lower confidence bound clears `0.55` across two locked splits (`cal` and `test`), with label-free shortcut filtering (`TextPromptShortcutDetector`), a selection-bias guard, an optional out-of-distribution (OOD) non-inferiority check, and a single-shot within-process `ValidationLedger`.
+**CLAIM (`v2.6.2`, frozen core)** is a pre-registered statistical gate that certifies a pairwise win-rate claim only when a multiplicity-corrected exact Clopper-Pearson lower confidence bound clears `0.55` across two locked splits (`cal` and `test`), with label-free shortcut filtering (`TextPromptShortcutDetector`), a selection-bias guard, an optional out-of-distribution (OOD) non-inferiority check, and a single-shot within-process `ValidationLedger`.
 
 `TextLengthSanitizer` fits on a dedicated `train` split to residualize continuous scores before binarization (used in `sims/layer2_audit.py` and in `claim-gate audit --score-col`). When auditing pre-computed binary judge labels without continuous scores, length confounding must be controlled upstream before gating.
 
-## Public Leaderboard Audit (`v2.6.1`)
+## Public Leaderboard Audit (post-hoc `v2.6.1` cut)
+
+> This audit was run on frozen `v2.6.1` (`SEED = 20261214`). Re-run on `v2.6.2` before citing as a v2.6.2 result.
 
 ![Public leaderboard survival and verdict breakdown under CLAIM v2.6.1](aux_files/docs/fig_public_audit.png)
 
@@ -64,7 +66,7 @@ Applying frozen `src/claim_core.py` (`v2.6.1`, `SEED = 20261214`) to two public 
   - Tic-on (strict): `5/10` `cal+test` -> `3/10` `+OOD` (extra in-domain pair `gpt-4-1106-preview` vs `mistral-medium` fails `46 < 50` clean OOD votes; the `+OOD` three match tic-off).
 
 ---
-> **Note on the section below:** The Daily Experiment Book spreads are exploratory and post-hoc notebook summaries, not part of the frozen `v2.6.1` specification ([`aux_files/SPECIFICATION.md`](aux_files/SPECIFICATION.md)). In Chapter 01, screened Romano-Wolf Max-T is a Tier-3 exploratory candidate (its pre-OOD FWER at `N = 100` reaches `0.0580`, SE `0.0037` under the global `0.55` boundary null, whereas `Screen_Bonf` stays at `0.0375`). Ongoing daily updates are routed to [`bleeding`](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding).
+> **Note on the section below:** The Daily Experiment Book spreads are exploratory and post-hoc notebook summaries, not part of the frozen `v2.6.2` specification ([`aux_files/SPECIFICATION.md`](aux_files/SPECIFICATION.md)). In Chapter 01, screened Romano-Wolf Max-T is a Tier-3 exploratory candidate (its pre-OOD FWER at `N = 100` reaches `0.0580`, SE `0.0037` under the global `0.55` boundary null, whereas `Screen_Bonf` stays at `0.0375`). Ongoing daily updates are routed to [`bleeding`](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding).
 <!-- EXPERIMENTS_BOOK_START -->
 ## Daily Experiment Book (Compiled Notebooks)
 

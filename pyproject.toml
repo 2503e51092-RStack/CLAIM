@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rstack-claim"
-version = "2.6.1"
+version = "2.6.2"
 description = "Pre-registered statistical gate for defensible LLM and prompt pairwise win-rate claims"
 readme = "README.md"
 license = { file = "LICENSE" }

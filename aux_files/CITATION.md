@@ -22,11 +22,12 @@ See [`CITATION.cff`](../CITATION.cff) or cite the archived Zenodo release:
 ```bibtex
 @software{pasha_shaik_2026_claim,
   author       = {Pasha, Mohammad and Shaik, Mohammed Ali},
-  title        = {{CLAIM v2.6.1: a pre-registered gate for defensible pairwise win-rate claims}},
+  title        = {{CLAIM: a pre-registered gate for defensible pairwise win-rate claims}},
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {2.6.1},
+  version      = {2.6.2},
+  note         = {Zenodo DOI resolves to the archived release; cite the exact version used.},
   doi          = {10.5281/zenodo.25120855},
   url          = {https://doi.org/10.5281/zenodo.25120855}
 }

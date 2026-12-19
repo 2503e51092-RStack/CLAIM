@@ -2,7 +2,7 @@
   "_comment": "Fill in and freeze BEFORE any client data is touched. Keep the file under version control; its fingerprint goes in the report.",
   "profile_name": "case-02-support-distillation",
   "client": "",
-  "protocol_version": "2.6.1",
+  "protocol_version": "2.6.2",
   "claim": {
     "estimand": "population win rate of the candidate exceeds `thr`",
     "unit": "pair",
