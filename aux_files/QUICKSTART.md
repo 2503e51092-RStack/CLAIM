@@ -21,7 +21,7 @@ claim-gate audit --cal-csv cal.csv --test-csv test.csv --train-csv train.csv --s
 # Plan sample size & run Monte Carlo error-control checks BEFORE touching test data
 claim-gate plan profiles/client_profile_template.json --simulate
 
-# Verify frozen v2.6.1 core checksums against aux_files/FREEZE.md
+# Verify frozen v2.6.2 core checksums against aux_files/FREEZE.md
 claim-gate verify
 ```
 

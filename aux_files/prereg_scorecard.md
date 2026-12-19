@@ -15,6 +15,6 @@ Pre-registration: llm_pack/PREREGISTRATION.md (prompt hash 8c208be5625a55e6), fr
 2. A second model (Gemini) was added; the pre-registration specified one model.
 3. Counting certified hypotheses by unique code was added after seeing 113 exact duplicates in the Gemini run.
 4. A filter-off sensitivity analysis was added after finding that the tic filter flags 8 to 15% of human-written rows.
-5. The code was frozen as CLAIM v2.6.1 (v2.6 plus reviewer patches R1, R2, R4). All result tables were identical before and after.
+5. The code was frozen as CLAIM v2.6.1 (v2.6 plus reviewer patches R1, R2, R4), then updated to v2.6.2 as a bug-fix-only release (see `aux_files/FREEZE.md`). All v2.6 result tables were identical before and after the v2.6.1 freeze.
 6. Mechanism clustering and the arm-comparison power analysis are post hoc and exploratory.
 7. Adaptive test alpha is reported only as a post-hoc extension.

@@ -39,7 +39,7 @@ python aux_files/reproduce_cases.py --simulate --reps 5000 --out aux_files/case_
 
 ## Repository Layout
 
-* [`src/`](../src/) — Core package modules: [`claim_core.py`](../src/claim_core.py) (frozen v2.6.1), [`claim_fast.py`](../src/claim_fast.py), [`claim_cli.py`](../src/claim_cli.py) (`audit`, `plan`, `verify`), and [`hb_loader.py`](../src/hb_loader.py)
+* [`src/`](../src/) — Core package modules: [`claim_core.py`](../src/claim_core.py) (frozen v2.6.2), [`claim_fast.py`](../src/claim_fast.py), [`claim_cli.py`](../src/claim_cli.py) (`audit`, `plan`, `verify`), and [`hb_loader.py`](../src/hb_loader.py)
 * [`profiles/`](../profiles/) & [`aux_files/case_studies/`](case_studies/) — Client profile validator/simulator, Tier 0–3 guide, and 10-scenario verification portfolio (`CASE_STUDIES.pdf`, Figure 1, LaTeX table)
 * [`sims/`](../sims/), [`llm_pack/`](../llm_pack/), [`responses/`](../responses/), [`expected/`](../expected/) — Full simulation, pre-registration (`PREREGISTRATION.md`), saved LLM hypotheses, and reference tables
 * [`aux_files/`](.) — Auxiliary docs, registers, case studies, notebooks, experiment book, and scripts ([`case_studies/`](case_studies/), [`docs/`](docs/), [`experiments/`](experiments/), [`notebooks/`](notebooks/), [`scripts/`](scripts/), [`QUICKSTART.md`](QUICKSTART.md), [`SPECIFICATION.md`](SPECIFICATION.md), [`CASE_STUDIES.md`](CASE_STUDIES.md), [`FREEZE.md`](FREEZE.md), [`LICENSES.md`](LICENSES.md), [`CHANGELOG.md`](CHANGELOG.md), [`claims_register.md`](claims_register.md), [`prereg_scorecard.md`](prereg_scorecard.md), [`references.bib`](references.bib), [`CITATION.md`](CITATION.md), [`reproduce.sh`](reproduce.sh), [`reproduce_cases.py`](reproduce_cases.py), [`requirements.txt`](requirements.txt))
