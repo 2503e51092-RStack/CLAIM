@@ -6,7 +6,7 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/rstack-claim.svg)](https://pypi.org/project/rstack-claim/)
 [![Tests](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml/badge.svg)](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25120855-blue)](https://doi.org/10.5281/zenodo.25120855)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25120854-blue)](https://doi.org/10.5281/zenodo.25120854)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](aux_files/LICENSES.md)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 ![Visitor Count](https://visitor-badge.laobi.icu/badge?page_id=2503e51092-RStack.CLAIM)

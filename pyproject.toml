@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rstack-claim"
-version = "2.6.2"
+version = "2.6.2.post1"
 description = "Pre-registered statistical gate for defensible LLM and prompt pairwise win-rate claims"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -45,7 +45,7 @@ audit = ["requests>=2.31", "huggingface_hub>=0.20"]
 
 [project.urls]
 Homepage = "https://github.com/2503e51092-RStack/CLAIM"
-DOI = "https://doi.org/10.5281/zenodo.25120855"
+DOI = "https://doi.org/10.5281/zenodo.25120854"
 
 [project.scripts]
 claim-gate = "claim_cli:main"

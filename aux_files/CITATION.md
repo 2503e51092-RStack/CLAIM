@@ -26,10 +26,10 @@ See [`CITATION.cff`](../CITATION.cff) or cite the archived Zenodo release:
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {2.6.2},
-  note         = {Zenodo DOI resolves to the archived release; cite the exact version used.},
-  doi          = {10.5281/zenodo.25120855},
-  url          = {https://doi.org/10.5281/zenodo.25120855}
+  version      = {2.6.2.post1},
+  note         = {Concept DOI for all versions; cite the exact version and frozen hashes in papers.},
+  doi          = {10.5281/zenodo.25120854},
+  url          = {https://doi.org/10.5281/zenodo.25120854}
 }
 ```
 

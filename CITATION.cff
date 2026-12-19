@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "CLAIM: a pre-registered gate for defensible pairwise win-rate claims"
-version: "2.6.2"
+version: "2.6.2.post1"
 date-released: "2026-12-19"
 license: MIT
 authors:
@@ -15,4 +15,4 @@ authors:
     orcid: https://orcid.org/0000-0002-5520-0830
 repository-code: "https://github.com/2503e51092-RStack/CLAIM"
 keywords: ["evaluation", "statistical testing", "hypothesis generation", "pre-registration", "reproducibility"]
-doi: "10.5281/zenodo.25120855"
+doi: "10.5281/zenodo.25120854"
