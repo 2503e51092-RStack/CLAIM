@@ -1,6 +1,6 @@
-# Public Pairwise Leaderboard Audit (`CLAIM v2.6.1`)
+# Public Pairwise Leaderboard Audit (`CLAIM v2.6.2`)
 
-Generated deterministically by `python sims/public_leaderboard_audit.py --out public_audit --fig aux_files/docs/fig_public_audit.png` (`SEED = 20261214`, requires `pip install ".[audit]"` for `requests` and `huggingface_hub`) using frozen `src/claim_core.py` (`v2.6.1`). The `50/50` in-domain and OOD cuts (and AlpacaEval's full-sample `discrete_win_rate > 50%` admission filter) are reproducible post-hoc protocols, not pre-registered splits (`aux_files/claims_register.md`, `C13`).
+Generated deterministically by `python sims/public_leaderboard_audit.py --out public_audit --fig aux_files/docs/fig_public_audit.png` (`SEED = 20261214`, requires `pip install ".[audit]"` for `requests` and `huggingface_hub`) using frozen `src/claim_core.py` (`v2.6.2`, SHA-256 in `aux_files/FREEZE.md`). The `50/50` in-domain and OOD cuts (and AlpacaEval's full-sample `discrete_win_rate > 50%` admission filter) are reproducible post-hoc protocols, not pre-registered splits (`aux_files/claims_register.md`, `C13`). The `test_bonf_sig_055` column is recomputed from unrounded win counts; `claim_core` reports `lcb_bonf_test` rounded to four decimals, which can flip a boundary case. All published counts are unchanged by this fix.
 
 ## Files
 

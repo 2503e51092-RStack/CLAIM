@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Reproducible empirical audit of public pairwise leaderboards using frozen CLAIM v2.6.1 (claim_core.py).
+Reproducible empirical audit of public pairwise leaderboards using frozen CLAIM v2.6.2 (claim_core.py).
 
 Audits:
 1. AlpacaEval 2.0 (tatsu-lab/alpaca_eval): all 25 models with discrete_win_rate > 50%
@@ -48,6 +48,20 @@ ALPACAEVAL_RESULTS_TMPL = (
     "https://raw.githubusercontent.com/tatsu-lab/alpaca_eval/main/"
     "results/{model}/weighted_alpaca_eval_gpt4_turbo/annotations.json"
 )
+
+
+def _test_bonf_sig(wins: np.ndarray, family_size: int) -> bool:
+    """Unrounded Bonferroni-corrected test-set LCB check.
+
+    ``claim_core`` reports ``lcb_bonf_test`` rounded to four decimals. Comparing
+    that rounded value with the SESOI can flip a boundary case, so recompute the
+    lower bound from the unrounded win counts.
+    """
+    w = np.asarray(wins, dtype=int)
+    n = int(w.size)
+    if n == 0:
+        return False
+    return bool(C.clopper_pearson_lcb(int(w.sum()), n, C.ALPHA / family_size) >= C.THR)
 
 
 def _fetch_alpacaeval_model(name: str, cache_dir: str) -> List[Dict[str, Any]]:
@@ -180,7 +194,7 @@ def run_alpacaeval_audit(cache_dir: str, det: C.TextPromptShortcutDetector) -> T
                 "test_naive_sig_050": bool(p_test_050 <= 0.05),
                 "test_naive_p_vs_055": round(p_test_055, 6),
                 "test_naive_sig_055": bool(p_test_055 <= 0.05),
-                "test_bonf_sig_055": bool(float(r_notic["lcb_bonf_test"]) >= C.THR),
+                "test_bonf_sig_055": _test_bonf_sig(cand_win[test_idx][t_mask], m_ae),
                 "notic_cal_acc": float(r_notic["acc_cal_clean"]),
                 "notic_test_acc": float(r_notic["acc_test_clean"]),
                 "notic_ood_acc": float(r_notic["acc_ood_clean"]),
@@ -311,7 +325,7 @@ def run_arena_audit(cache_dir: str, det: C.TextPromptShortcutDetector) -> pd.Dat
                 "test_naive_sig_050": bool(p_test_050 <= 0.05),
                 "test_naive_p_vs_055": round(p_test_055, 6),
                 "test_naive_sig_055": bool(p_test_055 <= 0.05),
-                "test_bonf_sig_055": bool(float(r_notic["lcb_bonf_test"]) >= C.THR),
+                "test_bonf_sig_055": _test_bonf_sig(wt, m_ar),
                 "n_cal": len(wc),
                 "n_test": len(wt),
                 "n_ood": len(wo),
@@ -374,8 +388,8 @@ def make_figure(df_ae: pd.DataFrame, df_ar: pd.DataFrame, out_fig: str) -> None:
     w = 0.19
     b1 = ax1.bar(x - 1.5 * w, naive_pct, width=w, color="#94a3b8", label="Full-sample vs 0.50 (p<=0.05)")
     b2 = ax1.bar(x - 0.5 * w, test055_pct, width=w, color="#64748b", label="Test-split vs 0.55 (p<=0.05)")
-    b3 = ax1.bar(x + 0.5 * w, notic_pct, width=w, color="#2563eb", label="CLAIM v2.6.1 (tic filter OFF)")
-    b4 = ax1.bar(x + 1.5 * w, tic_pct, width=w, color="#0f766e", label="CLAIM v2.6.1 strict (tic filter ON)")
+    b3 = ax1.bar(x + 0.5 * w, notic_pct, width=w, color="#2563eb", label="CLAIM v2.6.2 (tic filter OFF)")
+    b4 = ax1.bar(x + 1.5 * w, tic_pct, width=w, color="#0f766e", label="CLAIM v2.6.2 strict (tic filter ON)")
 
     counts = [
         (
@@ -407,7 +421,7 @@ def make_figure(df_ae: pd.DataFrame, df_ar: pd.DataFrame, out_fig: str) -> None:
     ax1.set_xticklabels(benchmarks)
     ax1.set_ylim(0, 118)
     ax1.set_ylabel("Claims surviving gate (%)")
-    ax1.set_title("A. Public leaderboard survival under CLAIM v2.6.1")
+    ax1.set_title("A. Public leaderboard survival under CLAIM v2.6.2")
     ax1.grid(axis="y", ls=":", alpha=0.5)
     ax1.legend(loc="upper right", fontsize=8.0, frameon=True)
 
