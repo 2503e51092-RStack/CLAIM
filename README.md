@@ -65,9 +65,9 @@ Applying frozen `src/claim_core.py` (`v2.6.1`, `SEED = 20261214`) to two public 
 <!-- EXPERIMENTS_BOOK_START -->
 ## Daily Experiment Book (Compiled Notebooks)
 
-> **Published `6 / 18` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
+> **Published `7 / 18` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
 
-**Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings) · [Ch. 02](#chapter-02--calibration-screen-leniency-vs-fwer--signal-power-m14-n250) · [Ch. 03](#chapter-03--nominal-alpha-sweep-error-control-vs-certification-recall-m14) · [Ch. 04](#chapter-04--sample-size-scaling-curve-n50600-across-gate-variants) · [Ch. 05](#chapter-05--analytical-sample-planner-required-pairs-n-vs-target-alpha) · [Ch. 06](#chapter-06--exact-certification-power-vs-clean-sample-size--effect-strength)
+**Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings) · [Ch. 02](#chapter-02--calibration-screen-leniency-vs-fwer--signal-power-m14-n250) · [Ch. 03](#chapter-03--nominal-alpha-sweep-error-control-vs-certification-recall-m14) · [Ch. 04](#chapter-04--sample-size-scaling-curve-n50600-across-gate-variants) · [Ch. 05](#chapter-05--analytical-sample-planner-required-pairs-n-vs-target-alpha) · [Ch. 06](#chapter-06--exact-certification-power-vs-clean-sample-size--effect-strength) · [Ch. 07](#chapter-07--real-hypobench-hypotheses-naivebh-flags-vs-claim-cross-domain-gate)
 
 ### Chapter 01 — Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings
 Published: `2026-12-15` · Source: `Optimized_Romano_Wolf_Screen_confirm.ipynb`
@@ -370,6 +370,57 @@ print("   Real summary:", {k: v for k, v in
 <img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/bleeding/aux_files/docs/experiments/ch06_claim_power_curves.png" width="100%" alt="Chapter 06: Exact Certification Power vs. Clean Sample Size &amp; Effect Strength" />
 
 **Explanation:** Analytical exact-binomial power curves at composite null p0=0.55 for m in {1, 5, 10}. For a HypoBench family (m=5), 80% power requires n_req=138 clean pairs at strong signal (p1=0.70) and n_req=311 at moderate signal (p1=0.65).
+
+</td>
+</tr>
+</table>
+
+### Chapter 07 — Real HypoBench Hypotheses: Naive/BH Flags vs. CLAIM Cross-Domain Gate
+Published: `2026-12-21` · Source: `claimv261-running-alh.ipynb`
+
+<table width="100%">
+<tr>
+<th width="48%" align="left">Left Page · Method (Code)</th>
+<th width="52%" align="left">Right Page · Compiled Plot &amp; Explanation</th>
+</tr>
+<tr>
+<td width="48%" valign="top">
+
+```python
+import importlib.util, json, sys
+from pathlib import Path
+
+IN, WORK = Path("/kaggle/input"),
+    Path("/kaggle/working")
+CORE_DIR = next(IN.rglob("claim_core.py")).parent
+HB_ROOT = next(IN.rglob("HypoBench-datasets"))
+PIPE, REL = WORK / "pipeline_patched", WORK /
+    "claim_v261_release"
+
+for p in (str(CORE_DIR), str(PIPE)):
+    if p not in sys.path: sys.path.insert(0, p)
+
+import run_real_hypobench as r_real
+import run_synthetic_hypobench as r_synth
+import export_release_bundle as exp
+import build_paper_tables as b_tab
+import build_paper_figures as b_fig
+
+print("1. Running real HypoBench...")
+real_res = r_real.run_real_suite(data_root=HB_ROOT /
+    "real", out_dir=REL / "real_results",
+    core_dir=CORE_DIR)
+print("   Real summary:", {k: v for k, v in
+    real_res.items() if not isinstance(v, list)})
+# ... (more in source notebook)
+```
+
+</td>
+<td width="52%" valign="top">
+
+<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/bleeding/aux_files/docs/experiments/ch07_real_hypobench_comparison.png" width="100%" alt="Chapter 07: Real HypoBench Hypotheses: Naive/BH Flags vs. CLAIM Cross-Domain Gate" />
+
+**Explanation:** Audits length-residualized test accuracy on real HypoBench hypotheses: items flagged under BH/Holm near the 0.55 boundary are rejected by CLAIM, while only hypotheses clearing composite-null LCB and OOD checks survive.
 
 </td>
 </tr>

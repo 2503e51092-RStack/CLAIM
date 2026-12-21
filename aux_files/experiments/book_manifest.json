@@ -110,7 +110,7 @@
       "published_relpath": "aux_files/docs/experiments/ch07_real_hypobench_comparison.png",
       "method_code": "import importlib.util, json, sys\nfrom pathlib import Path\n\nIN, WORK = Path(\"/kaggle/input\"), Path(\"/kaggle/working\")\nCORE_DIR = next(IN.rglob(\"claim_core.py\")).parent\nHB_ROOT = next(IN.rglob(\"HypoBench-datasets\"))\nPIPE, REL = WORK / \"pipeline_patched\", WORK / \"claim_v261_release\"\n\nfor p in (str(CORE_DIR), str(PIPE)):\n    if p not in sys.path: sys.path.insert(0, p)\n\nimport run_real_hypobench as r_real\nimport run_synthetic_hypobench as r_synth\nimport export_release_bundle as exp\nimport build_paper_tables as b_tab\nimport build_paper_figures as b_fig\n\nprint(\"1. Running real HypoBench...\")\nreal_res = r_real.run_real_suite(data_root=HB_ROOT / \"real\", out_dir=REL / \"real_results\", core_dir=CORE_DIR)\nprint(\"   Real summary:\", {k: v for k, v in real_res.items() if not isinstance(v, list)})\n\nprint(\"2. Running synthetic HypoBench...\")\nsynth_res = r_synth.run_synthetic_suite(synth_root=HB_ROOT / \"synthetic\", out_dir=REL / \"synthetic_hb_results\", core_dir=CORE_DIR)\nprint(\"   Synthetic summary:\", {k: v for k, v in synth_res.items() if not isinstance(v, list)})\nif synth_res.get(\"total_gt\", 0) == 0:\n    print(\"   Discovery log sample:\", synth_res.get(\"discovery_log\", [])[:3])",
       "explanation": "Audits length-residualized test accuracy on real HypoBench hypotheses: items flagged under BH/Holm near the 0.55 boundary are rejected by CLAIM, while only hypotheses clearing composite-null LCB and OOD checks survive.",
-      "published_date": null,
+      "published_date": "2026-12-21",
       "chapter_num": 7
     },
     {
