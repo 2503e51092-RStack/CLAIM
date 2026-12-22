@@ -31,7 +31,7 @@ from typing import Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
-from huggingface_hub import hf_hub_download, list_repo_files
+from huggingface_hub import hf_hub_download
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
@@ -43,6 +43,7 @@ import claim_core as C
 
 DATASET_ID = "argilla/ultrafeedback-binarized-preferences-cleaned"
 DATASET_REV = "770076f077c4c5e298498fa32f804857f46d5134"
+DATASET_FILE = "data/train-00000-of-00001.parquet"
 SEED = 20261223
 N_RAW_PER_SPLIT = 800
 FAMILY_SIZE = 3
@@ -106,11 +107,7 @@ def _prepare_splits(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame, pd.Da
 
 
 def run_audit(out_dir: str) -> pd.DataFrame:
-    files = [
-        f for f in list_repo_files(DATASET_ID, repo_type="dataset", revision=DATASET_REV)
-        if f.endswith(".parquet")
-    ]
-    pq_path = hf_hub_download(DATASET_ID, files[0], repo_type="dataset", revision=DATASET_REV)
+    pq_path = hf_hub_download(DATASET_ID, DATASET_FILE, repo_type="dataset", revision=DATASET_REV)
     raw_df = pd.read_parquet(pq_path)
     train_df, cal_df, test_df, ood_df = _prepare_splits(raw_df)
 

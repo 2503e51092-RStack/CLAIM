@@ -87,3 +87,13 @@ def test_P6_decision_uses_unrounded_lcb():
     d = C.evaluate_hypotheses({"h": _wins(261, 167)}, {"h": _wins(261, 167)}, _ids("c", 261), _ids("t", 261),
                               ledger=C.ValidationLedger(), require_ood=False, alpha=C.ALPHA / 25).iloc[0]
     assert bool(d["claim"]) is False
+
+
+def test_ultrafeedback_dataset_pinning():
+    import os, re, sys
+    sims_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sims")
+    if sims_dir not in sys.path:
+        sys.path.insert(0, sims_dir)
+    import ultrafeedback_audit as U
+    assert re.fullmatch(r"[0-9a-f]{40}", U.DATASET_REV)
+    assert U.DATASET_FILE.endswith(".parquet") and "/" in U.DATASET_FILE

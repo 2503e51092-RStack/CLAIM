@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6.2.post2 (2026-12-23) - TMLR 2027 alignment & docstring header fix
+
+- **Docstring fix:** Updated line 2 of `src/claim_fast.py` from `v2.6.1` to `v2.6.2` (no code or statistical rule changed; SHA-256 updated to `ebe2a67ef6e0d33ab8365763df3e87673bb8e9983f056d7286ac8cbbc616c8b4` in `src/claim_cli.py` and `aux_files/FREEZE.md`). `src/claim_core.py` (`c630e0b9...`) remains byte-identical.
+- **UltraFeedback audit correction:** Previously mislabeled as pre-registered (`public_audit/ultrafeedback_prereg.json` in `e8b6259`); corrected to `post-hoc` (`public_audit/ultrafeedback_config.json`) in `9cd06ac`, pinned to dataset revision `770076f077c4c5e298498fa32f804857f46d5134` and explicit filename `data/train-00000-of-00001.parquet`.
+
 ## 2.6.2.post1 (2026-12-19) - Documentation-only post-release
 
 - **Scope:** metadata cleanup on top of `v2.6.2`. No code, statistical rule, test or result changed. The `v2.6.2` tag stays at the archived commit; this entry tracks the docs-only follow-up on `main`.
