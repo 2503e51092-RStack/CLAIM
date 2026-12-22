@@ -204,5 +204,5 @@ if __name__ == "__main__":
     ap.add_argument("--resp", default=os.path.join(ROOT, "responses", "muse_spark_1_3.jsonl")); ap.add_argument("--data", default=os.path.join(ROOT, "work", "data", "real"))
     ap.add_argument("--cache", default=os.path.join(ROOT, "work", "cache_muse")); ap.add_argument("--out", default="layer2_out")
     ap.add_argument("--no-tic", action="store_true", help="sensitivity analysis: disable the tic filter")
-    ap.add_argument("--limit", type=int, default=10**9); ap.add_argument("--claim-src", default=os.path.join(ROOT, "claim_core.py"))
+    ap.add_argument("--limit", type=int, default=10**9); ap.add_argument("--claim-src", default=os.path.join(ROOT, "src", "claim_core.py"))
     a = ap.parse_args(); stage_score(a) if a.stage == "score" else stage_analyze(a)

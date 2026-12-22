@@ -1,8 +1,8 @@
 **📦 PyPI: `pip install rstack-claim`**
 
-# CLAIM — Pre-registered statistical gate for defensible LLM & prompt pairwise win-rate claims
+# CLAIM — Pre-Registered Statistical Gate for LLM & Prompt Claims
 
-> **Freeze & Scope Notice:** The frozen artifact for **Target: Jan 2027** is `v2.6.2` (bug-fix-only): `src/claim_core.py` and `src/claim_fast.py` (SHA-256 hashes in `aux_files/FREEZE.md`). Any experimental **CLAIM-C** modules (AIPW, density-ratio/ESS, Gamma bounds, placebo/negative control, subgroup CATE, sequential early stopping) are **unfrozen** and excluded from the `v2.6.2` core. Historical public audit numbers in this README are post-hoc `v2.6.1` results unless explicitly noted as re-run on `v2.6.2`.
+> **Freeze & Scope Notice:** The frozen artifact for **Target: TMLR, Jan 2027** is `v2.6.2` (bug-fix-only): `src/claim_core.py` and `src/claim_fast.py` (SHA-256 hashes in `aux_files/FREEZE.md`). Any experimental **CLAIM-C** modules (AIPW, density-ratio/ESS, Gamma bounds, placebo/negative control, subgroup CATE, sequential early stopping) are **unfrozen** and excluded from the `v2.6.2` core.
 
 [![PyPI version](https://img.shields.io/pypi/v/rstack-claim.svg)](https://pypi.org/project/rstack-claim/)
 [![Tests](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml/badge.svg)](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml)
@@ -43,19 +43,17 @@
   </tbody>
 </table>
 
-**Channel:** `Stable (main / v2.6.2)` · [Switch to **Bleeding Edge (`bleeding`)**](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding) · [Daily Experiment Book](#daily-experiment-book-compiled-notebooks)
+**Channel:** `Stable (main / v2.6.2)` · **Target:** `TMLR (Jan 2027)`
 
 **CLAIM (`v2.6.2`, frozen core)** is a pre-registered statistical gate that certifies a pairwise win-rate claim only when a multiplicity-corrected exact Clopper-Pearson lower confidence bound clears `0.55` across two locked splits (`cal` and `test`), with label-free shortcut filtering (`TextPromptShortcutDetector`), a selection-bias guard, an optional out-of-distribution (OOD) non-inferiority check, and a single-shot within-process `ValidationLedger`.
 
 `TextLengthSanitizer` fits on a dedicated `train` split to residualize continuous scores before binarization (used in `sims/layer2_audit.py` and in `claim-gate audit --score-col`). When auditing pre-computed binary judge labels without continuous scores, length confounding must be controlled upstream before gating.
 
-## Public Leaderboard Audit (post-hoc `v2.6.1` cut)
+## Public Leaderboard Audit (post-hoc `v2.6.2` cut)
 
-> This audit was run on frozen `v2.6.1` (`SEED = 20261214`). Re-run on `v2.6.2` before citing as a v2.6.2 result.
+![Public leaderboard survival and verdict breakdown under CLAIM v2.6.2](aux_files/docs/fig_public_audit.png)
 
-![Public leaderboard survival and verdict breakdown under CLAIM v2.6.1](aux_files/docs/fig_public_audit.png)
-
-Applying frozen `src/claim_core.py` (`v2.6.1`, `SEED = 20261214`) to two public pairwise benchmarks (`sims/public_leaderboard_audit.py`, optional deps `pip install ".[audit]"`, outputs in [`public_audit/`](public_audit/)). These cuts are reproducible post-hoc protocols rather than pre-registered splits (`C13` in [`aux_files/claims_register.md`](aux_files/claims_register.md)):
+Applying frozen `src/claim_core.py` (`v2.6.2`, `SEED = 20261214`, `family_size=m`) to two public pairwise benchmarks (`sims/public_leaderboard_audit.py`, optional deps `pip install ".[audit]"`, outputs in [`public_audit/`](public_audit/)). These cuts are reproducible post-hoc protocols rather than pre-registered splits (`C13` in [`aux_files/claims_register.md`](aux_files/claims_register.md)):
 
 - **AlpacaEval 2.0 (`m = 25` models with full-sample `discrete_win_rate > 50%` vs `gpt4_1106_preview`; `24/25` pass full-sample `p <= 0.05` vs `0.50`):**
   - Tic-off: `22/25` test vs `0.50` -> `19/25` test vs `0.55` -> `17/25` test Bonferroni -> `12/25` `cal+test` = `12/25` `+OOD` (OOD removes nobody on this track).
@@ -65,166 +63,27 @@ Applying frozen `src/claim_core.py` (`v2.6.1`, `SEED = 20261214`) to two public 
   - Tic-off: `8/10` test vs `0.50` -> `6/10` test vs `0.55` -> `4/10` test Bonferroni = `4/10` `cal+test` -> `3/10` `+OOD` (`gpt-4-1106-preview` vs `gpt-4-0613` fails OOD shift `0.153 > 0.10`).
   - Tic-on (strict): `5/10` `cal+test` -> `3/10` `+OOD` (extra in-domain pair `gpt-4-1106-preview` vs `mistral-medium` fails `46 < 50` clean OOD votes; the `+OOD` three match tic-off).
 
+- **UltraFeedback GPT-4 Judgements (Pre-registered power-aligned audit, `m = 3`, `N_raw = 800`/split; `n_clean = 698 / 686 / 776`):**
+  - `H1_oracle_rating_margin` *(oracle label-preservation sanity check, `raw = 1.000` by construction)*: `0.8324` cal / `0.8397` test (`LCB = 0.8074`) / `0.9343` OOD (`LCB = 0.9127`) -> `REJECTED_OOD (SHIFT 0.102 > 0.1)` (demonstrating `v2.6.2`'s two-sided OOD shift rule when OOD improves by `+10.2%`).
+  - `H2_length_only` *(negative control)*: `0.6859` raw test -> `0.5029` clean test (`LCB = 0.4616`) -> `REJECTED_CAL_STAT`.
+  - `H3_markdown_format` *(formatting proxy)*: `0.7200` raw test -> `0.5000` clean test (`LCB = 0.4587`) -> `REJECTED_CAL_STAT` (showing apparent markdown preference was confounded by length).
+
 ---
-> **Note on the section below:** The Daily Experiment Book spreads are exploratory and post-hoc notebook summaries, not part of the frozen `v2.6.2` specification ([`aux_files/SPECIFICATION.md`](aux_files/SPECIFICATION.md)). In Chapter 01, screened Romano-Wolf Max-T is a Tier-3 exploratory candidate (its pre-OOD FWER at `N = 100` reaches `0.0580`, SE `0.0037` under the global `0.55` boundary null, whereas `Screen_Bonf` stays at `0.0375`). Ongoing daily updates are routed to [`bleeding`](https://github.com/2503e51092-RStack/CLAIM/tree/bleeding).
-<!-- EXPERIMENTS_BOOK_START -->
-## Daily Experiment Book (Compiled Notebooks)
 
-> **Published `3 / 18` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
+## Reviewer Quick-Verify
 
-**Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings) · [Ch. 02](#chapter-02--calibration-screen-leniency-vs-fwer--signal-power-m14-n250) · [Ch. 03](#chapter-03--nominal-alpha-sweep-error-control-vs-certification-recall-m14)
+> **TMLR 2027 Alignment:** See [`KEY_CLAIMS.md`](KEY_CLAIMS.md) for the structured Key Claims Declaration and scope boundaries matching the OpenReview submission form (per [TMLR's 2027 Policy Updates](https://blog.tmlr.org/2026/a-few-more-policy-updates-for-2027/)). The manuscript follows the standard anonymous TMLR template unless contextual relaxation is warranted for the public software artifact.
 
-### Chapter 01 — Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings
-Published: `2026-12-15` · Source: `Optimized_Romano_Wolf_Screen_confirm.ipynb`
-
-<table width="100%">
-<tr>
-<th width="48%" align="left">Left Page · Method (Code)</th>
-<th width="52%" align="left">Right Page · Compiled Plot &amp; Explanation</th>
-</tr>
-<tr>
-<td width="48%" valign="top">
-
-```python
-import matplotlib.pyplot as plt
-
-plt.rcParams.update({"font.size": 10.2,
-    "axes.spines.top": False, "axes.spines.right":
-    False, "figure.dpi": 150})
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8,
-    5.2), gridspec_kw={"wspace": 0.25})
-
-# Panel A: Matched-Power Sample Complexity (Transitive
-    Signals)
-for col, fmt, clr, lbl in [
-    ("CP_Trans", "o--", "#4a5568", "CLAIM Gate
-        (Analytical CP, m=90)"),
-    ("SB_Trans", "v:", "#2563eb", "Cal-Screen +
-        Bonferroni"),
-    ("RW_Trans", "s-", "#d97706", "Cal-Screen +
-        Romano-Wolf Max-T"),
-]:
-    ax1.plot(df_grid["N"], df_grid[col], fmt,
-        color=clr, lw=2.2, ms=6, label=lbl)
-
-ax1.axhline(0.70, color="#0f172a", ls=":", lw=1.1,
-    alpha=0.7)
-ax1.annotate("", xy=(n_rw_trans, 0.70),
-    xytext=(n_cp_trans, 0.70),
-# ... (more in source notebook)
+```bash
+pip install -e ".[dev]"
+claim-gate verify                    # Check SHA-256 of frozen claim_core.py and claim_fast.py
+python -m pytest -q tests            # Run unit, CLI, profile, and v2.6.2 pin tests
+bash aux_files/reproduce.sh          # Full paper reproduction (~15 min on 1 CPU; Linux/macOS/WSL)
 ```
 
-</td>
-<td width="52%" valign="top">
-
-<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/aux_files/docs/experiments/ch01_romano_wolf_sample_savings.png" width="100%" alt="Chapter 01: Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings" />
-
-**Explanation:** Cal-screen + Romano-Wolf Max-T reaches matched statistical power with 29.6% fewer prompts per split on transitive signals (176 vs. 250 at 70% recall) and 21.6% fewer prompts on cyclic RPS pairs compared to exact analytical Clopper-Pearson at m=90.
-
-</td>
-</tr>
-</table>
-
-### Chapter 02 — Calibration-Screen Leniency vs. FWER & Signal Power (m=14, N=250)
-Published: `2026-12-16` · Source: `CLAIM V26.ipynb`
-
-<table width="100%">
-<tr>
-<th width="48%" align="left">Left Page · Method (Code)</th>
-<th width="52%" align="left">Right Page · Compiled Plot &amp; Explanation</th>
-</tr>
-<tr>
-<td width="48%" valign="top">
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.stats import binom
-
-# Reuse parameters from the environment
-rng = np.random.default_rng(42)
-T = 0.55
-A = 0.05
-M = 14
-N = 250
-R_sim = 20000
-
-def get_k_crit(n, alpha_val):
-    ks = np.arange(n + 2)
-    sf = binom.sf(ks - 1, n, T)
-    return int(ks[np.argmax(sf <= alpha_val)]) if (sf
-        <= alpha_val).any() else n + 1
-
-# Define the scenarios
-null_rates = np.full(M, 0.55)   # Worst-case null
-    scenario to measure FWER
-mixed_rates = np.array([0.65]*4 + [0.50]*10)  # Power
-    scenario (4 active splits, 10 nulls)
-
-# Generate simulation data once for consistency
-# ... (more in source notebook)
-```
-
-</td>
-<td width="52%" valign="top">
-
-<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/aux_files/docs/experiments/ch02_calibration_leniency_sweep.png" width="100%" alt="Chapter 02: Calibration-Screen Leniency vs. FWER &amp; Signal Power (m=14, N=250)" />
-
-**Explanation:** Sweeps the calibration screening p-value threshold across null and mixed worlds (m=14, N=250, 20,000 runs). Relaxed pre-screening recovers test-split power toward pooled Bonferroni while preserving strict worst-null FWER control.
-
-</td>
-</tr>
-</table>
-
-### Chapter 03 — Nominal Alpha Sweep: Error Control vs. Certification Recall (m=14)
-Published: `2026-12-17` · Source: `CLAIM V26.ipynb`
-
-<table width="100%">
-<tr>
-<th width="48%" align="left">Left Page · Method (Code)</th>
-<th width="52%" align="left">Right Page · Compiled Plot &amp; Explanation</th>
-</tr>
-<tr>
-<td width="48%" valign="top">
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.stats import binom
-
-# Reuse parameters from the environment
-rng = np.random.default_rng(42)
-T = 0.55
-M = 14
-N = 250
-R_sim = 20000
-
-def get_k_crit(n, alpha_val):
-    ks = np.arange(n + 2)
-    sf = binom.sf(ks - 1, n, T)
-    return int(ks[np.argmax(sf <= alpha_val)]) if (sf
-        <= alpha_val).any() else n + 1
-
-# Define the scenarios
-null_rates = np.full(M, 0.55)   # Worst-case null
-    scenario to measure FWER
-mixed_rates = np.array([0.65]*4 + [0.50]*10)  # Power
-    scenario (4 active splits, 10 nulls)
-
-# Generate simulation data once for consistency
-kc_null = rng.binomial(N, null_rates, (R_sim, M))
-# ... (more in source notebook)
-```
-
-</td>
-<td width="52%" valign="top">
-
-<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/main/aux_files/docs/experiments/ch03_nominal_alpha_sensitivity.png" width="100%" alt="Chapter 03: Nominal Alpha Sweep: Error Control vs. Certification Recall (m=14)" />
-
-**Explanation:** Evaluates empirical FWER and per-signal power as nominal family-wise alpha varies under composite null p0=0.55. Illustrates the conservative margin of double-split Clopper-Pearson relative to nominal alpha budgets.
-
-</td>
-</tr>
-</table>
-
-<!-- EXPERIMENTS_BOOK_END -->
+Key TMLR audit documents:
+- [`aux_files/SPECIFICATION.md`](aux_files/SPECIFICATION.md) — Frozen gate rules, power, and stability tiers
+- [`aux_files/FREEZE.md`](aux_files/FREEZE.md) — SHA-256 freeze record and known issues
+- [`aux_files/claims_register.md`](aux_files/claims_register.md) — Permitted vs. prohibited claim wording (`C1`–`C13`)
+- [`aux_files/prereg_scorecard.md`](aux_files/prereg_scorecard.md) — Pre-registered predictions (`P1`–`P4`) and disclosed deviations
+- [`aux_files/REPRODUCIBILITY.md`](aux_files/REPRODUCIBILITY.md) — Reproduction steps and repository layout

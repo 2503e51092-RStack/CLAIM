@@ -11,6 +11,8 @@ selection/leakage guards, two-sided OOD rule, output rounding, or constants.
 | claim_core.py | `c630e0b948ba47a310edd088229f85805b3b4ee7ab7c7000d140cc136d914c28` |
 | claim_fast.py | `e104800b6ea704ce03e325a5b25015512c32626942cac11a867558d3428ffde4` |
 
+> **Docstring Erratum (`claim_core.py` lines 17–20):** To preserve the frozen `v2.6.2` SHA-256 above, the module header docstring in `src/claim_core.py` was left unmodified. Its summary notes ("see `FIXES.md`", "selection guard uses the same gap margin in both directions", "OOD shift is one-sided drop") are stale: `FIXES.md` was folded into `FREEZE.md`/`CHANGELOG.md`, `sel_blocked` retains the zero-margin straddle clause (`acc_raw < thr <= acc_clean`), and `ood_shift_abs` remains two-sided (`abs(acc_cal_c - acc_ood_c)`), as pinned in `tests/test_v262_bugfix.py` (`test_P1`, `test_P3`).
+
 ---
 
 # CLAIM v2.6.1 freeze record

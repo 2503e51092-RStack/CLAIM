@@ -1,0 +1,23 @@
+{
+  "dataset": "argilla/ultrafeedback-binarized-preferences-cleaned",
+  "label_scope": "GPT-4 preference judgements",
+  "seed": 20261223,
+  "n_raw_per_split": 800,
+  "family_size": 3,
+  "in_domain_sources": [
+    "sharegpt",
+    "ultrachat",
+    "evol_instruct"
+  ],
+  "ood_sources": [
+    "flan_v2_cot",
+    "false_qa",
+    "flan_v2_p3"
+  ],
+  "hypotheses": [
+    "H1_oracle_rating_margin",
+    "H2_length_only",
+    "H3_markdown_format"
+  ],
+  "h1_note": "Oracle label-preservation sanity check (raw=1.000 by construction)"
+}

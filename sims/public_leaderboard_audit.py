@@ -130,7 +130,7 @@ def _eval_alpacaeval_model(
         ood_ids=io_,
         ledger=C.ValidationLedger(),
         require_ood=True,
-        alpha=C.ALPHA / m_family,
+        family_size=m_family,
         thr=thr,
     )
     return res.iloc[0]
@@ -299,13 +299,13 @@ def run_arena_audit(cache_dir: str, det: C.TextPromptShortcutDetector) -> pd.Dat
             {"p": wc}, {"p": wt}, c_ids, t_ids,
             leakage_flag=fc, test_leakage_flag=ft, ood_leakage_flag=fo,
             train_ids=tr_ids, ood_wins={"p": wo}, ood_ids=o_ids,
-            ledger=ledger, require_ood=True, alpha=C.ALPHA / m_ar,
+            ledger=ledger, require_ood=True, family_size=m_ar,
         ).iloc[0]
 
         r_notic = C.evaluate_hypotheses(
             {"p": wc}, {"p": wt}, c_ids, t_ids,
             train_ids=tr_ids, ood_wins={"p": wo}, ood_ids=o_ids,
-            ledger=C.ValidationLedger(), require_ood=True, alpha=C.ALPHA / m_ar,
+            ledger=C.ValidationLedger(), require_ood=True, family_size=m_ar,
         ).iloc[0]
 
         w_all = np.concatenate([wc, wt, wo])
