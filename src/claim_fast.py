@@ -1,5 +1,5 @@
 """
-claim_fast: vectorised, table-lookup copy of the CLAIM v2.6.1 decision rule, for large simulations.
+claim_fast: vectorised, table-lookup copy of the CLAIM v2.6.2 decision rule, for large simulations.
 Verified equal to claim_core.evaluate_hypotheses by tests/test_fast_equals_core.py.
 Splits are tuples (k_raw, n_raw, k_clean, n_clean); k and n may be arrays (one entry per hypothesis or replicate).
 `decide_adaptive` is an EXTENSION (not part of the frozen core): confirm cal survivors on test at alpha/|S|.

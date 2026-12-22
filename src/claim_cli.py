@@ -15,7 +15,7 @@ import claim_core as C
 
 FROZEN_SHA256 = {
     "claim_core.py": "c630e0b948ba47a310edd088229f85805b3b4ee7ab7c7000d140cc136d914c28",
-    "claim_fast.py": "e104800b6ea704ce03e325a5b25015512c32626942cac11a867558d3428ffde4",
+    "claim_fast.py": "ebe2a67ef6e0d33ab8365763df3e87673bb8e9983f056d7286ac8cbbc616c8b4",
 }
 
 
