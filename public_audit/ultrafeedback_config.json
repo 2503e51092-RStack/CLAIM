@@ -1,5 +1,7 @@
 {
+  "protocol": "post-hoc",
   "dataset": "argilla/ultrafeedback-binarized-preferences-cleaned",
+  "dataset_revision": "770076f077c4c5e298498fa32f804857f46d5134",
   "label_scope": "GPT-4 preference judgements",
   "seed": 20261223,
   "n_raw_per_split": 800,
@@ -19,5 +21,6 @@
     "H2_length_only",
     "H3_markdown_format"
   ],
-  "h1_note": "Oracle label-preservation sanity check (raw=1.000 by construction)"
+  "h1_note": "Oracle label-preservation sanity check (raw=1.000 by construction)",
+  "h2_note": "Sanitizer invariance check (collapses to ~0.50 by construction)"
 }

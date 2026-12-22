@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 """
-Power-aligned, pre-registered audit on UltraFeedback GPT-4 preference judgements
+Power-aligned, post-hoc audit on UltraFeedback GPT-4 preference judgements
 using frozen CLAIM v2.6.2 (claim_core.py).
 
-Pre-registered design (locked before running):
-- Dataset: argilla/ultrafeedback-binarized-preferences-cleaned (GPT-4 ratings)
+Design (post-hoc protocol; pinned dataset revision):
+- Dataset: argilla/ultrafeedback-binarized-preferences-cleaned (GPT-4 ratings,
+  revision 770076f077c4c5e298498fa32f804857f46d5134)
 - In-domain sources: sharegpt, ultrachat, evol_instruct
 - OOD sources: flan_v2_cot, false_qa, flan_v2_p3
 - Sample size: N_raw = 800 per split (train=800, cal=800, test=800, ood=800)
   -> At <=15% tic flagging, n_clean >= 680 gives >=87% two-split power at p=0.62, m=3.
-- Family size: m = 3 pre-registered continuous-score arms evaluated in ONE single
+- Family size: m = 3 continuous-score arms evaluated in ONE single
   evaluate_hypotheses() call with ONE shared ValidationLedger (fitted on train, clip=False):
   1. H1_oracle_rating_margin: Oracle label-preservation sanity check (chosen-rating - rejected-rating;
      raw accuracy = 1.000 by construction) testing whether TextLengthSanitizer preserves true signal.
-  2. H2_length_only:          Negative control (words_A - words_B), residualized on words_diff.
+  2. H2_length_only:          Sanitizer invariance check (words_A - words_B residualized on words_diff;
+     collapses to ~0.50 by construction).
   3. H3_markdown_format:      Confounded formatting proxy (markdown_A - markdown_B), residualized on words_diff.
-- Scope: Labels are GPT-4 judgements (not human ground truth).
+- Scope: Post-hoc protocol; labels are GPT-4 judgements (not human ground truth).
 """
 
 from __future__ import annotations
@@ -39,6 +41,8 @@ for _p in (SRC, ROOT):
 
 import claim_core as C
 
+DATASET_ID = "argilla/ultrafeedback-binarized-preferences-cleaned"
+DATASET_REV = "770076f077c4c5e298498fa32f804857f46d5134"
 SEED = 20261223
 N_RAW_PER_SPLIT = 800
 FAMILY_SIZE = 3
@@ -103,10 +107,10 @@ def _prepare_splits(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame, pd.Da
 
 def run_audit(out_dir: str) -> pd.DataFrame:
     files = [
-        f for f in list_repo_files("argilla/ultrafeedback-binarized-preferences-cleaned", repo_type="dataset")
+        f for f in list_repo_files(DATASET_ID, repo_type="dataset", revision=DATASET_REV)
         if f.endswith(".parquet")
     ]
-    pq_path = hf_hub_download("argilla/ultrafeedback-binarized-preferences-cleaned", files[0], repo_type="dataset")
+    pq_path = hf_hub_download(DATASET_ID, files[0], repo_type="dataset", revision=DATASET_REV)
     raw_df = pd.read_parquet(pq_path)
     train_df, cal_df, test_df, ood_df = _prepare_splits(raw_df)
 
@@ -169,14 +173,16 @@ def run_audit(out_dir: str) -> pd.DataFrame:
     out_df["cal_tic_rate"] = round(float(cal_tic[kc].mean()), 4) if kc.any() else 0.0
     out_df["test_tic_rate"] = round(float(test_tic[kt].mean()), 4) if kt.any() else 0.0
     out_df["ood_tic_rate"] = round(float(ood_tic[ko].mean()), 4) if ko.any() else 0.0
-    out_df["label_scope"] = "GPT-4 preference judgements (UltraFeedback); H1 is oracle label-preservation sanity check"
+    out_df["label_scope"] = "Post-hoc GPT-4 preference judgements (UltraFeedback); H1 oracle sanity check, H2 invariance check"
 
     os.makedirs(out_dir, exist_ok=True)
     out_csv = os.path.join(out_dir, "ultrafeedback_audit.csv")
     out_df.to_csv(out_csv, index=False)
 
-    prereg = {
-        "dataset": "argilla/ultrafeedback-binarized-preferences-cleaned",
+    cfg = {
+        "protocol": "post-hoc",
+        "dataset": DATASET_ID,
+        "dataset_revision": DATASET_REV,
         "label_scope": "GPT-4 preference judgements",
         "seed": SEED,
         "n_raw_per_split": N_RAW_PER_SPLIT,
@@ -185,9 +191,10 @@ def run_audit(out_dir: str) -> pd.DataFrame:
         "ood_sources": list(OOD_SOURCES),
         "hypotheses": hyps,
         "h1_note": "Oracle label-preservation sanity check (raw=1.000 by construction)",
+        "h2_note": "Sanitizer invariance check (collapses to ~0.50 by construction)",
     }
-    with open(os.path.join(out_dir, "ultrafeedback_prereg.json"), "w", encoding="utf-8") as f:
-        json.dump(prereg, f, indent=2)
+    with open(os.path.join(out_dir, "ultrafeedback_config.json"), "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2)
         f.write("\n")
     return out_df
 

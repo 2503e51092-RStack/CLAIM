@@ -63,9 +63,9 @@ Applying frozen `src/claim_core.py` (`v2.6.2`, `SEED = 20261214`, `family_size=m
   - Tic-off: `8/10` test vs `0.50` -> `6/10` test vs `0.55` -> `4/10` test Bonferroni = `4/10` `cal+test` -> `3/10` `+OOD` (`gpt-4-1106-preview` vs `gpt-4-0613` fails OOD shift `0.153 > 0.10`).
   - Tic-on (strict): `5/10` `cal+test` -> `3/10` `+OOD` (extra in-domain pair `gpt-4-1106-preview` vs `mistral-medium` fails `46 < 50` clean OOD votes; the `+OOD` three match tic-off).
 
-- **UltraFeedback GPT-4 Judgements (Pre-registered power-aligned audit, `m = 3`, `N_raw = 800`/split; `n_clean = 698 / 686 / 776`):**
+- **UltraFeedback GPT-4 Judgements (Post-hoc power-aligned audit, `m = 3`, `N_raw = 800`/split; `n_clean = 698 / 686 / 776`):**
   - `H1_oracle_rating_margin` *(oracle label-preservation sanity check, `raw = 1.000` by construction)*: `0.8324` cal / `0.8397` test (`LCB = 0.8074`) / `0.9343` OOD (`LCB = 0.9127`) -> `REJECTED_OOD (SHIFT 0.102 > 0.1)` (demonstrating `v2.6.2`'s two-sided OOD shift rule when OOD improves by `+10.2%`).
-  - `H2_length_only` *(negative control)*: `0.6859` raw test -> `0.5029` clean test (`LCB = 0.4616`) -> `REJECTED_CAL_STAT`.
+  - `H2_length_only` *(sanitizer invariance check; collapses to ~0.50 by construction)*: `0.6859` raw test -> `0.5029` clean test (`LCB = 0.4616`) -> `REJECTED_CAL_STAT`.
   - `H3_markdown_format` *(formatting proxy)*: `0.7200` raw test -> `0.5000` clean test (`LCB = 0.4587`) -> `REJECTED_CAL_STAT` (showing apparent markdown preference was confounded by length).
 
 ---
