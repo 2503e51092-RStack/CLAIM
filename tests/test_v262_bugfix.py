@@ -118,3 +118,31 @@ def test_ultrafeedback_dataset_pinning(monkeypatch, tmp_path):
         "repo_type": "dataset",
         "revision": U.DATASET_REV,
     }
+
+
+def test_ultrafeedback_without_huggingface_hub(monkeypatch, tmp_path):
+    import importlib, os, sys
+    sims_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sims")
+    if sims_dir not in sys.path:
+        sys.path.insert(0, sims_dir)
+    import ultrafeedback_audit as U
+
+    monkeypatch.setitem(sys.modules, "huggingface_hub", None)
+    importlib.reload(U)
+    try:
+        assert U.hf_hub_download is None
+        with pytest.raises(ImportError, match=r"pip install '\.\[audit\]'"):
+            U.run_audit(str(tmp_path))
+
+        calls = {}
+        def fake_download(repo_id, filename, **kw):
+            calls["revision"] = kw.get("revision")
+            raise RuntimeError("stop_after_download_check")
+
+        monkeypatch.setattr(U, "hf_hub_download", fake_download)
+        with pytest.raises(RuntimeError, match="stop_after_download_check"):
+            U.run_audit(str(tmp_path))
+        assert calls["revision"] == U.DATASET_REV
+    finally:
+        monkeypatch.undo()
+        importlib.reload(U)

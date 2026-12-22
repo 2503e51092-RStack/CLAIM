@@ -34,8 +34,10 @@ import numpy as np
 import pandas as pd
 try:
     from huggingface_hub import hf_hub_download
-except ImportError:  # optional [audit] extra; keeps module importable for unit tests
+    _HF_IMPORT_ERROR = None
+except ImportError as exc:  # optional [audit] extra; keeps module importable for unit tests
     hf_hub_download = None  # type: ignore[assignment]
+    _HF_IMPORT_ERROR = exc
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
@@ -112,7 +114,9 @@ def _prepare_splits(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame, pd.Da
 
 def run_audit(out_dir: str) -> pd.DataFrame:
     if hf_hub_download is None:
-        raise ImportError("Optional [audit] dependency missing. Run: pip install '.[audit]'")
+        raise ImportError(
+            "Optional [audit] dependency missing. Run: pip install '.[audit]'"
+        ) from _HF_IMPORT_ERROR
     pq_path = hf_hub_download(DATASET_ID, DATASET_FILE, repo_type="dataset", revision=DATASET_REV)
     raw_df = pd.read_parquet(pq_path)
     train_df, cal_df, test_df, ood_df = _prepare_splits(raw_df)

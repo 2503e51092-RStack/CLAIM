@@ -25,6 +25,11 @@ jobs:
           cd /tmp
           python -c "import claim_core, claim_fast, claim_cli, hb_loader; from profiles import profile_check"
           claim-gate verify
+      - name: Verify [audit] optional extra imports (3.12)
+        if: matrix.python-version == '3.12'
+        run: |
+          pip install ".[audit]"
+          python -c "from sims import ultrafeedback_audit, public_leaderboard_audit"
 
   reproduce-layer2:
     runs-on: ubuntu-latest
