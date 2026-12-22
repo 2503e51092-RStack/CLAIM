@@ -5,7 +5,8 @@ using frozen CLAIM v2.6.2 (claim_core.py).
 
 Design (post-hoc protocol; pinned dataset revision):
 - Dataset: argilla/ultrafeedback-binarized-preferences-cleaned (GPT-4 ratings,
-  revision 770076f077c4c5e298498fa32f804857f46d5134)
+  revision 770076f077c4c5e298498fa32f804857f46d5134, file data/train-00000-of-00001.parquet;
+  DATASET_FILE matches DATASET_REV — if the dataset is re-tagged, update both)
 - In-domain sources: sharegpt, ultrachat, evol_instruct
 - OOD sources: flan_v2_cot, false_qa, flan_v2_p3
 - Sample size: N_raw = 800 per split (train=800, cal=800, test=800, ood=800)

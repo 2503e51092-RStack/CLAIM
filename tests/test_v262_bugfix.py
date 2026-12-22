@@ -90,10 +90,12 @@ def test_P6_decision_uses_unrounded_lcb():
 
 
 def test_ultrafeedback_dataset_pinning():
-    import os, re, sys
+    import inspect, os, re, sys
     sims_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sims")
     if sims_dir not in sys.path:
         sys.path.insert(0, sims_dir)
     import ultrafeedback_audit as U
     assert re.fullmatch(r"[0-9a-f]{40}", U.DATASET_REV)
-    assert U.DATASET_FILE.endswith(".parquet") and "/" in U.DATASET_FILE
+    assert U.DATASET_FILE == "data/train-00000-of-00001.parquet"
+    src = inspect.getsource(U.run_audit)
+    assert "hf_hub_download(DATASET_ID, DATASET_FILE" in src and "revision=DATASET_REV" in src
