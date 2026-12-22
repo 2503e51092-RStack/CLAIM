@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Run one hypothesis `score(text)` over a list of texts in a restricted process.
 usage: sandbox_run.py code.py texts.json   -> prints JSON list of floats (null on error)"""
-import sys, json, ast, resource, math, builtins, re, string, collections
+import sys, json, ast, math, builtins, re, string, collections
+try:
+    import resource
+except ImportError as exc:
+    raise SystemExit("sims/sandbox_run.py requires POSIX 'resource' (run on Linux, macOS, or WSL).") from exc
 ALLOWED = {"re", "math", "string", "collections"}
 FORBID = {"eval", "exec", "open", "__import__", "compile", "getattr", "setattr", "globals", "locals", "input", "vars", "breakpoint"}
 code, texts = open(sys.argv[1]).read(), json.load(open(sys.argv[2]))

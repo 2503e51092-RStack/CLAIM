@@ -89,13 +89,32 @@ def test_P6_decision_uses_unrounded_lcb():
     assert bool(d["claim"]) is False
 
 
-def test_ultrafeedback_dataset_pinning():
-    import inspect, os, re, sys
+def test_ultrafeedback_dataset_pinning(monkeypatch, tmp_path):
+    import os, re, sys
     sims_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sims")
     if sims_dir not in sys.path:
         sys.path.insert(0, sims_dir)
     import ultrafeedback_audit as U
+
     assert re.fullmatch(r"[0-9a-f]{40}", U.DATASET_REV)
     assert U.DATASET_FILE == "data/train-00000-of-00001.parquet"
-    src = inspect.getsource(U.run_audit)
-    assert "hf_hub_download(DATASET_ID, DATASET_FILE" in src and "revision=DATASET_REV" in src
+
+    calls = {}
+
+    def fake_download(repo_id, filename, **kw):
+        calls["repo_id"] = repo_id
+        calls["filename"] = filename
+        calls["repo_type"] = kw.get("repo_type")
+        calls["revision"] = kw.get("revision")
+        raise RuntimeError("stop_after_download_check")
+
+    monkeypatch.setattr(U, "hf_hub_download", fake_download)
+    with pytest.raises(RuntimeError, match="stop_after_download_check"):
+        U.run_audit(str(tmp_path))
+
+    assert calls == {
+        "repo_id": U.DATASET_ID,
+        "filename": U.DATASET_FILE,
+        "repo_type": "dataset",
+        "revision": U.DATASET_REV,
+    }
