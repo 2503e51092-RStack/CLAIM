@@ -65,9 +65,9 @@ Applying frozen `src/claim_core.py` (`v2.6.1`, `SEED = 20261214`) to two public 
 <!-- EXPERIMENTS_BOOK_START -->
 ## Daily Experiment Book (Compiled Notebooks)
 
-> **Published `7 / 18` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
+> **Published `8 / 18` chapters** • Adds **1 spread per day** (pull-only from pre-compiled local & Google Drive `.ipynb` outputs). Left frame: extracted method code. Right frame: compiled plot & explanation.
 
-**Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings) · [Ch. 02](#chapter-02--calibration-screen-leniency-vs-fwer--signal-power-m14-n250) · [Ch. 03](#chapter-03--nominal-alpha-sweep-error-control-vs-certification-recall-m14) · [Ch. 04](#chapter-04--sample-size-scaling-curve-n50600-across-gate-variants) · [Ch. 05](#chapter-05--analytical-sample-planner-required-pairs-n-vs-target-alpha) · [Ch. 06](#chapter-06--exact-certification-power-vs-clean-sample-size--effect-strength) · [Ch. 07](#chapter-07--real-hypobench-hypotheses-naivebh-flags-vs-claim-cross-domain-gate)
+**Chapters:** [Ch. 01](#chapter-01--screened-romano-wolf-vs-claim-gate-matched-power-sample-savings) · [Ch. 02](#chapter-02--calibration-screen-leniency-vs-fwer--signal-power-m14-n250) · [Ch. 03](#chapter-03--nominal-alpha-sweep-error-control-vs-certification-recall-m14) · [Ch. 04](#chapter-04--sample-size-scaling-curve-n50600-across-gate-variants) · [Ch. 05](#chapter-05--analytical-sample-planner-required-pairs-n-vs-target-alpha) · [Ch. 06](#chapter-06--exact-certification-power-vs-clean-sample-size--effect-strength) · [Ch. 07](#chapter-07--real-hypobench-hypotheses-naivebh-flags-vs-claim-cross-domain-gate) · [Ch. 08](#chapter-08--writingprompts-shortcut-autopsy-prompt-tic-flagging--p3-retention)
 
 ### Chapter 01 — Screened Romano-Wolf vs. CLAIM Gate: Matched-Power Sample Savings
 Published: `2026-12-15` · Source: `Optimized_Romano_Wolf_Screen_confirm.ipynb`
@@ -421,6 +421,57 @@ print("   Real summary:", {k: v for k, v in
 <img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/bleeding/aux_files/docs/experiments/ch07_real_hypobench_comparison.png" width="100%" alt="Chapter 07: Real HypoBench Hypotheses: Naive/BH Flags vs. CLAIM Cross-Domain Gate" />
 
 **Explanation:** Audits length-residualized test accuracy on real HypoBench hypotheses: items flagged under BH/Holm near the 0.55 boundary are rejected by CLAIM, while only hypotheses clearing composite-null LCB and OOD checks survive.
+
+</td>
+</tr>
+</table>
+
+### Chapter 08 — WritingPrompts Shortcut Autopsy: Prompt-Tic Flagging & P3 Retention
+Published: `2026-12-22` · Source: `claimv261-running-alh.ipynb`
+
+<table width="100%">
+<tr>
+<th width="48%" align="left">Left Page · Method (Code)</th>
+<th width="52%" align="left">Right Page · Compiled Plot &amp; Explanation</th>
+</tr>
+<tr>
+<td width="48%" valign="top">
+
+```python
+import re, shutil
+from pathlib import Path
+
+INPUT_ROOT = Path("/kaggle/input")
+PIPE_SRC =
+    next(INPUT_ROOT.rglob("core_bridge.py")).parent
+OUT = Path("/kaggle/working/pipeline_patched")
+OUT.mkdir(exist_ok=True)
+
+# fresh copy -> guaranteed clean original
+tgt = OUT / "run_synthetic_hypobench.py"
+shutil.copy2(PIPE_SRC / "run_synthetic_hypobench.py",
+    tgt)
+src = tgt.read_text(encoding="utf-8")
+
+report = []
+def rep(old, new, desc, expected=1):
+    global src
+    c = src.count(old)
+    report.append((desc, c, expected))
+    if c == expected:
+        src = src.replace(old, new)
+        return True
+    return False
+
+# ... (more in source notebook)
+```
+
+</td>
+<td width="52%" valign="top">
+
+<img src="https://raw.githubusercontent.com/2503e51092-RStack/CLAIM/bleeding/aux_files/docs/experiments/ch08_wp_shortcut_autopsy.png" width="100%" alt="Chapter 08: WritingPrompts Shortcut Autopsy: Prompt-Tic Flagging &amp; P3 Retention" />
+
+**Explanation:** Label-free shortcut audit on WritingPrompts (n=150 AI, n=150 human): prompt-tic filters flag 100.00% of AI items and 52.67% of human items, leaving 0.00% AI clean retention—automatically triggering CLAIM's mandatory P3 abstention gate (<20% floor).
 
 </td>
 </tr>
