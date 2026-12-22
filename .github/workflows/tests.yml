@@ -37,16 +37,4 @@ jobs:
       - run: |
           bash aux_files/reproduce.sh data
           bash aux_files/reproduce.sh layer2
-          python -c "
-          import os, pandas as pd, numpy as np
-          for m in ('layer2_muse', 'layer2_gemini', 'layer2_muse_notic'):
-              for f in sorted(os.listdir(f'expected/{m}')):
-                  A, B = pd.read_csv(f'expected/{m}/{f}'), pd.read_csv(f'work/{m}/{f}')
-                  assert A.shape == B.shape and list(A.columns) == list(B.columns), (m, f)
-                  for c in A.columns:
-                      if A[c].dtype.kind in 'fiu':
-                          assert np.allclose(A[c].to_numpy(float), B[c].to_numpy(float), rtol=1e-6, atol=1e-9, equal_nan=True), (m, f, c)
-                      else:
-                          assert (A[c].astype(str) == B[c].astype(str)).all(), (m, f, c)
-          print('layer2 expected/ parity OK')
-          "
+          python sims/check_outputs.py --work work --expected expected --subdir layer2_muse layer2_gemini layer2_muse_notic
