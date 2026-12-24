@@ -359,7 +359,7 @@ def test_t9_sign_valued_score_refused():
         with warnings.catch_warnings(record=True):
             warnings.simplefilter("always")
             san_diag = TextLengthSanitizerV270(("words_diff",)).fit(
-                df, feature_cols=("score",), allow_discrete=True
+                df, feature_cols=("score",), allow_discrete=True, allow_nonlinear=True
             )
         assert san_diag.params_["score"].discrete_score_warning is True
         assert san_diag.params_["score"].certifiable is False
