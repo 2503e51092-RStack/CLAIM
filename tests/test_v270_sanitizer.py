@@ -1,9 +1,9 @@
-"""Stage 3 tests (T1-T11) for the hardened v2.7.0 sanitizer module (`src/claim_v270.py`).
+"""Stage 3 tests (T1-T16) for the Option A hardened v2.7.0 sanitizer module (`src/claim_v270.py`).
 
 Frozen v2.6.2 (`src/claim_core.py`, `src/claim_fast.py`, `src/claim_cli.py`)
 remains completely untouched.
 
-Tests:
+Original Tests (T1-T11, preserved verbatim):
   - T1 real edge, no length effect: sanitized win share within 0.02 of raw.
   - T2 pure verbosity, one side longer: sanitized share within 0.02 of 0.50.
   - T3 real edge plus verbosity: within 0.02 of the no-verbosity value.
@@ -25,11 +25,18 @@ Tests:
        sign(wd) step sd 1) refused by default; under allow_nonlinear=True they
        are marked certifiable=False and default transform refuses.
 
-Assumptions (disclosed explicitly):
-  1. Linear length effect on continuous `score`.
-  2. Length (`words_diff`) is not a proxy for true quality.
-  3. Excluding raw ties from the slope fit assumes ties are independent of length.
-  4. `src/claim_cli.py` stays pinned to frozen v2.6.2 `claim_core.py`.
+Option A Red-Team Hardening Tests (T12-T16):
+  - T12 (discrete/ordinal/lattice guard): refuses Poisson count-diff (Skellam),
+        5-point Likert diff, 3-level {-1,0,+1}, and binary + 1 jittered point.
+  - T13 (heavy-tail / outlier scale guard): refuses 1% N(0,50^2) outlier
+        contamination (both linear and log1p) and severe tail heteroskedasticity
+        via resid_sd / mad_sd > MAX_TAIL_SCALE_RATIO (1.50).
+  - T14 (Code Bug 8): constant non-zero confounder (words_diff == 10.0) fails
+        closed in fit() and does not steal the intercept in diagnostic mode;
+        constant zero confounder in train fails closed if eval has non-zero values.
+  - T15 (Code Bug 9): transform() rejects boolean feature series with TypeError.
+  - T16 (ridge shrinkage bias): ridge_alpha > 0 fails closed in fit() unless
+        allow_ridge=True, and remains certifiable=False.
 """
 from __future__ import annotations
 
@@ -291,8 +298,6 @@ def test_t7_minimum_train_size_guard_and_finite_train_control():
     assert ps.certifiable is False
     assert ps.slope_se_vec[0] > 0.0
 
-    # At mu=10, sd=5, train=2000 satisfies max_slope_shift_z <= 0.05 and controls
-    # pure-verbosity false rejects (H0: p <= 0.55, one-sided alpha=0.05).
     reps = 200
     rej = 0
     for _ in range(reps):
@@ -371,14 +376,12 @@ def test_t10_high_leverage_mean_wd_30_and_eval_shift_refused():
     from claim_v270 import TextLengthSanitizerV270
 
     rng = np.random.default_rng(SEED + 10)
-    # 1. Train mean_wd=30, sd=5, n=1000 must be refused (false reject 0.100-0.225 in probe).
     w30 = _make_unequal_lengths(rng, 1000, loc=30.0)
     s30 = 0.5 * w30 + rng.normal(0.0, 1.0, size=1000)
     df30 = pd.DataFrame({"words_diff": w30, "score": s30})
     with pytest.raises(ValueError, match="leverage"):
         TextLengthSanitizerV270(("words_diff",)).fit(df30, feature_cols=("score",))
 
-    # 2. Balanced train (mu=0, n=1000) passes fit, but shifted eval (mu=30) must be refused.
     w0 = _make_unequal_lengths(rng, 1000, loc=0.0)
     s0 = 0.5 * w0 + rng.normal(0.0, 1.0, size=1000)
     san0 = TextLengthSanitizerV270(("words_diff",)).fit(
@@ -419,3 +422,127 @@ def test_t11_nonlinear_biased_cases_flagged_and_refused():
         assert p.certifiable is False, f"{label} stayed certifiable"
         with pytest.raises(ValueError, match="certifiable"):
             san_nl.transform(df)
+
+
+def test_t12_discrete_poisson_likert_3level_and_jitter_refused():
+    from claim_v270 import TextLengthSanitizerV270
+
+    rng = np.random.default_rng(SEED + 12)
+    # 1. Poisson count-diff (Skellam)
+    len_b = np.maximum(10.0, rng.normal(50.0, 15.0, 4000))
+    wd_p = rng.normal(15.0, 8.0, 4000)
+    len_a = np.maximum(10.0, len_b + wd_p)
+    df_pois = pd.DataFrame({
+        "words_diff": len_a - len_b,
+        "score": (rng.poisson(0.05 * len_a) - rng.poisson(0.05 * len_b)).astype(float),
+    })
+    with pytest.raises(ValueError, match="discrete|lattice|ordinal"):
+        TextLengthSanitizerV270(("words_diff",)).fit(df_pois, feature_cols=("score",))
+
+    # 2. 5-point Likert diff
+    wd_l = rng.normal(10.0, 5.0, 4000)
+    lb = rng.normal(50.0, 10.0, 4000)
+    sa = np.clip(np.round(3.0 + 0.08 * (lb + wd_l - 50.0) + rng.normal(0, 1.0, 4000)), 1, 5)
+    sb = np.clip(np.round(3.0 + 0.08 * (lb - 50.0) + rng.normal(0, 1.0, 4000)), 1, 5)
+    df_lik = pd.DataFrame({"words_diff": wd_l, "score": (sa - sb).astype(float)})
+    with pytest.raises(ValueError, match="discrete|ordinal"):
+        TextLengthSanitizerV270(("words_diff",)).fit(df_lik, feature_cols=("score",))
+
+    # 3. 3-level {-1, 0, +1} with drop_raw_ties=False
+    wd_3 = rng.normal(10.0, 5.0, 2000)
+    lat = 0.08 * wd_3 + rng.normal(0, 1.0, 2000)
+    sc_3 = np.where(lat > 0.4, 1.0, np.where(lat < -0.4, -1.0, 0.0))
+    with pytest.raises(ValueError, match="discrete|ordinal"):
+        TextLengthSanitizerV270(("words_diff",)).fit(
+            pd.DataFrame({"words_diff": wd_3, "score": sc_3}),
+            feature_cols=("score",),
+            drop_raw_ties=False,
+        )
+
+    # 4. Binary {-1, +1} + 1 jittered outlier point
+    sc_jit = np.sign(0.10 * wd_3 + rng.normal(0, 1.0, 2000))
+    sc_jit[0] = 1.0001
+    with pytest.raises(ValueError, match="discrete|ordinal"):
+        TextLengthSanitizerV270(("words_diff",)).fit(
+            pd.DataFrame({"words_diff": wd_3, "score": sc_jit}),
+            feature_cols=("score",),
+        )
+
+
+def test_t13_heavy_tail_outliers_and_tail_heteroskedasticity_refused():
+    from claim_v270 import TextLengthSanitizerV270
+
+    rng = np.random.default_rng(SEED + 13)
+    wd = rng.normal(10.0, 5.0, 2000)
+    eps = rng.normal(0.0, 1.0, 2000)
+    m = rng.random(2000) < 0.01
+    eps[m] = rng.normal(0.0, 50.0, int(m.sum()))
+    df_out = pd.DataFrame({"words_diff": wd, "score": 0.5 * wd + eps})
+    with pytest.raises(ValueError, match="heavy-tail|outlier"):
+        TextLengthSanitizerV270(("words_diff",)).fit(df_out, feature_cols=("score",))
+
+    sig = np.where(np.abs(wd - 10.0) > 7.5, 8.0, 1.0)
+    df_het = pd.DataFrame({"words_diff": wd, "score": 0.5 * wd + rng.normal(0.0, sig)})
+    with pytest.raises(ValueError, match="heavy-tail|outlier"):
+        TextLengthSanitizerV270(("words_diff",)).fit(df_het, feature_cols=("score",))
+
+
+def test_t14_constant_confounder_guard():
+    from claim_v270 import TextLengthSanitizerV270
+
+    rng = np.random.default_rng(SEED + 14)
+    sc = 0.4 + rng.normal(0.0, 1.0, 2000)
+    df_c10 = pd.DataFrame({"words_diff": np.full(2000, 10.0), "score": sc})
+
+    # Constant non-zero confounder is unidentifiable -> refused by default
+    with pytest.raises(ValueError, match="constant non-zero confounder|unidentifiable"):
+        TextLengthSanitizerV270(("words_diff",)).fit(df_c10, feature_cols=("score",))
+
+    # Diagnostic mode keeps slope=0.0 so the real edge is never erased
+    with warnings.catch_warnings(record=True):
+        warnings.simplefilter("always")
+        san_d = TextLengthSanitizerV270(("words_diff",)).fit(
+            df_c10, feature_cols=("score",), allow_small_train=True
+        )
+    assert san_d.params_["score"].slope_vec == [0.0]
+    assert san_d.params_["score"].certifiable is False
+    res_d = san_d.transform(df_c10, allow_uncertifiable=True)["score"].to_numpy()
+    assert abs(float(np.mean(res_d > 0.0)) - float(np.mean(sc > 0.0))) < 1e-12
+
+    # Constant zero confounder passes fit, but eval with non-zero confounder is refused
+    df_c0 = pd.DataFrame({"words_diff": np.zeros(2000), "score": sc})
+    san_0 = TextLengthSanitizerV270(("words_diff",)).fit(df_c0, feature_cols=("score",))
+    assert san_0.params_["score"].certifiable is True
+    with pytest.raises(ValueError, match="constant in train|unidentifiable"):
+        san_0.transform(df_c10)
+
+
+def test_t15_boolean_score_rejected_in_transform():
+    from claim_v270 import TextLengthSanitizerV270
+
+    rng = np.random.default_rng(SEED + 15)
+    tr = pd.DataFrame({"words_diff": rng.normal(0.0, 5.0, 2000), "score": rng.normal(0.0, 1.0, 2000)})
+    san = TextLengthSanitizerV270(("words_diff",)).fit(tr, feature_cols=("score",))
+    te_bool = pd.DataFrame({"words_diff": rng.normal(0.0, 5.0, 100), "score": rng.random(100) > 0.5})
+    with pytest.raises(TypeError, match="non-boolean numeric"):
+        san.transform(te_bool)
+
+
+def test_t16_ridge_alpha_positive_refused_for_certification():
+    from claim_v270 import TextLengthSanitizerV270
+
+    rng = np.random.default_rng(SEED + 16)
+    wd = rng.normal(10.0, 5.0, 2000)
+    df = pd.DataFrame({"words_diff": wd, "score": 0.5 * wd + rng.normal(0.0, 1.0, 2000)})
+    with pytest.raises(ValueError, match="ridge_alpha"):
+        TextLengthSanitizerV270(("words_diff",), ridge_alpha=1500.0).fit(df, feature_cols=("score",))
+
+    with warnings.catch_warnings(record=True):
+        warnings.simplefilter("always")
+        san_r = TextLengthSanitizerV270(("words_diff",), ridge_alpha=1500.0).fit(
+            df, feature_cols=("score",), allow_ridge=True
+        )
+    assert san_r.params_["score"].ridge_warning is True
+    assert san_r.params_["score"].certifiable is False
+    with pytest.raises(ValueError, match="certifiable"):
+        san_r.transform(df)
