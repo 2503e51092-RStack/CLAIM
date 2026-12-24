@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-CLAIM v2.7.0 Sanitizer Module (new module; frozen v2.6.2 `src/claim_core.py`
-and `src/claim_cli.py` remain untouched).
+CLAIM v2.7.0 Sanitizer Module (hardened; frozen v2.6.2 `src/claim_core.py`,
+`src/claim_fast.py`, and `src/claim_cli.py` remain untouched).
 
-Fixes two bugs discovered during v2 Part A / Stage 2 audits and addresses
-Stage 3 review items B1-B4:
+Implements uncentered slope-only linear residualization with fail-closed guards:
   1. Uncentered slope-only residualization (keeps intercept): fits
-     `score = intercept + slope @ confounder + eps` strictly on `train`
+     `score = intercept + confounder @ slope + eps` strictly on `train`
      (optionally L2-penalizing slopes only, never the intercept) and returns
      `score - confounder @ slope`, preserving the intercept even when one side
      is systematically longer (`E[words_diff] != 0`).
@@ -20,24 +19,30 @@ Stage 3 review items B1-B4:
        quantile caps cannot flip residual signs.
      - `binarize_pairwise_v270` marks every raw tie (`|raw| < tol` or
        non-finite) as `non_tie=False`.
-  3. Finite-train size guard & slope SE (B3): enforces `n_fit >= MIN_FIT_N`
-     (`1000`, where pure-verbosity false reject rate under `H0: p <= 0.55`,
-     `n_test=500`, `alpha=0.05` drops to `~0.5%` vs `15.2%` at `n_train=100`
-     and `8.2%` at `n_train=200`) unless `allow_small_train=True` is passed, and
-     stores `intercept_se` and `slope_se_vec`.
-  4. Nonlinear length diagnostic (B4): tests linear fit against augmenting with
-     standardized `c^2` and `sign(c) * log1p(|c|)` basis terms via an F-test.
-     Sets `linear_assumption_flagged=True` and warns when
-     `p <= NONLIN_ALPHA` (`0.01`) and `delta_r2 >= NONLIN_DELTA_R2` (`0.005`).
+  3. Discrete / sign-valued score guard (review #1): linear residualization
+     cannot debias binary/sign-valued scores (`<= 2` unique non-tie values).
+     `fit(...)` raises `ValueError` unless `allow_discrete=True`, in which case
+     `discrete_score_warning=True` and `certifiable=False`.
+  4. Finite-train & leverage-adjusted slope uncertainty guard (B3, review #2):
+     requires `n_fit >= MIN_FIT_N` (`1000`) AND
+     `(|mean(C)| @ slope_se_vec) / resid_sd <= MAX_SLOPE_SHIFT_Z` (`0.05`) on
+     both `train` (in `fit`) and `eval` (in `transform`). At `mean_wd=30, sd=5,
+     n_train=1000`, `bias_z=0.190` (false rejects `0.100-0.225`) and is refused.
+  5. Residual-SD-scaled nonlinearity guard (B4, review #3): tests `[1, C]` vs
+     `[1, C, c_std^2, sign(c)*log1p(|c|)]` via F-test and measures
+     `nonlin_rms_z = sqrt(mean((yhat_nl - yhat_lin)^2)) / resid_sd`. When
+     `p <= NONLIN_ALPHA` (`0.001`) and `nonlin_rms_z >= NONLIN_MIN_RMS_Z` (`0.05`),
+     flags `linear_assumption_flagged=True`, sets `certifiable=False`, and
+     raises `ValueError` unless `allow_nonlinear=True`.
+  6. Fail-closed `transform`: refuses any feature with `certifiable=False`
+     unless `allow_uncertifiable=True` is explicitly passed for diagnostics.
 
-Explicit Assumptions:
-  1. Linear length effect on `score` (linear residualization does NOT protect
-     against nonlinear length effects; do not treat flagged features as
-     length-free).
+Explicit Assumptions & Scope:
+  1. Linear length effect on continuous `score` (linear residualization does
+     not fix nonlinear length bias; flagged features are refused).
   2. Length (`words_diff`) is not a proxy for true quality.
-  3. Excluding raw ties from the slope fit (`drop_raw_ties=True`) assumes raw
-     ties are independent of length; if ties depend on length, that exclusion
-     requires separate justification.
+  3. Excluding raw ties from the slope fit assumes ties are independent of length.
+  4. `src/claim_cli.py` remains untouched on frozen v2.6.2 `claim_core.py`.
 """
 from __future__ import annotations
 
@@ -53,11 +58,13 @@ __version__ = "2.7.0"
 
 TIE_TOL = 1e-12
 MIN_FIT_N = 1000
+MAX_SLOPE_SHIFT_Z = 0.05
+MIN_UNIQUE_CONTINUOUS = 3
 RIDGE_ALPHA = 0.0
 WINSOR_Q_LOW = 0.01
 WINSOR_Q_HIGH = 0.99
-NONLIN_ALPHA = 0.01
-NONLIN_DELTA_R2 = 0.005
+NONLIN_ALPHA = 0.001
+NONLIN_MIN_RMS_Z = 0.05
 
 
 @dataclass
@@ -66,6 +73,8 @@ class SanitizerV270Params:
     slope_vec: List[float]
     intercept_se: float
     slope_se_vec: List[float]
+    resid_sd: float
+    slope_leverage_bias_z: float
     median_impute: float
     res_low_cap: float
     res_high_cap: float
@@ -73,18 +82,20 @@ class SanitizerV270Params:
     n_finite: int
     n_ties_dropped: int
     n_fit: int
+    n_unique_fit: int
+    discrete_score_warning: bool
     small_train_warning: bool
+    leverage_warning: bool
     nonlin_f_stat: float
     nonlin_p_value: float
     nonlin_delta_r2: float
+    nonlin_rms_z: float
     linear_assumption_flagged: bool
+    certifiable: bool
 
 
 class TextLengthSanitizerV270:
-    """Train-fitted intercept + length-slope sanitizer returning `score - slope @ wd`.
-
-    See module docstring for explicit linearity, proxy, and tie-exclusion assumptions.
-    """
+    """Train-fitted intercept + length-slope sanitizer returning `score - C @ slope`."""
 
     def __init__(
         self,
@@ -94,8 +105,9 @@ class TextLengthSanitizerV270:
         q_high: float = WINSOR_Q_HIGH,
         tie_tol: float = TIE_TOL,
         min_fit_n: int = MIN_FIT_N,
+        max_slope_shift_z: float = MAX_SLOPE_SHIFT_Z,
         nonlin_alpha: float = NONLIN_ALPHA,
-        nonlin_delta_r2: float = NONLIN_DELTA_R2,
+        nonlin_min_rms_z: float = NONLIN_MIN_RMS_Z,
     ):
         if isinstance(confounder_cols, (str, bytes)):
             raise TypeError("confounder_cols must be a sequence of column names, not a string.")
@@ -111,6 +123,8 @@ class TextLengthSanitizerV270:
             raise ValueError("`tie_tol` must be >= 0.")
         if min_fit_n < 4:
             raise ValueError("`min_fit_n` must be >= 4.")
+        if max_slope_shift_z <= 0.0:
+            raise ValueError("`max_slope_shift_z` must be > 0.")
 
         self.confounder_cols = list(confounder_cols)
         self.ridge_alpha = float(ridge_alpha)
@@ -118,8 +132,9 @@ class TextLengthSanitizerV270:
         self.q_high = float(q_high)
         self.tie_tol = float(tie_tol)
         self.min_fit_n = int(min_fit_n)
+        self.max_slope_shift_z = float(max_slope_shift_z)
         self.nonlin_alpha = float(nonlin_alpha)
-        self.nonlin_delta_r2 = float(nonlin_delta_r2)
+        self.nonlin_min_rms_z = float(nonlin_min_rms_z)
 
         self.confounder_medians_: Dict[str, float] = {}
         self.feature_cols_: List[str] = []
@@ -135,6 +150,14 @@ class TextLengthSanitizerV270:
         vals = np.asarray(arr, dtype=float)
         return np.where(np.isfinite(vals), vals, fallback)
 
+    @staticmethod
+    def _leverage_bias_z(C_mat: np.ndarray, slope_se_vec: Sequence[float], resid_sd: float) -> float:
+        if len(C_mat) == 0 or resid_sd <= 1e-18:
+            return 0.0
+        mean_abs = np.abs(np.mean(C_mat, axis=0))
+        se = np.asarray(slope_se_vec, dtype=float)
+        return float((mean_abs @ se) / resid_sd)
+
     def _raw_confounder_matrix(self, X: pd.DataFrame) -> np.ndarray:
         cols = []
         for c_col in self.confounder_cols:
@@ -145,12 +168,14 @@ class TextLengthSanitizerV270:
             cols.append(self._impute(X[c_col].to_numpy(), self.confounder_medians_[c_col]))
         return np.column_stack(cols)
 
-    def _nonlinearity_test(self, C_fit: np.ndarray, y_fit: np.ndarray, rss_lin: float) -> Tuple[float, float, float]:
-        """F-test comparing `[1, C]` vs `[1, C, c_std^2, sign(c)*log1p(|c|)]`."""
+    def _nonlinearity_test(
+        self, C_fit: np.ndarray, y_fit: np.ndarray, yhat_lin: np.ndarray, rss_lin: float, resid_sd: float
+    ) -> Tuple[float, float, float, float]:
+        """F-test & residual-SD-scaled RMS shift vs `[1, C, c_std^2, sign(c)*log1p(|c|)]`."""
         n_fit = len(y_fit)
         tss = float(np.sum((y_fit - float(np.mean(y_fit))) ** 2))
-        if tss <= 1e-18:
-            return 0.0, 1.0, 0.0
+        if tss <= 1e-18 or resid_sd <= 1e-18:
+            return 0.0, 1.0, 0.0, 0.0
 
         extra_cols = []
         for j in range(C_fit.shape[1]):
@@ -162,7 +187,7 @@ class TextLengthSanitizerV270:
             extra_cols.append(cs ** 2)
             extra_cols.append(np.sign(cj) * np.log1p(np.abs(cj)))
         if not extra_cols:
-            return 0.0, 1.0, 0.0
+            return 0.0, 1.0, 0.0, 0.0
 
         X_nl = np.column_stack([np.ones(n_fit), C_fit] + extra_cols)
         p_lin = 1 + C_fit.shape[1]
@@ -170,16 +195,18 @@ class TextLengthSanitizerV270:
         df1 = p_nl - p_lin
         df2 = n_fit - p_nl
         if df1 <= 0 or df2 <= 0:
-            return 0.0, 1.0, 0.0
+            return 0.0, 1.0, 0.0, 0.0
 
         beta_nl, *_ = np.linalg.lstsq(X_nl, y_fit, rcond=None)
-        res_nl = y_fit - X_nl @ beta_nl
+        yhat_nl = X_nl @ beta_nl
+        res_nl = y_fit - yhat_nl
         rss_nl = float(res_nl @ res_nl)
         gain = max(0.0, rss_lin - rss_nl)
         delta_r2 = gain / tss
         f_stat = (gain / df1) / max(rss_nl / df2, 1e-18)
         p_val = float(f_dist.sf(f_stat, df1, df2))
-        return float(f_stat), p_val, float(delta_r2)
+        rms_z = float(np.sqrt(np.mean((yhat_nl - yhat_lin) ** 2)) / max(resid_sd, 1e-18))
+        return float(f_stat), p_val, float(delta_r2), rms_z
 
     def fit(
         self,
@@ -187,6 +214,8 @@ class TextLengthSanitizerV270:
         feature_cols: Optional[Sequence[str]] = None,
         drop_raw_ties: bool = True,
         allow_small_train: bool = False,
+        allow_discrete: bool = False,
+        allow_nonlinear: bool = False,
     ) -> "TextLengthSanitizerV270":
         if len(X_train) == 0:
             raise ValueError("X_train cannot be empty.")
@@ -263,27 +292,43 @@ class TextLengthSanitizerV270:
                     f"Feature '{col}' has insufficient non-tie rows (n_fit={n_fit}) for {p_dim} parameters."
                 )
 
-            small_warn = n_fit < self.min_fit_n
-            if small_warn and not allow_small_train:
+            y_fit = raw_vals[fit_mask]
+            C_fit = C_all[fit_mask]
+
+            # Guard #1: discrete / sign-valued scores cannot be linearly debiased.
+            n_unique_fit = int(len(np.unique(np.round(y_fit, 9))))
+            discrete_warn = n_unique_fit < MIN_UNIQUE_CONTINUOUS
+            if discrete_warn and not allow_discrete:
                 raise ValueError(
-                    f"Feature '{col}' has n_fit={n_fit} < min_fit_n={self.min_fit_n}. "
-                    "Small training splits leave residual slope error that inflates false rejects "
-                    "(e.g. 15.2% at n_train=100, 8.2% at n_train=200 vs 0.5% at n_train=1000 under "
-                    "pure verbosity, H0: p<=0.55, test=500). Supply >= min_fit_n non-tie train rows "
-                    "or pass allow_small_train=True for diagnostic fits only."
+                    f"Feature '{col}' is discrete/sign-valued ({n_unique_fit} unique non-tie value(s)). "
+                    "Linear residualization cannot debias binary or sign-valued scores. "
+                    "Provide continuous scores or pass allow_discrete=True for diagnostic inspection only."
                 )
-            if small_warn:
+            if discrete_warn:
                 warnings.warn(
-                    f"Feature '{col}' fitted on small train split (n_fit={n_fit} < {self.min_fit_n}); "
-                    "slope estimation error is not propagated into the downstream binomial gate.",
+                    f"Feature '{col}' is discrete/sign-valued ({n_unique_fit} unique value(s)); "
+                    "marked non-certifiable.",
                     UserWarning,
                     stacklevel=2,
                 )
 
-            y_fit = raw_vals[fit_mask]
-            C_fit = C_all[fit_mask]
-            X_design = np.column_stack([np.ones(n_fit), C_fit])
+            # Guard #2a: minimum training sample count.
+            small_warn = n_fit < self.min_fit_n
+            if small_warn and not allow_small_train:
+                raise ValueError(
+                    f"Feature '{col}' has n_fit={n_fit} < min_fit_n={self.min_fit_n}. "
+                    "Small training splits leave residual slope error that inflates false rejects. "
+                    "Supply >= min_fit_n non-tie train rows or pass allow_small_train=True for diagnostics."
+                )
+            if small_warn:
+                warnings.warn(
+                    f"Feature '{col}' fitted on small train split (n_fit={n_fit} < {self.min_fit_n}); "
+                    "marked non-certifiable.",
+                    UserWarning,
+                    stacklevel=2,
+                )
 
+            X_design = np.column_stack([np.ones(n_fit), C_fit])
             if self.ridge_alpha > 0.0:
                 gram = X_design.T @ X_design
                 pen = np.diag([0.0] + [self.ridge_alpha] * C_fit.shape[1])  # never penalize intercept
@@ -299,33 +344,67 @@ class TextLengthSanitizerV270:
 
             intercept = float(coef[0])
             slopes = coef[1:].astype(float)
-            resid_lin = y_fit - (X_design @ coef)
+            yhat_lin = X_design @ coef
+            resid_lin = y_fit - yhat_lin
             rss_lin = float(resid_lin @ resid_lin)
             s2 = rss_lin / max(n_fit - p_dim, 1)
+            resid_sd = float(np.sqrt(max(s2, 0.0)))
             se_all = np.sqrt(np.maximum(np.diag(cov_scale) * s2, 0.0))
+            slope_se = [float(s) for s in se_all[1:]]
 
-            # Residual `score - C @ slope` (keeps intercept!) for train quantile caps.
+            # Guard #2b: leverage-adjusted slope uncertainty bound on train.
+            bias_z = self._leverage_bias_z(C_fit, slope_se, resid_sd)
+            lev_warn = bias_z > self.max_slope_shift_z
+            if lev_warn and not allow_small_train:
+                raise ValueError(
+                    f"Feature '{col}' fails the leverage-adjusted slope uncertainty guard "
+                    f"(slope_leverage_bias_z={bias_z:.4f} > max_slope_shift_z={self.max_slope_shift_z:.4f}; "
+                    f"n_fit={n_fit}). Slope estimation error can push null win share past 0.55 under "
+                    "unequal lengths (e.g. mean_wd=30, n_train=1000). Collect more training data or pass "
+                    "allow_small_train=True for diagnostics only."
+                )
+            if lev_warn:
+                warnings.warn(
+                    f"Feature '{col}' exceeds leverage bound ({bias_z:.4f} > {self.max_slope_shift_z:.4f}); "
+                    "marked non-certifiable.",
+                    UserWarning,
+                    stacklevel=2,
+                )
+
             kept_res = y_fit - (C_fit @ slopes)
             res_lo = float(np.quantile(kept_res, self.q_low))
             res_hi = float(np.quantile(kept_res, self.q_high))
             med_val = float(np.median(y_fit))
 
-            f_stat, p_nonlin, delta_r2 = self._nonlinearity_test(C_fit, y_fit, rss_lin)
-            nl_flag = bool((p_nonlin <= self.nonlin_alpha) and (delta_r2 >= self.nonlin_delta_r2))
+            # Guard #3: residual-SD-scaled nonlinearity F-test.
+            f_stat, p_nonlin, delta_r2, rms_z = self._nonlinearity_test(
+                C_fit, y_fit, yhat_lin, rss_lin, resid_sd
+            )
+            nl_flag = bool((p_nonlin <= self.nonlin_alpha) and (rms_z >= self.nonlin_min_rms_z))
+            if nl_flag and not allow_nonlinear:
+                raise ValueError(
+                    f"Feature '{col}' shows a significant nonlinear length effect "
+                    f"(rms_z={rms_z:.4f} >= {self.nonlin_min_rms_z:.4f}, delta_R2={delta_r2:.4f}, "
+                    f"F={f_stat:.2f}, p={p_nonlin:.2e}). Linear residualization does not remove "
+                    "nonlinear length bias; pass allow_nonlinear=True for diagnostic inspection only."
+                )
             if nl_flag:
                 warnings.warn(
                     f"Feature '{col}' shows a significant nonlinear length effect "
-                    f"(delta_R2={delta_r2:.4f}, F={f_stat:.2f}, p={p_nonlin:.2e}); "
-                    "linear residualization does not remove nonlinear length bias.",
+                    f"(rms_z={rms_z:.4f}, delta_R2={delta_r2:.4f}, F={f_stat:.2f}, p={p_nonlin:.2e}); "
+                    "marked non-certifiable.",
                     UserWarning,
                     stacklevel=2,
                 )
 
+            certifiable = not (discrete_warn or small_warn or lev_warn or nl_flag)
             self.params_[col] = SanitizerV270Params(
                 intercept=intercept,
                 slope_vec=[float(b) for b in slopes],
                 intercept_se=float(se_all[0]),
-                slope_se_vec=[float(s) for s in se_all[1:]],
+                slope_se_vec=slope_se,
+                resid_sd=resid_sd,
+                slope_leverage_bias_z=bias_z,
                 median_impute=med_val,
                 res_low_cap=res_lo,
                 res_high_cap=res_hi,
@@ -333,11 +412,16 @@ class TextLengthSanitizerV270:
                 n_finite=n_finite,
                 n_ties_dropped=n_ties_dropped,
                 n_fit=n_fit,
+                n_unique_fit=n_unique_fit,
+                discrete_score_warning=discrete_warn,
                 small_train_warning=small_warn,
+                leverage_warning=lev_warn,
                 nonlin_f_stat=f_stat,
                 nonlin_p_value=p_nonlin,
                 nonlin_delta_r2=delta_r2,
+                nonlin_rms_z=rms_z,
                 linear_assumption_flagged=nl_flag,
+                certifiable=certifiable,
             )
 
         self.fitted_ = True
@@ -348,13 +432,13 @@ class TextLengthSanitizerV270:
         X: pd.DataFrame,
         clip: bool = False,
         preserve_raw_ties: bool = True,
+        allow_uncertifiable: bool = False,
     ) -> pd.DataFrame:
         """Return `score - confounder @ slope` (keeping the intercept).
 
-        Defaults:
-          - `clip=False` so train quantile caps cannot flip residual signs.
-          - `preserve_raw_ties=True` so raw ties (`|raw| < tie_tol`) and
-            non-finite raw entries stay `NaN`.
+        Fails closed if a feature failed any v2.7.0 fit guard (`certifiable=False`)
+        or if the evaluation split exceeds the leverage-adjusted slope uncertainty
+        bound, unless `allow_uncertifiable=True` is explicitly passed for diagnostics.
         """
         if not self.fitted_:
             raise RuntimeError("Sanitizer must be fitted before calling transform().")
@@ -369,9 +453,34 @@ class TextLengthSanitizerV270:
         for col, p in self.params_.items():
             if col not in X.columns:
                 raise KeyError(f"Feature column '{col}' missing from input DataFrame.")
+            if not p.certifiable and not allow_uncertifiable:
+                reasons = []
+                if p.discrete_score_warning:
+                    reasons.append("discrete")
+                if p.small_train_warning:
+                    reasons.append("small_train")
+                if p.leverage_warning:
+                    reasons.append("train_leverage")
+                if p.linear_assumption_flagged:
+                    reasons.append("nonlinear")
+                raise ValueError(
+                    f"Feature '{col}' is not certifiable ({', '.join(reasons)}). "
+                    "Pass allow_uncertifiable=True for diagnostic inspection only."
+                )
+
             raw_vals = np.asarray(X[col].to_numpy(), dtype=float)
-            slopes = np.asarray(p.slope_vec, dtype=float)
             raw_tie_or_nan = (~np.isfinite(raw_vals)) | (np.abs(raw_vals) < self.tie_tol)
+            eval_C = C_raw[~raw_tie_or_nan] if (preserve_raw_ties and (~raw_tie_or_nan).any()) else C_raw
+            eval_bias_z = self._leverage_bias_z(eval_C, p.slope_se_vec, p.resid_sd)
+            if eval_bias_z > self.max_slope_shift_z and not allow_uncertifiable:
+                raise ValueError(
+                    f"Feature '{col}' eval split fails the leverage-adjusted slope uncertainty guard "
+                    f"(eval_bias_z={eval_bias_z:.4f} > max_slope_shift_z={self.max_slope_shift_z:.4f}). "
+                    "Evaluation length shift amplifies training slope error; collect more training data "
+                    "or pass allow_uncertifiable=True for diagnostics only."
+                )
+
+            slopes = np.asarray(p.slope_vec, dtype=float)
             vals = self._impute(raw_vals, p.median_impute)
             residual = vals - (C_raw @ slopes)
             if clip:
