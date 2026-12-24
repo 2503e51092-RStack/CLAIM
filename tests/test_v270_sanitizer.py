@@ -1,26 +1,35 @@
-"""Stage 3 pre-implementation tests (T1-T8) for the new v2.7.0 sanitizer module.
+"""Stage 3 tests (T1-T11) for the hardened v2.7.0 sanitizer module (`src/claim_v270.py`).
 
-Targets `src/claim_v270.py` (`TextLengthSanitizerV270`, `binarize_pairwise_v270`)
-directly so frozen v2.6.2 (`src/claim_core.py`, `src/claim_fast.py`, and
-`src/claim_cli.py`) stays untouched:
+Frozen v2.6.2 (`src/claim_core.py`, `src/claim_fast.py`, `src/claim_cli.py`)
+remains completely untouched.
+
+Tests:
   - T1 real edge, no length effect: sanitized win share within 0.02 of raw.
   - T2 pure verbosity, one side longer: sanitized share within 0.02 of 0.50.
   - T3 real edge plus verbosity: within 0.02 of the no-verbosity value.
-  - T4 pairwise raw ties: every tie stays missing (both NaN residual and keep=False).
-  - T5 score always opposite to the label: audit rejects (v2.6.2 CLI unchanged
-       AND v2.7.0 sanitizer + v2.6.2 evaluate_hypotheses gate).
+  - T4 pairwise raw ties: every tie stays missing (NaN residual and keep=False).
+  - T5 score always opposite to the label: audit rejects (frozen v2.6.2 CLI
+       unchanged AND v2.7.0 sanitizer diagnostic + evaluate_hypotheses gate).
   - T6 (B2) pairwise raw ties excluded from slope fit (50% length-independent ties,
-       pure verbosity): sanitized share within 0.02 of 0.50 (keeping ties gives ~0.941).
+       pure verbosity): sanitized share within 0.02 of 0.50.
   - T7 (B3) finite-train guard: fit rejects n_fit < 1000 by default (unless
        allow_small_train=True), records slope_se, and holds pure-verbosity false
-       rejects <= 0.03 at train=1000, test=500.
+       rejects <= 0.03 in the leverage-permitted regime (mu=10, sd=5, train=2000, test=500).
   - T8 (B4) nonlinear length diagnostic: flags f(wd) = sign(wd)*log1p(|wd|)
-       (delta_r2 >> 0.005, p < 0.01) and does not flag linear 0.5*wd.
+       (p < 0.01, rms_z >= 0.05) and does not flag linear 0.5*wd.
+  - T9 (review #1) sign-valued (-1/+1) scores refused by default (certifiable=False
+       with allow_discrete=True; transform refuses unless allow_uncertifiable=True).
+  - T10 (review #2) high-leverage finite train (mean_wd=30, sd=5, train=1000) and
+       eval-shift leverage (fit mu=0 -> transform mu=30) refused by default.
+  - T11 (review #3) biased curved effects (log sd 1/3/5, tanh(wd/3) sd 1/3,
+       sign(wd) step sd 1) refused by default; under allow_nonlinear=True they
+       are marked certifiable=False and default transform refuses.
 
 Assumptions (disclosed explicitly):
-  1. Linear length effect on `score` (T8 flags departures from linearity).
+  1. Linear length effect on continuous `score`.
   2. Length (`words_diff`) is not a proxy for true quality.
-  3. Excluding raw ties from the slope fit (T6) assumes ties are independent of length.
+  3. Excluding raw ties from the slope fit assumes ties are independent of length.
+  4. `src/claim_cli.py` stays pinned to frozen v2.6.2 `claim_core.py`.
 """
 from __future__ import annotations
 
@@ -41,9 +50,9 @@ TOL = 0.02
 TIE_TOL = 1e-12
 
 
-def _make_unequal_lengths(rng: np.random.Generator, n: int) -> np.ndarray:
+def _make_unequal_lengths(rng: np.random.Generator, n: int, loc: float = 10.0) -> np.ndarray:
     """One side (A) systematically longer than the other (B)."""
-    return rng.normal(loc=10.0, scale=5.0, size=n)
+    return rng.normal(loc=loc, scale=5.0, size=n)
 
 
 def test_t1_real_edge_no_length_effect():
@@ -60,6 +69,7 @@ def test_t1_real_edge_no_length_effect():
     test_df = pd.DataFrame({"words_diff": wd_te, "score": sc_te})
 
     san = TextLengthSanitizerV270(("words_diff",)).fit(train_df, feature_cols=("score",))
+    assert san.params_["score"].certifiable is True
     res = san.transform(test_df, clip=False)["score"].to_numpy(dtype=float)
 
     raw_win_share = float(np.mean(sc_te > 0.0))
@@ -88,6 +98,7 @@ def test_t2_pure_verbosity_one_side_longer():
     test_df = pd.DataFrame({"words_diff": wd_te, "score": sc_te})
 
     san = TextLengthSanitizerV270(("words_diff",)).fit(train_df, feature_cols=("score",))
+    assert san.params_["score"].certifiable is True
     res = san.transform(test_df, clip=False)["score"].to_numpy(dtype=float)
 
     wins, keep = binarize_pairwise_v270(sc_te, res, first_is_a, tol=TIE_TOL)
@@ -120,6 +131,7 @@ def test_t3_real_edge_plus_verbosity():
     test_df = pd.DataFrame({"words_diff": wd_te, "score": sc_te})
 
     san = TextLengthSanitizerV270(("words_diff",)).fit(train_df, feature_cols=("score",))
+    assert san.params_["score"].certifiable is True
     res = san.transform(test_df, clip=False)["score"].to_numpy(dtype=float)
 
     wins, keep = binarize_pairwise_v270(sc_te, res, first_is_a, tol=TIE_TOL)
@@ -156,9 +168,7 @@ def test_t4_pairwise_raw_ties_stay_missing():
     assert np.isnan(res[tie_mask]).all(), "T4 failed: raw ties were not kept NaN in transform output"
     wins, keep = binarize_pairwise_v270(sc_te, res, first_is_a, tol=TIE_TOL)
     leaked = int(keep[tie_mask].sum())
-    assert leaked == 0, (
-        f"T4 failed: {leaked}/{int(tie_mask.sum())} raw tie(s) leaked into non_tie"
-    )
+    assert leaked == 0, f"T4 failed: {leaked}/{int(tie_mask.sum())} raw tie(s) leaked into non_tie"
     assert int(keep[~tie_mask].sum()) > 0
     assert wins.shape == (N_PER_SPLIT,)
 
@@ -186,7 +196,7 @@ def test_t5_score_opposite_to_label_audit_rejects(tmp_path, capsys):
     cal_df[cols].to_csv(cal_p, index=False)
     tst_df[cols].to_csv(tst_p, index=False)
 
-    # 1. Frozen CLI label comparison stays unchanged and rejects.
+    # 1. Frozen v2.6.2 CLI label comparison stays unchanged and rejects.
     rc = claim_cli.main([
         "audit",
         "--train-csv", str(tr_p),
@@ -203,10 +213,12 @@ def test_t5_score_opposite_to_label_audit_rejects(tmp_path, capsys):
     assert out["acc_cal_clean"] == pytest.approx(0.0)
     assert out["acc_test_clean"] == pytest.approx(0.0)
 
-    # 2. v2.7.0 sanitizer + frozen v2.6.2 evaluate_hypotheses also rejects.
-    san = TextLengthSanitizerV270(("words_diff",)).fit(tr_df, feature_cols=("score",))
-    cal_res = san.transform(cal_df, clip=False)["score"].to_numpy(dtype=float)
-    tst_res = san.transform(tst_df, clip=False)["score"].to_numpy(dtype=float)
+    # 2. v2.7.0 diagnostic path (score is binary {-1,+1}) + v2.6.2 gate also rejects.
+    san = TextLengthSanitizerV270(("words_diff",)).fit(
+        tr_df, feature_cols=("score",), allow_discrete=True
+    )
+    cal_res = san.transform(cal_df, clip=False, allow_uncertifiable=True)["score"].to_numpy(dtype=float)
+    tst_res = san.transform(tst_df, clip=False, allow_uncertifiable=True)["score"].to_numpy(dtype=float)
     cw, ck = binarize_pairwise_v270(cal_df["score"].to_numpy(), cal_res, (cal_df["winner"] == "A").to_numpy())
     tw, tk = binarize_pairwise_v270(tst_df["score"].to_numpy(), tst_res, (tst_df["winner"] == "A").to_numpy())
     ledger = C.ValidationLedger()
@@ -247,6 +259,7 @@ def test_t6_pairwise_ties_excluded_from_slope_fit():
     p = san.params_["score"]
     assert p.n_ties_dropped == int(tie_tr.sum())
     assert p.n_fit == N_PER_SPLIT - int(tie_tr.sum())
+    assert p.certifiable is True
 
     res = san.transform(test_df, clip=False, preserve_raw_ties=True)["score"].to_numpy(dtype=float)
     wins, keep = binarize_pairwise_v270(sc_te, res, first_is_a, tol=TIE_TOL)
@@ -262,29 +275,30 @@ def test_t7_minimum_train_size_guard_and_finite_train_control():
 
     assert MIN_FIT_N == 1000
     rng = np.random.default_rng(SEED + 7)
+    w_sm = _make_unequal_lengths(rng, 200)
     small_tr = pd.DataFrame({
-        "words_diff": _make_unequal_lengths(rng, 200),
-        "score": 0.5 * rng.normal(10.0, 5.0, 200),
+        "words_diff": w_sm,
+        "score": 0.5 * w_sm + rng.normal(0.0, 1.0, 200),
     })
     with pytest.raises(ValueError, match="n_fit"):
         TextLengthSanitizerV270(("words_diff",)).fit(small_tr, feature_cols=("score",))
 
-    # Explicit opt-in records slope_se and small_train_warning.
     san_small = TextLengthSanitizerV270(("words_diff",)).fit(
         small_tr, feature_cols=("score",), allow_small_train=True
     )
     ps = san_small.params_["score"]
     assert ps.small_train_warning is True
+    assert ps.certifiable is False
     assert ps.slope_se_vec[0] > 0.0
 
-    # At train=1000, test=500 pure verbosity (H0: p <= 0.55, one-sided alpha=0.05),
-    # rejection rate stays low (well below train=100's 15.2% and train=200's 8.2%).
+    # At mu=10, sd=5, train=2000 satisfies max_slope_shift_z <= 0.05 and controls
+    # pure-verbosity false rejects (H0: p <= 0.55, one-sided alpha=0.05).
     reps = 200
     rej = 0
     for _ in range(reps):
-        w1 = _make_unequal_lengths(rng, 1000)
-        w2 = _make_unequal_lengths(rng, 500)
-        s1 = 0.5 * w1 + rng.normal(0.0, 1.0, 1000)
+        w1 = _make_unequal_lengths(rng, 2000, loc=10.0)
+        w2 = _make_unequal_lengths(rng, 500, loc=10.0)
+        s1 = 0.5 * w1 + rng.normal(0.0, 1.0, 2000)
         s2 = 0.5 * w2 + rng.normal(0.0, 1.0, 500)
         san = TextLengthSanitizerV270(("words_diff",)).fit(
             pd.DataFrame({"words_diff": w1, "score": s1}), feature_cols=("score",)
@@ -310,17 +324,98 @@ def test_t8_nonlinear_length_diagnostic():
     )
     pl = san_lin.params_["score"]
     assert pl.linear_assumption_flagged is False
-    assert pl.nonlin_delta_r2 < 0.005
+    assert pl.certifiable is True
+    assert pl.nonlin_rms_z < 0.05
 
     wd_nl = _make_unequal_lengths(rng, N_PER_SPLIT)
     sc_nl = np.sign(wd_nl) * np.log1p(np.abs(wd_nl)) + rng.normal(0.0, 1.0, size=N_PER_SPLIT)
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         san_nl = TextLengthSanitizerV270(("words_diff",)).fit(
-            pd.DataFrame({"words_diff": wd_nl, "score": sc_nl}), feature_cols=("score",)
+            pd.DataFrame({"words_diff": wd_nl, "score": sc_nl}),
+            feature_cols=("score",),
+            allow_nonlinear=True,
         )
     pn = san_nl.params_["score"]
     assert pn.linear_assumption_flagged is True
-    assert pn.nonlin_delta_r2 >= 0.005
+    assert pn.certifiable is False
+    assert pn.nonlin_rms_z >= 0.05
     assert pn.nonlin_p_value < 0.01
     assert any("nonlinear" in str(w.message).lower() for w in caught)
+
+
+def test_t9_sign_valued_score_refused():
+    from claim_v270 import TextLengthSanitizerV270
+
+    for beta in (0.05, 0.1, 0.2):
+        rng = np.random.default_rng(SEED + 9 + int(beta * 100))
+        wd = _make_unequal_lengths(rng, N_PER_SPLIT, loc=10.0)
+        sc = np.sign(beta * wd + rng.normal(0.0, 1.0, size=N_PER_SPLIT))
+        df = pd.DataFrame({"words_diff": wd, "score": sc})
+
+        with pytest.raises(ValueError, match="discrete|binary|sign"):
+            TextLengthSanitizerV270(("words_diff",)).fit(df, feature_cols=("score",))
+
+        with warnings.catch_warnings(record=True):
+            warnings.simplefilter("always")
+            san_diag = TextLengthSanitizerV270(("words_diff",)).fit(
+                df, feature_cols=("score",), allow_discrete=True
+            )
+        assert san_diag.params_["score"].discrete_score_warning is True
+        assert san_diag.params_["score"].certifiable is False
+        with pytest.raises(ValueError, match="certifiable"):
+            san_diag.transform(df)
+
+
+def test_t10_high_leverage_mean_wd_30_and_eval_shift_refused():
+    from claim_v270 import TextLengthSanitizerV270
+
+    rng = np.random.default_rng(SEED + 10)
+    # 1. Train mean_wd=30, sd=5, n=1000 must be refused (false reject 0.100-0.225 in probe).
+    w30 = _make_unequal_lengths(rng, 1000, loc=30.0)
+    s30 = 0.5 * w30 + rng.normal(0.0, 1.0, size=1000)
+    df30 = pd.DataFrame({"words_diff": w30, "score": s30})
+    with pytest.raises(ValueError, match="leverage"):
+        TextLengthSanitizerV270(("words_diff",)).fit(df30, feature_cols=("score",))
+
+    # 2. Balanced train (mu=0, n=1000) passes fit, but shifted eval (mu=30) must be refused.
+    w0 = _make_unequal_lengths(rng, 1000, loc=0.0)
+    s0 = 0.5 * w0 + rng.normal(0.0, 1.0, size=1000)
+    san0 = TextLengthSanitizerV270(("words_diff",)).fit(
+        pd.DataFrame({"words_diff": w0, "score": s0}), feature_cols=("score",)
+    )
+    assert san0.params_["score"].certifiable is True
+    with pytest.raises(ValueError, match="leverage"):
+        san0.transform(df30)
+
+
+def test_t11_nonlinear_biased_cases_flagged_and_refused():
+    from claim_v270 import TextLengthSanitizerV270
+
+    cases = [
+        ("log_sd1", lambda w: np.sign(w) * np.log1p(np.abs(w)), 1.0),
+        ("log_sd3", lambda w: np.sign(w) * np.log1p(np.abs(w)), 3.0),
+        ("log_sd5", lambda w: np.sign(w) * np.log1p(np.abs(w)), 5.0),
+        ("tanh_sd1", lambda w: np.tanh(w / 3.0), 1.0),
+        ("tanh_sd3", lambda w: np.tanh(w / 3.0), 3.0),
+        ("step_sd1", np.sign, 1.0),
+    ]
+    for idx, (label, fn, noise) in enumerate(cases):
+        rng = np.random.default_rng(SEED + 100 + idx)
+        wd = _make_unequal_lengths(rng, N_PER_SPLIT, loc=10.0)
+        sc = fn(wd) + noise * rng.normal(0.0, 1.0, size=N_PER_SPLIT)
+        df = pd.DataFrame({"words_diff": wd, "score": sc})
+
+        with pytest.raises(ValueError, match="nonlinear"):
+            TextLengthSanitizerV270(("words_diff",)).fit(df, feature_cols=("score",))
+
+        with warnings.catch_warnings(record=True):
+            warnings.simplefilter("always")
+            san_nl = TextLengthSanitizerV270(("words_diff",)).fit(
+                df, feature_cols=("score",), allow_nonlinear=True
+            )
+        p = san_nl.params_["score"]
+        assert p.linear_assumption_flagged is True, f"{label} was not flagged"
+        assert p.certifiable is False, f"{label} stayed certifiable"
+        with pytest.raises(ValueError, match="certifiable"):
+            san_nl.transform(df)
