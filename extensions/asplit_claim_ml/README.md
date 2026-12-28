@@ -1,10 +1,10 @@
-# ASPLIT + CLAIM + RCLAIM — ML Hypothesis Gate (`v0.2.0`)
+# ASPLIT + CLAIM + RCLAIM — ML Hypothesis Gate (`v0.2.1`)
 
 A statistically pure, zero-shadowing hypothesis-testing repository for tabular, temporal, and grouped ML evaluation (`text_guardrails=False`). Runs cleanly in **Google Colab**, **Kaggle Notebooks** (including offline mode), or locally.
 
 > **Scope Notice:** This repository audits **pre-split** ML prediction CSVs (`cal`, `test`, optional `ood`). Full ASPLIT data-carve/buffer materialization is separate. The bundled `data/sample_ml_predictions.csv` is a **SYNTHETIC DEMO FIXTURE** built to exercise all 4 gate branches and is not an empirical ML benchmark.
 
-## Pipeline Order (`v0.2.0` Pre-Lock Pruning)
+## Pipeline Order (`v0.2.1` Pre-Lock Pruning)
 
 1. **Outcome-Blind Pre-Lock Power Gate (`asplit_gate.py`)**
    - Never accesses `y_true` on `cal`, `test`, or `ood`.
@@ -24,7 +24,7 @@ A statistically pure, zero-shadowing hypothesis-testing repository for tabular, 
 ## Quickstart (Colab / Kaggle)
 
 ```python
-!unzip -q -o asplit-claim-mvp-v0.2.0.zip
-!PYTHONPATH=asplit-claim-mvp-v0.2.0/src python -m unittest discover -s asplit-claim-mvp-v0.2.0/tests -v
-!python asplit-claim-mvp-v0.2.0/scripts/run_audit_suite.py
+!unzip -q -o asplit-claim-rclaim-mvp-v0.2.1.zip
+!PYTHONPATH=asplit-claim-rclaim-mvp/src python -m unittest discover -s asplit-claim-rclaim-mvp/tests -v
+!python asplit-claim-rclaim-mvp/scripts/run_audit_suite.py
 ```

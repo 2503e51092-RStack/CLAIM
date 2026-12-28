@@ -110,9 +110,15 @@ class SplitLedger:
                 if prev_role != role and len(id_set.intersection(prev_set)) > 0:
                     raise ValueError(f"LEDGER_VIOLATION: Role rotation detected ({prev_role} -> {role}).")
 
+        used = set().union(*self._seen_ids.values())
+        reused = (c_set | t_set | o_set) & used
+        if reused:
+            raise ValueError(f"LEDGER_VIOLATION: {len(reused)} row IDs were already evaluated.")
+
         self._committed_hashes.add(split_combo_hash)
         self._seen_ids["cal"] = self._seen_ids.get("cal", set()).union(c_set)
         self._seen_ids["test"] = self._seen_ids.get("test", set()).union(t_set)
+        self._seen_ids["ood"] = self._seen_ids.get("ood", set()).union(o_set)
         self._save()
         return receipt
 
@@ -141,12 +147,22 @@ def run_ml_claim_audit(
     """
     cal_df, test_df, ood_df = splits["cal"], splits["test"], splits.get("ood")
 
+    # Validate before planning and locking, so a bad file does not use up the single shot.
+    needed = [id_col, y_col, baseline_col, *hypotheses.values()]
+    needed += [entity_col] if entity_col else []
+    for name, frame in (("cal", cal_df), ("test", test_df), ("ood", ood_df)):
+        if frame is not None and len(frame) > 0:
+            holes = [c for c in needed if frame[c].isna().any()]
+            if holes:
+                raise ValueError(f"{name} split has missing values in {holes}")
+
     # M5: Estimate cluster ICC if entity_col is present; never silently default to 0 on multi-row entities
     icc_estimated = 0.0
     if entity_col and entity_col in cal_df.columns and len(cal_df) > 0:
         if cal_df[entity_col].nunique() < len(cal_df):
             # Outcome-blind proxy ICC on baseline predictions
-            icc_estimated = round(MP.estimate_cluster_icc(cal_df[baseline_col].values, cal_df[entity_col].values), 4)
+            icc_estimated = round(MP.estimate_cluster_icc(cal_df[baseline_col].values if pd.api.types.is_numeric_dtype(cal_df[baseline_col])
+                else pd.factorize(cal_df[baseline_col], sort=True)[0], cal_df[entity_col].values), 4)
     icc_used = icc_estimated if icc is None else float(icc)
     icc_override_warning = bool(icc is not None and icc_estimated > 0.05 and float(icc) < icc_estimated - 0.05)
 

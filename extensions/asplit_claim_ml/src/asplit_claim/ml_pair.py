@@ -16,6 +16,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional, Sequence, Set, Tuple
 import numpy as np
+import pandas as pd
 
 
 @dataclass(frozen=True)
@@ -176,6 +177,10 @@ def extract_discordant_wins(
     if not (0.0 <= icc <= 1.0):
         raise ValueError("icc must be in [0.0, 1.0].")
 
+    for name, col in (("y_true", y), ("pred_model", a), ("pred_baseline", b), ("entity_ids", entity_ids)):
+        if col is not None and pd.isna(np.asarray(col)).any():
+            raise ValueError(f"{name} has missing values; every row needs a value.")
+
     if task == "classification":
         err_a = (a != y).astype(float)
         err_b = (b != y).astype(float)
@@ -234,6 +239,9 @@ def check_split_independence(
     Note: Even when structurally separated, shared latent regime shocks can correlate splits (B3);
     default safe mode remains strict_v262 (alpha/m).
     """
+    if not cal_entities or not test_entities:
+        return False, "no_entity_ids_to_prove_disjointness"
+
     overlap = len(cal_entities.intersection(test_entities))
     if overlap > 0:
         return False, f"entity_overlap={overlap}"

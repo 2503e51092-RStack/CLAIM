@@ -1,6 +1,6 @@
-"""ASPLIT + CLAIM + RCLAIM (v0.2.0): Statistically Pure ML Hypothesis Gate (text_guardrails=False)."""
+"""ASPLIT + CLAIM + RCLAIM (v0.2.1): Statistically Pure ML Hypothesis Gate (text_guardrails=False)."""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 from .ml_pair import (
     PairSummary,
