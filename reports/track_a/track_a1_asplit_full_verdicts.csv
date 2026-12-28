@@ -1,0 +1,105 @@
+hypothesis,route,m_submitted,m_eff,alpha_split,n_raw_cal,k_cal,n_eff_cal,cal_lcb,n_raw_test,k_test,n_eff_test,test_lcb,test_win_rate,non_tie_rate_cal,d_eff_cal,k_ood,n_eff_ood,ood_win_rate,ood_lcb,in_domain_certified,in_domain_unpruned_m,cross_domain_certified,verdict
+vicuna-13b_vs_alpaca-13b,PRUNED_UNDERPOWERED,104,22,0.002273,47,,30,,47,,36,,,0.6383,1.0,,11,,,False,False,False,"PRUNED_PRE_LOCK (cal=30, test=36)"
+vicuna-13b_vs_chatglm-6b,PRUNED_UNDERPOWERED,104,22,0.002273,38,,24,,39,,28,,,0.6316,1.0,,19,,,False,False,False,"PRUNED_PRE_LOCK (cal=24, test=28)"
+qwen-14b-chat_vs_chatglm3-6b,PRUNED_UNDERPOWERED,104,22,0.002273,43,,22,,44,,29,,,0.5116,1.0,,22,,,False,False,False,"PRUNED_PRE_LOCK (cal=22, test=29)"
+yi-34b-chat_vs_chatglm3-6b,PRUNED_UNDERPOWERED,104,22,0.002273,38,,22,,38,,26,,,0.5789,1.0,,14,,,False,False,False,"PRUNED_PRE_LOCK (cal=22, test=26)"
+claude-1_vs_claude-2.0,PRUNED_UNDERPOWERED,104,22,0.002273,63,,30,,64,,36,,,0.4762,1.0,,47,,,False,False,False,"PRUNED_PRE_LOCK (cal=30, test=36)"
+claude-1_vs_claude-2.1,FEASIBLE_ID_OOD,104,22,0.002273,241,71.0,130,0.4186,242,80.0,143,0.4377,0.5594,0.5394,1.0,,158,,,False,False,False,REJECTED_CAL
+claude-1_vs_gpt-3.5-turbo-0613,FEASIBLE_ID_OOD,104,22,0.002273,96,31.0,70,0.2778,96,39.0,73,0.3645,0.5342,0.7292,1.0,,65,,,False,False,False,REJECTED_CAL
+gpt-4-0314_vs_claude-1,PRUNED_UNDERPOWERED,104,22,0.002273,69,,41,,70,,47,,,0.5942,1.0,,43,,,False,False,False,"PRUNED_PRE_LOCK (cal=41, test=47)"
+gpt-4-0613_vs_claude-1,PRUNED_UNDERPOWERED,104,22,0.002273,61,,32,,62,,47,,,0.5246,1.0,,55,,,False,False,False,"PRUNED_PRE_LOCK (cal=32, test=47)"
+gpt-4-1106-preview_vs_claude-1,PRUNED_UNDERPOWERED,104,22,0.002273,44,,33,,45,,33,,,0.75,1.0,,14,,,False,False,False,"PRUNED_PRE_LOCK (cal=33, test=33)"
+claude-1_vs_vicuna-13b,PRUNED_UNDERPOWERED,104,22,0.002273,37,,26,,38,,26,,,0.7027,1.0,,21,,,False,False,False,"PRUNED_PRE_LOCK (cal=26, test=26)"
+claude-2.0_vs_claude-instant-1,PRUNED_UNDERPOWERED,104,22,0.002273,42,,20,,43,,28,,,0.4762,1.0,,27,,,False,False,False,"PRUNED_PRE_LOCK (cal=20, test=28)"
+gpt-3.5-turbo-0613_vs_claude-2.0,PRUNED_UNDERPOWERED,104,22,0.002273,39,,23,,40,,25,,,0.5897,1.0,,31,,,False,False,False,"PRUNED_PRE_LOCK (cal=23, test=25)"
+gpt-4-0613_vs_claude-2.0,PRUNED_UNDERPOWERED,104,22,0.002273,74,,42,,74,,54,,,0.5676,1.0,,77,,,False,False,False,"PRUNED_PRE_LOCK (cal=42, test=54)"
+gpt-4-1106-preview_vs_claude-2.0,PRUNED_UNDERPOWERED,104,22,0.002273,75,,48,,76,,60,,,0.64,1.0,,44,,,False,False,False,"PRUNED_PRE_LOCK (cal=48, test=60)"
+claude-2.1_vs_claude-instant-1,PRUNED_UNDERPOWERED,104,22,0.002273,79,,31,,80,,49,,,0.3924,1.0,,64,,,False,False,False,"PRUNED_PRE_LOCK (cal=31, test=49)"
+gemini-pro_vs_claude-2.1,PRUNED_UNDERPOWERED,104,22,0.002273,45,,30,,45,,29,,,0.6667,1.0,,20,,,False,False,False,"PRUNED_PRE_LOCK (cal=30, test=29)"
+claude-2.1_vs_gpt-3.5-turbo-0613,PRUNED_UNDERPOWERED,104,22,0.002273,36,,26,,37,,28,,,0.7222,1.0,,28,,,False,False,False,"PRUNED_PRE_LOCK (cal=26, test=28)"
+gpt-4-0125-preview_vs_claude-2.1,PRUNED_UNDERPOWERED,104,22,0.002273,33,,21,,33,,24,,,0.6364,1.0,,39,,,False,False,False,"PRUNED_PRE_LOCK (cal=21, test=24)"
+gpt-4-0314_vs_claude-2.1,FEASIBLE_ID_OOD,104,22,0.002273,148,62.0,97,0.4906,148,64.0,106,0.4616,0.6038,0.6554,1.0,,88,,,False,False,False,REJECTED_CAL
+gpt-4-0613_vs_claude-2.1,FEASIBLE_ID_OOD,104,22,0.002273,239,104.0,172,0.4939,240,108.0,179,0.4948,0.6034,0.7197,1.0,,178,,,False,False,False,REJECTED_CAL
+gpt-4-1106-preview_vs_claude-2.1,FEASIBLE_ID_OOD,104,22,0.002273,347,190.0,256,0.6578,347,201.0,270,0.6626,0.7444,0.7378,1.0,200.0,257,0.7782,0.6969,True,True,True,CONFIRMED_CROSS_DOMAIN
+claude-2.1_vs_mistral-medium,PRUNED_UNDERPOWERED,104,22,0.002273,39,,27,,40,,26,,,0.6923,1.0,,27,,,False,False,False,"PRUNED_PRE_LOCK (cal=27, test=26)"
+claude-2.1_vs_mixtral-8x7b-instruct-v0.1,PRUNED_UNDERPOWERED,104,22,0.002273,66,,36,,67,,57,,,0.5455,1.0,,50,,,False,False,False,"PRUNED_PRE_LOCK (cal=36, test=57)"
+gpt-3.5-turbo-0613_vs_claude-instant-1,PRUNED_UNDERPOWERED,104,22,0.002273,76,,41,,76,,58,,,0.5395,1.0,,66,,,False,False,False,"PRUNED_PRE_LOCK (cal=41, test=58)"
+claude-instant-1_vs_gpt-3.5-turbo-1106,FEASIBLE_ID_OOD,104,22,0.002273,133,48.0,88,0.3903,134,71.0,98,0.5808,0.7245,0.6617,1.0,,80,,,False,False,False,REJECTED_CAL
+llama-2-70b-chat_vs_claude-instant-1,PRUNED_UNDERPOWERED,104,22,0.002273,50,,33,,50,,36,,,0.66,1.0,,39,,,False,False,False,"PRUNED_PRE_LOCK (cal=33, test=36)"
+tulu-2-dpo-70b_vs_claude-instant-1,PRUNED_UNDERPOWERED,104,22,0.002273,48,,26,,49,,36,,,0.5417,1.0,,34,,,False,False,False,"PRUNED_PRE_LOCK (cal=26, test=36)"
+vicuna-33b_vs_claude-instant-1,PRUNED_UNDERPOWERED,104,22,0.002273,70,,41,,71,,54,,,0.5857,1.0,,61,,,False,False,False,"PRUNED_PRE_LOCK (cal=41, test=54)"
+claude-instant-1_vs_vicuna-7b,PRUNED_UNDERPOWERED,104,22,0.002273,48,,27,,48,,36,,,0.5625,1.0,,31,,,False,False,False,"PRUNED_PRE_LOCK (cal=27, test=36)"
+claude-instant-1_vs_wizardlm-70b,PRUNED_UNDERPOWERED,104,22,0.002273,50,,31,,51,,32,,,0.62,1.0,,25,,,False,False,False,"PRUNED_PRE_LOCK (cal=31, test=32)"
+claude-instant-1_vs_yi-34b-chat,PRUNED_UNDERPOWERED,104,22,0.002273,43,,27,,43,,30,,,0.6279,1.0,,35,,,False,False,False,"PRUNED_PRE_LOCK (cal=27, test=30)"
+gpt-3.5-turbo-0613_vs_gemini-pro,PRUNED_UNDERPOWERED,104,22,0.002273,57,,31,,57,,38,,,0.5439,1.0,,32,,,False,False,False,"PRUNED_PRE_LOCK (cal=31, test=38)"
+gpt-4-0314_vs_gemini-pro,PRUNED_UNDERPOWERED,104,22,0.002273,37,,24,,38,,26,,,0.6486,1.0,,25,,,False,False,False,"PRUNED_PRE_LOCK (cal=24, test=26)"
+gpt-4-1106-preview_vs_gemini-pro,PRUNED_UNDERPOWERED,104,22,0.002273,80,,48,,80,,57,,,0.6,1.0,,49,,,False,False,False,"PRUNED_PRE_LOCK (cal=48, test=57)"
+mixtral-8x7b-instruct-v0.1_vs_gemini-pro,PRUNED_UNDERPOWERED,104,22,0.002273,44,,25,,45,,37,,,0.5682,1.0,,23,,,False,False,False,"PRUNED_PRE_LOCK (cal=25, test=37)"
+gpt-3.5-turbo-0613_vs_gemini-pro-dev-api,PRUNED_UNDERPOWERED,104,22,0.002273,66,,39,,66,,49,,,0.5909,1.0,,52,,,False,False,False,"PRUNED_PRE_LOCK (cal=39, test=49)"
+gpt-4-0613_vs_gemini-pro-dev-api,PRUNED_UNDERPOWERED,104,22,0.002273,76,,46,,76,,49,,,0.6053,1.0,,54,,,False,False,False,"PRUNED_PRE_LOCK (cal=46, test=49)"
+gpt-4-1106-preview_vs_gemini-pro-dev-api,FEASIBLE_ID_OOD,104,22,0.002273,76,40.0,53,0.5564,76,37.0,58,0.4438,0.6379,0.6974,1.0,,60,,,False,False,False,REJECTED_TEST
+mistral-medium_vs_gemini-pro-dev-api,PRUNED_UNDERPOWERED,104,22,0.002273,35,,19,,35,,21,,,0.5429,1.0,,22,,,False,False,False,"PRUNED_PRE_LOCK (cal=19, test=21)"
+gpt-3.5-turbo-0613_vs_gpt-3.5-turbo-1106,PRUNED_UNDERPOWERED,104,22,0.002273,79,,35,,79,,45,,,0.443,1.0,,44,,,False,False,False,"PRUNED_PRE_LOCK (cal=35, test=45)"
+gpt-4-0314_vs_gpt-3.5-turbo-0613,PRUNED_UNDERPOWERED,104,22,0.002273,74,,37,,74,,46,,,0.5,1.0,,49,,,False,False,False,"PRUNED_PRE_LOCK (cal=37, test=46)"
+gpt-4-0613_vs_gpt-3.5-turbo-0613,FEASIBLE_ID_OOD,104,22,0.002273,106,30.0,52,0.3734,106,37.0,73,0.3389,0.5068,0.4906,1.0,,78,,,False,False,False,REJECTED_CAL
+gpt-4-1106-preview_vs_gpt-3.5-turbo-0613,FEASIBLE_ID_OOD,104,22,0.002273,227,136.0,160,0.7546,228,132.0,168,0.684,0.7857,0.7048,1.0,132.0,160,0.825,0.7256,True,True,True,CONFIRMED_CROSS_DOMAIN
+gpt-3.5-turbo-0613_vs_llama-2-70b-chat,PRUNED_UNDERPOWERED,104,22,0.002273,55,,35,,55,,35,,,0.6364,1.0,,36,,,False,False,False,"PRUNED_PRE_LOCK (cal=35, test=35)"
+mistral-medium_vs_gpt-3.5-turbo-0613,FEASIBLE_ID_OOD,104,22,0.002273,123,41.0,65,0.4478,123,49.0,83,0.4293,0.5904,0.5285,1.0,,70,,,False,False,False,REJECTED_CAL
+mixtral-8x7b-instruct-v0.1_vs_gpt-3.5-turbo-0613,FEASIBLE_ID_OOD,104,22,0.002273,99,29.0,52,0.3554,99,34.0,63,0.3568,0.5397,0.5253,1.0,,57,,,False,False,False,REJECTED_CAL
+gpt-3.5-turbo-0613_vs_openchat-3.5,PRUNED_UNDERPOWERED,104,22,0.002273,61,,28,,61,,41,,,0.459,1.0,,44,,,False,False,False,"PRUNED_PRE_LOCK (cal=28, test=41)"
+gpt-3.5-turbo-0613_vs_palm-2,PRUNED_UNDERPOWERED,104,22,0.002273,40,,28,,40,,29,,,0.7,1.0,,30,,,False,False,False,"PRUNED_PRE_LOCK (cal=28, test=29)"
+pplx-70b-online_vs_gpt-3.5-turbo-0613,PRUNED_UNDERPOWERED,104,22,0.002273,55,,36,,56,,47,,,0.6545,1.0,,32,,,False,False,False,"PRUNED_PRE_LOCK (cal=36, test=47)"
+gpt-3.5-turbo-0613_vs_pplx-7b-online,PRUNED_UNDERPOWERED,104,22,0.002273,39,,22,,39,,32,,,0.5641,1.0,,27,,,False,False,False,"PRUNED_PRE_LOCK (cal=22, test=32)"
+gpt-3.5-turbo-0613_vs_solar-10.7b-instruct-v1.0,PRUNED_UNDERPOWERED,104,22,0.002273,39,,18,,40,,30,,,0.4615,1.0,,27,,,False,False,False,"PRUNED_PRE_LOCK (cal=18, test=30)"
+starling-lm-7b-alpha_vs_gpt-3.5-turbo-0613,PRUNED_UNDERPOWERED,104,22,0.002273,45,,24,,46,,31,,,0.5333,1.0,,24,,,False,False,False,"PRUNED_PRE_LOCK (cal=24, test=31)"
+gpt-3.5-turbo-0613_vs_tulu-2-dpo-70b,PRUNED_UNDERPOWERED,104,22,0.002273,40,,21,,40,,28,,,0.525,1.0,,32,,,False,False,False,"PRUNED_PRE_LOCK (cal=21, test=28)"
+vicuna-33b_vs_gpt-3.5-turbo-0613,FEASIBLE_ID_OOD,104,22,0.002273,139,41.0,80,0.3516,139,55.0,92,0.4449,0.5978,0.5755,1.0,,75,,,False,False,False,REJECTED_CAL
+wizardlm-70b_vs_gpt-3.5-turbo-0613,PRUNED_UNDERPOWERED,104,22,0.002273,53,,29,,54,,36,,,0.5472,1.0,,44,,,False,False,False,"PRUNED_PRE_LOCK (cal=29, test=36)"
+yi-34b-chat_vs_gpt-3.5-turbo-0613,PRUNED_UNDERPOWERED,104,22,0.002273,45,,24,,46,,30,,,0.5333,1.0,,32,,,False,False,False,"PRUNED_PRE_LOCK (cal=24, test=30)"
+gpt-3.5-turbo-0613_vs_zephyr-7b-beta,PRUNED_UNDERPOWERED,104,22,0.002273,61,,39,,62,,40,,,0.6393,1.0,,39,,,False,False,False,"PRUNED_PRE_LOCK (cal=39, test=40)"
+gpt-4-0613_vs_gpt-3.5-turbo-1106,PRUNED_UNDERPOWERED,104,22,0.002273,35,,19,,35,,24,,,0.5429,1.0,,25,,,False,False,False,"PRUNED_PRE_LOCK (cal=19, test=24)"
+gpt-4-1106-preview_vs_gpt-3.5-turbo-1106,FEASIBLE_ID_OOD,104,22,0.002273,181,115.0,133,0.7613,181,120.0,137,0.7767,0.8759,0.7348,1.0,104.0,124,0.8387,0.726,True,True,True,CONFIRMED_CROSS_DOMAIN
+mistral-medium_vs_gpt-3.5-turbo-1106,FEASIBLE_ID_OOD,104,22,0.002273,105,45.0,62,0.5415,105,47.0,67,0.5233,0.7015,0.5905,1.0,,70,,,False,False,False,REJECTED_CAL
+mixtral-8x7b-instruct-v0.1_vs_gpt-3.5-turbo-1106,PRUNED_UNDERPOWERED,104,22,0.002273,91,,45,,92,,75,,,0.4945,1.0,,52,,,False,False,False,"PRUNED_PRE_LOCK (cal=45, test=75)"
+pplx-70b-online_vs_gpt-3.5-turbo-1106,PRUNED_UNDERPOWERED,104,22,0.002273,48,,23,,49,,42,,,0.4792,1.0,,50,,,False,False,False,"PRUNED_PRE_LOCK (cal=23, test=42)"
+gpt-3.5-turbo-1106_vs_pplx-7b-online,PRUNED_UNDERPOWERED,104,22,0.002273,43,,31,,43,,28,,,0.7209,1.0,,36,,,False,False,False,"PRUNED_PRE_LOCK (cal=31, test=28)"
+gpt-4-0125-preview_vs_gpt-4-0613,PRUNED_UNDERPOWERED,104,22,0.002273,40,,17,,40,,23,,,0.425,1.0,,31,,,False,False,False,"PRUNED_PRE_LOCK (cal=17, test=23)"
+gpt-4-1106-preview_vs_gpt-4-0125-preview,PRUNED_UNDERPOWERED,104,22,0.002273,36,,15,,36,,18,,,0.4167,1.0,,24,,,False,False,False,"PRUNED_PRE_LOCK (cal=15, test=18)"
+gpt-4-0125-preview_vs_mistral-medium,PRUNED_UNDERPOWERED,104,22,0.002273,43,,29,,43,,31,,,0.6744,1.0,,39,,,False,False,False,"PRUNED_PRE_LOCK (cal=29, test=31)"
+gpt-4-0314_vs_gpt-4-0613,FEASIBLE_ID_OOD,104,22,0.002273,172,43.0,78,0.3862,173,53.0,101,0.3807,0.5248,0.4535,1.0,,105,,,False,False,False,REJECTED_CAL
+gpt-4-1106-preview_vs_gpt-4-0314,FEASIBLE_ID_OOD,104,22,0.002273,103,41.0,58,0.5146,103,49.0,62,0.6129,0.7903,0.5631,1.0,,73,,,False,False,False,REJECTED_CAL
+gpt-4-1106-preview_vs_gpt-4-0613,FEASIBLE_ID_OOD,104,22,0.002273,304,138.0,198,0.597,305,157.0,216,0.6332,0.7269,0.6513,1.0,128.0,219,0.5845,0.4865,True,True,False,"IN_DOMAIN_ONLY (OOD_FAIL: lcb=0.486, shift=0.112)"
+mistral-medium_vs_gpt-4-0613,PRUNED_UNDERPOWERED,104,22,0.002273,56,,33,,56,,36,,,0.5893,1.0,,39,,,False,False,False,"PRUNED_PRE_LOCK (cal=33, test=36)"
+vicuna-33b_vs_gpt-4-0613,PRUNED_UNDERPOWERED,104,22,0.002273,50,,36,,50,,26,,,0.72,1.0,,31,,,False,False,False,"PRUNED_PRE_LOCK (cal=36, test=26)"
+gpt-4-0613_vs_zephyr-7b-beta,PRUNED_UNDERPOWERED,104,22,0.002273,35,,22,,35,,29,,,0.6286,1.0,,32,,,False,False,False,"PRUNED_PRE_LOCK (cal=22, test=29)"
+gpt-4-1106-preview_vs_mistral-medium,FEASIBLE_ID_OOD,104,22,0.002273,154,66.0,91,0.5757,154,71.0,104,0.541,0.6827,0.5909,1.0,,82,,,False,False,False,REJECTED_TEST
+gpt-4-1106-preview_vs_mixtral-8x7b-instruct-v0.1,FEASIBLE_ID_OOD,104,22,0.002273,121,47.0,68,0.5138,121,70.0,84,0.6909,0.8333,0.562,1.0,,68,,,False,False,False,REJECTED_CAL
+gpt-4-1106-preview_vs_openchat-3.5,PRUNED_UNDERPOWERED,104,22,0.002273,34,,24,,35,,29,,,0.7059,1.0,,32,,,False,False,False,"PRUNED_PRE_LOCK (cal=24, test=29)"
+gpt-4-1106-preview_vs_vicuna-33b,PRUNED_UNDERPOWERED,104,22,0.002273,32,,21,,33,,24,,,0.6562,1.0,,30,,,False,False,False,"PRUNED_PRE_LOCK (cal=21, test=24)"
+koala-13b_vs_oasst-pythia-12b,PRUNED_UNDERPOWERED,104,22,0.002273,44,,30,,45,,28,,,0.6818,1.0,,18,,,False,False,False,"PRUNED_PRE_LOCK (cal=30, test=28)"
+vicuna-13b_vs_koala-13b,PRUNED_UNDERPOWERED,104,22,0.002273,80,,37,,81,,53,,,0.4625,1.0,,30,,,False,False,False,"PRUNED_PRE_LOCK (cal=37, test=53)"
+llama-2-70b-chat_vs_llama-2-13b-chat,PRUNED_UNDERPOWERED,104,22,0.002273,39,,20,,40,,19,,,0.5128,1.0,,30,,,False,False,False,"PRUNED_PRE_LOCK (cal=20, test=19)"
+llama-2-7b-chat_vs_llama-2-13b-chat,PRUNED_UNDERPOWERED,104,22,0.002273,39,,12,,40,,29,,,0.3077,1.0,,18,,,False,False,False,"PRUNED_PRE_LOCK (cal=12, test=29)"
+llama-2-13b-chat_vs_mistral-7b-instruct,PRUNED_UNDERPOWERED,104,22,0.002273,55,,36,,55,,36,,,0.6545,1.0,,53,,,False,False,False,"PRUNED_PRE_LOCK (cal=36, test=36)"
+llama-2-13b-chat_vs_palm-2,PRUNED_UNDERPOWERED,104,22,0.002273,43,,28,,44,,34,,,0.6512,1.0,,33,,,False,False,False,"PRUNED_PRE_LOCK (cal=28, test=34)"
+vicuna-13b_vs_llama-2-13b-chat,IN_DOMAIN_ONLY,104,22,0.002273,109,27.0,60,0.2716,110,34.0,73,0.3015,0.4658,0.5505,1.0,,45,,,False,False,False,REJECTED_CAL
+llama-2-13b-chat_vs_zephyr-7b-beta,PRUNED_UNDERPOWERED,104,22,0.002273,77,,42,,78,,54,,,0.5455,1.0,,38,,,False,False,False,"PRUNED_PRE_LOCK (cal=42, test=54)"
+llama-2-70b-chat_vs_mixtral-8x7b-instruct-v0.1,IN_DOMAIN_ONLY,104,22,0.002273,86,25.0,50,0.2992,87,24.0,59,0.2334,0.4068,0.5814,1.0,,44,,,False,False,False,REJECTED_CAL
+openchat-3.5_vs_llama-2-70b-chat,PRUNED_UNDERPOWERED,104,22,0.002273,54,,24,,55,,41,,,0.4444,1.0,,33,,,False,False,False,"PRUNED_PRE_LOCK (cal=24, test=41)"
+pplx-70b-online_vs_llama-2-70b-chat,PRUNED_UNDERPOWERED,104,22,0.002273,48,,32,,49,,40,,,0.6667,1.0,,33,,,False,False,False,"PRUNED_PRE_LOCK (cal=32, test=40)"
+llama-2-70b-chat_vs_pplx-7b-online,PRUNED_UNDERPOWERED,104,22,0.002273,45,,32,,45,,34,,,0.7111,1.0,,31,,,False,False,False,"PRUNED_PRE_LOCK (cal=32, test=34)"
+llama-2-70b-chat_vs_vicuna-13b,PRUNED_UNDERPOWERED,104,22,0.002273,63,,38,,64,,42,,,0.6032,1.0,,35,,,False,False,False,"PRUNED_PRE_LOCK (cal=38, test=42)"
+llama-2-70b-chat_vs_vicuna-33b,FEASIBLE_ID_OOD,104,22,0.002273,147,39.0,79,0.3331,148,55.0,103,0.391,0.534,0.5374,1.0,,75,,,False,False,False,REJECTED_CAL
+llama-2-7b-chat_vs_mistral-7b-instruct,PRUNED_UNDERPOWERED,104,22,0.002273,60,,33,,61,,41,,,0.55,1.0,,33,,,False,False,False,"PRUNED_PRE_LOCK (cal=33, test=41)"
+zephyr-7b-beta_vs_llama-2-7b-chat,PRUNED_UNDERPOWERED,104,22,0.002273,72,,39,,72,,43,,,0.5417,1.0,,20,,,False,False,False,"PRUNED_PRE_LOCK (cal=39, test=43)"
+zephyr-7b-beta_vs_mistral-7b-instruct,PRUNED_UNDERPOWERED,104,22,0.002273,69,,34,,69,,54,,,0.4928,1.0,,44,,,False,False,False,"PRUNED_PRE_LOCK (cal=34, test=54)"
+mixtral-8x7b-instruct-v0.1_vs_mistral-medium,PRUNED_UNDERPOWERED,104,22,0.002273,104,,48,,104,,70,,,0.4615,1.0,,76,,,False,False,False,"PRUNED_PRE_LOCK (cal=48, test=70)"
+mixtral-8x7b-instruct-v0.1_vs_solar-10.7b-instruct-v1.0,PRUNED_UNDERPOWERED,104,22,0.002273,57,,34,,57,,44,,,0.5965,1.0,,27,,,False,False,False,"PRUNED_PRE_LOCK (cal=34, test=44)"
+vicuna-13b_vs_oasst-pythia-12b,PRUNED_UNDERPOWERED,104,22,0.002273,53,,33,,54,,39,,,0.6226,1.0,,23,,,False,False,False,"PRUNED_PRE_LOCK (cal=33, test=39)"
+starling-lm-7b-alpha_vs_openchat-3.5,PRUNED_UNDERPOWERED,104,22,0.002273,36,,22,,36,,25,,,0.6111,1.0,,34,,,False,False,False,"PRUNED_PRE_LOCK (cal=22, test=25)"
+openchat-3.5_vs_zephyr-7b-beta,PRUNED_UNDERPOWERED,104,22,0.002273,52,,21,,53,,32,,,0.4038,1.0,,20,,,False,False,False,"PRUNED_PRE_LOCK (cal=21, test=32)"
+vicuna-33b_vs_tulu-2-dpo-70b,PRUNED_UNDERPOWERED,104,22,0.002273,43,,25,,43,,25,,,0.5814,1.0,,17,,,False,False,False,"PRUNED_PRE_LOCK (cal=25, test=25)"
+vicuna-33b_vs_wizardlm-70b,PRUNED_UNDERPOWERED,104,22,0.002273,48,,16,,49,,32,,,0.3333,1.0,,34,,,False,False,False,"PRUNED_PRE_LOCK (cal=16, test=32)"
+yi-34b-chat_vs_vicuna-33b,PRUNED_UNDERPOWERED,104,22,0.002273,46,,21,,47,,33,,,0.4565,1.0,,32,,,False,False,False,"PRUNED_PRE_LOCK (cal=21, test=33)"
+zephyr-7b-beta_vs_vicuna-33b,PRUNED_UNDERPOWERED,104,22,0.002273,46,,24,,46,,30,,,0.5217,1.0,,22,,,False,False,False,"PRUNED_PRE_LOCK (cal=24, test=30)"
+wizardlm-13b_vs_zephyr-7b-beta,PRUNED_UNDERPOWERED,104,22,0.002273,46,,21,,46,,28,,,0.4565,1.0,,30,,,False,False,False,"PRUNED_PRE_LOCK (cal=21, test=28)"

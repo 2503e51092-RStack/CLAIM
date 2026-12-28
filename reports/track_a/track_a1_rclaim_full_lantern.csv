@@ -1,0 +1,105 @@
+hypothesis,lantern_rank,diagnosis,published_null,test_ucb,n_req_claim_per_split,n_req_null_expected,n_req_null_80,n_req_raw_floor,action_note,claim_emitted
+gpt-4-1106-preview_vs_gpt-3.5-turbo-1106,1,PASS_LOCK,False,0.9426,,,,,Certified cross-domain by CLAIM lock arm; no additional sampling needed.,False
+gpt-4-1106-preview_vs_mixtral-8x7b-instruct-v0.1,2,STAT_NULL,False,0.9291,24.0,,,,Positive trend (p=0.8333) underpowered for lock; need ~24 eff pairs/split.,False
+gpt-4-1106-preview_vs_gpt-4-0314,3,STAT_NULL,False,0.9132,39.0,,,,Positive trend (p=0.7903) underpowered for lock; need ~39 eff pairs/split.,False
+gpt-4-1106-preview_vs_gpt-3.5-turbo-0613,4,PASS_LOCK,False,0.8676,,,,,Certified cross-domain by CLAIM lock arm; no additional sampling needed.,False
+gpt-4-1106-preview_vs_claude-2.1,5,PASS_LOCK,False,0.8158,,,,,Certified cross-domain by CLAIM lock arm; no additional sampling needed.,False
+gpt-4-1106-preview_vs_gpt-4-0613,6,OOD_SHIFT,False,0.8082,461.0,,,,OOD shift/margin failed at p_ood=0.5845; estimated n_req_ood=461.,False
+claude-instant-1_vs_gpt-3.5-turbo-1106,7,STAT_NULL,False,0.8415,89.0,,,,Positive trend (p=0.7245) underpowered for lock; need ~89 eff pairs/split.,False
+mistral-medium_vs_gpt-3.5-turbo-1106,8,STAT_NULL,False,0.8448,124.0,,,,Positive trend (p=0.7015) underpowered for lock; need ~124 eff pairs/split.,False
+gpt-4-1106-preview_vs_mistral-medium,9,STAT_NULL,False,0.804,167.0,,,,Positive trend (p=0.6827) underpowered for lock; need ~167 eff pairs/split.,False
+gpt-4-1106-preview_vs_gemini-pro-dev-api,10,STAT_NULL,False,0.8046,405.0,,,,Positive trend (p=0.6379) underpowered for lock; need ~405 eff pairs/split.,False
+gpt-4-0314_vs_claude-2.1,11,STAT_NULL,False,0.7346,1119.0,,,,Positive trend (p=0.6038) underpowered for lock; need ~1119 eff pairs/split.,False
+gpt-4-0613_vs_claude-2.1,12,STAT_NULL,False,0.7052,1136.0,,,,Positive trend (p=0.6034) underpowered for lock; need ~1136 eff pairs/split.,False
+vicuna-33b_vs_gpt-3.5-turbo-0613,13,STAT_NULL,False,0.7384,1425.0,,,,Positive trend (p=0.5978) underpowered for lock; need ~1425 eff pairs/split.,False
+mistral-medium_vs_gpt-3.5-turbo-0613,14,STAT_NULL,False,0.7388,2006.0,,,,Positive trend (p=0.5904) underpowered for lock; need ~2006 eff pairs/split.,False
+claude-1_vs_claude-2.1,15,STAT_NULL,False,0.6764,37759.0,,,,Positive trend (p=0.5594) underpowered for lock; need ~37759 eff pairs/split.,False
+mixtral-8x7b-instruct-v0.1_vs_gpt-3.5-turbo-0613,16,STAT_NULL,False,0.7153,,,,,"Effect (0.5397) lies inside equivalence buffer [0.53, 0.55]; neither claim nor equivalence null is provable.",False
+claude-1_vs_gpt-3.5-turbo-0613,17,STAT_NULL,False,0.6985,,,,,"Effect (0.5342) lies inside equivalence buffer [0.53, 0.55]; neither claim nor equivalence null is provable.",False
+llama-2-70b-chat_vs_vicuna-33b,18,STAT_NULL,False,0.6731,,,,,"Effect (0.5340) lies inside equivalence buffer [0.53, 0.55]; neither claim nor equivalence null is provable.",False
+gpt-4-0314_vs_gpt-4-0613,19,STAT_NULL,False,0.6659,,,,,"Effect (0.5248) lies inside equivalence buffer [0.53, 0.55]; neither claim nor equivalence null is provable.",False
+gpt-4-0613_vs_gpt-3.5-turbo-0613,20,STAT_NULL,False,0.6737,,3740.0,6300.0,,Effect <= 0.55 (p=0.5068); to publish equivalence null (<0.53) need ~3740 eff pairs (expected) / ~6300 (80% power).,False
+vicuna-13b_vs_llama-2-13b-chat,21,STAT_NULL,False,0.6355,,511.0,831.0,,Effect <= 0.55 (p=0.4658); to publish equivalence null (<0.53) need ~511 eff pairs (expected) / ~831 (80% power).,False
+llama-2-70b-chat_vs_mixtral-8x7b-instruct-v0.1,22,STAT_NULL,False,0.5984,,136.0,231.0,,Effect <= 0.55 (p=0.4068); to publish equivalence null (<0.53) need ~136 eff pairs (expected) / ~231 (80% power).,False
+gpt-4-1106-preview_vs_vicuna-33b,23,UNDERPOWERED,False,,,,,77.0,"Pre-lock n_eff below floor 50 (non_tie=65.6%, d_eff=1.00); collect ~77 raw rows/split to clear floor.",False
+gpt-4-0125-preview_vs_mistral-medium,24,UNDERPOWERED,False,,,,,75.0,"Pre-lock n_eff below floor 50 (non_tie=67.4%, d_eff=1.00); collect ~75 raw rows/split to clear floor.",False
+gpt-4-1106-preview_vs_gpt-4-0125-preview,25,UNDERPOWERED,False,,,,,120.0,"Pre-lock n_eff below floor 50 (non_tie=41.7%, d_eff=1.00); collect ~120 raw rows/split to clear floor.",False
+mistral-medium_vs_gpt-4-0613,26,UNDERPOWERED,False,,,,,85.0,"Pre-lock n_eff below floor 50 (non_tie=58.9%, d_eff=1.00); collect ~85 raw rows/split to clear floor.",False
+gpt-4-0125-preview_vs_gpt-4-0613,27,UNDERPOWERED,False,,,,,118.0,"Pre-lock n_eff below floor 50 (non_tie=42.5%, d_eff=1.00); collect ~118 raw rows/split to clear floor.",False
+vicuna-33b_vs_gpt-4-0613,28,UNDERPOWERED,False,,,,,70.0,"Pre-lock n_eff below floor 50 (non_tie=72.0%, d_eff=1.00); collect ~70 raw rows/split to clear floor.",False
+gpt-4-0613_vs_zephyr-7b-beta,29,UNDERPOWERED,False,,,,,80.0,"Pre-lock n_eff below floor 50 (non_tie=62.9%, d_eff=1.00); collect ~80 raw rows/split to clear floor.",False
+gpt-3.5-turbo-1106_vs_pplx-7b-online,30,UNDERPOWERED,False,,,,,70.0,"Pre-lock n_eff below floor 50 (non_tie=72.1%, d_eff=1.00); collect ~70 raw rows/split to clear floor.",False
+pplx-70b-online_vs_gpt-3.5-turbo-1106,31,UNDERPOWERED,False,,,,,105.0,"Pre-lock n_eff below floor 50 (non_tie=47.9%, d_eff=1.00); collect ~105 raw rows/split to clear floor.",False
+mixtral-8x7b-instruct-v0.1_vs_gpt-3.5-turbo-1106,32,UNDERPOWERED,False,,,,,102.0,"Pre-lock n_eff below floor 50 (non_tie=49.5%, d_eff=1.00); collect ~102 raw rows/split to clear floor.",False
+gpt-4-1106-preview_vs_openchat-3.5,33,UNDERPOWERED,False,,,,,71.0,"Pre-lock n_eff below floor 50 (non_tie=70.6%, d_eff=1.00); collect ~71 raw rows/split to clear floor.",False
+vicuna-13b_vs_alpaca-13b,34,UNDERPOWERED,False,,,,,79.0,"Pre-lock n_eff below floor 50 (non_tie=63.8%, d_eff=1.00); collect ~79 raw rows/split to clear floor.",False
+koala-13b_vs_oasst-pythia-12b,35,UNDERPOWERED,False,,,,,74.0,"Pre-lock n_eff below floor 50 (non_tie=68.2%, d_eff=1.00); collect ~74 raw rows/split to clear floor.",False
+vicuna-13b_vs_koala-13b,36,UNDERPOWERED,False,,,,,109.0,"Pre-lock n_eff below floor 50 (non_tie=46.2%, d_eff=1.00); collect ~109 raw rows/split to clear floor.",False
+zephyr-7b-beta_vs_vicuna-33b,37,UNDERPOWERED,False,,,,,96.0,"Pre-lock n_eff below floor 50 (non_tie=52.2%, d_eff=1.00); collect ~96 raw rows/split to clear floor.",False
+yi-34b-chat_vs_vicuna-33b,38,UNDERPOWERED,False,,,,,110.0,"Pre-lock n_eff below floor 50 (non_tie=45.6%, d_eff=1.00); collect ~110 raw rows/split to clear floor.",False
+vicuna-33b_vs_wizardlm-70b,39,UNDERPOWERED,False,,,,,151.0,"Pre-lock n_eff below floor 50 (non_tie=33.3%, d_eff=1.00); collect ~151 raw rows/split to clear floor.",False
+vicuna-33b_vs_tulu-2-dpo-70b,40,UNDERPOWERED,False,,,,,86.0,"Pre-lock n_eff below floor 50 (non_tie=58.1%, d_eff=1.00); collect ~86 raw rows/split to clear floor.",False
+openchat-3.5_vs_zephyr-7b-beta,41,UNDERPOWERED,False,,,,,124.0,"Pre-lock n_eff below floor 50 (non_tie=40.4%, d_eff=1.00); collect ~124 raw rows/split to clear floor.",False
+starling-lm-7b-alpha_vs_openchat-3.5,42,UNDERPOWERED,False,,,,,82.0,"Pre-lock n_eff below floor 50 (non_tie=61.1%, d_eff=1.00); collect ~82 raw rows/split to clear floor.",False
+vicuna-13b_vs_oasst-pythia-12b,43,UNDERPOWERED,False,,,,,81.0,"Pre-lock n_eff below floor 50 (non_tie=62.3%, d_eff=1.00); collect ~81 raw rows/split to clear floor.",False
+mixtral-8x7b-instruct-v0.1_vs_solar-10.7b-instruct-v1.0,44,UNDERPOWERED,False,,,,,84.0,"Pre-lock n_eff below floor 50 (non_tie=59.7%, d_eff=1.00); collect ~84 raw rows/split to clear floor.",False
+mixtral-8x7b-instruct-v0.1_vs_mistral-medium,45,UNDERPOWERED,False,,,,,109.0,"Pre-lock n_eff below floor 50 (non_tie=46.2%, d_eff=1.00); collect ~109 raw rows/split to clear floor.",False
+zephyr-7b-beta_vs_mistral-7b-instruct,46,UNDERPOWERED,False,,,,,102.0,"Pre-lock n_eff below floor 50 (non_tie=49.3%, d_eff=1.00); collect ~102 raw rows/split to clear floor.",False
+zephyr-7b-beta_vs_llama-2-7b-chat,47,UNDERPOWERED,False,,,,,93.0,"Pre-lock n_eff below floor 50 (non_tie=54.2%, d_eff=1.00); collect ~93 raw rows/split to clear floor.",False
+llama-2-7b-chat_vs_mistral-7b-instruct,48,UNDERPOWERED,False,,,,,91.0,"Pre-lock n_eff below floor 50 (non_tie=55.0%, d_eff=1.00); collect ~91 raw rows/split to clear floor.",False
+llama-2-70b-chat_vs_vicuna-13b,49,UNDERPOWERED,False,,,,,83.0,"Pre-lock n_eff below floor 50 (non_tie=60.3%, d_eff=1.00); collect ~83 raw rows/split to clear floor.",False
+llama-2-70b-chat_vs_pplx-7b-online,50,UNDERPOWERED,False,,,,,71.0,"Pre-lock n_eff below floor 50 (non_tie=71.1%, d_eff=1.00); collect ~71 raw rows/split to clear floor.",False
+pplx-70b-online_vs_llama-2-70b-chat,51,UNDERPOWERED,False,,,,,75.0,"Pre-lock n_eff below floor 50 (non_tie=66.7%, d_eff=1.00); collect ~75 raw rows/split to clear floor.",False
+openchat-3.5_vs_llama-2-70b-chat,52,UNDERPOWERED,False,,,,,113.0,"Pre-lock n_eff below floor 50 (non_tie=44.4%, d_eff=1.00); collect ~113 raw rows/split to clear floor.",False
+llama-2-13b-chat_vs_zephyr-7b-beta,53,UNDERPOWERED,False,,,,,92.0,"Pre-lock n_eff below floor 50 (non_tie=54.5%, d_eff=1.00); collect ~92 raw rows/split to clear floor.",False
+llama-2-13b-chat_vs_palm-2,54,UNDERPOWERED,False,,,,,77.0,"Pre-lock n_eff below floor 50 (non_tie=65.1%, d_eff=1.00); collect ~77 raw rows/split to clear floor.",False
+gpt-4-0613_vs_gpt-3.5-turbo-1106,55,UNDERPOWERED,False,,,,,93.0,"Pre-lock n_eff below floor 50 (non_tie=54.3%, d_eff=1.00); collect ~93 raw rows/split to clear floor.",False
+llama-2-7b-chat_vs_llama-2-13b-chat,56,UNDERPOWERED,False,,,,,163.0,"Pre-lock n_eff below floor 50 (non_tie=30.8%, d_eff=1.00); collect ~163 raw rows/split to clear floor.",False
+llama-2-70b-chat_vs_llama-2-13b-chat,57,UNDERPOWERED,False,,,,,98.0,"Pre-lock n_eff below floor 50 (non_tie=51.3%, d_eff=1.00); collect ~98 raw rows/split to clear floor.",False
+llama-2-13b-chat_vs_mistral-7b-instruct,58,UNDERPOWERED,False,,,,,77.0,"Pre-lock n_eff below floor 50 (non_tie=65.5%, d_eff=1.00); collect ~77 raw rows/split to clear floor.",False
+starling-lm-7b-alpha_vs_gpt-3.5-turbo-0613,59,UNDERPOWERED,False,,,,,94.0,"Pre-lock n_eff below floor 50 (non_tie=53.3%, d_eff=1.00); collect ~94 raw rows/split to clear floor.",False
+gpt-3.5-turbo-0613_vs_zephyr-7b-beta,60,UNDERPOWERED,False,,,,,79.0,"Pre-lock n_eff below floor 50 (non_tie=63.9%, d_eff=1.00); collect ~79 raw rows/split to clear floor.",False
+vicuna-33b_vs_claude-instant-1,61,UNDERPOWERED,False,,,,,86.0,"Pre-lock n_eff below floor 50 (non_tie=58.6%, d_eff=1.00); collect ~86 raw rows/split to clear floor.",False
+llama-2-70b-chat_vs_claude-instant-1,62,UNDERPOWERED,False,,,,,76.0,"Pre-lock n_eff below floor 50 (non_tie=66.0%, d_eff=1.00); collect ~76 raw rows/split to clear floor.",False
+gpt-3.5-turbo-0613_vs_claude-instant-1,63,UNDERPOWERED,False,,,,,93.0,"Pre-lock n_eff below floor 50 (non_tie=53.9%, d_eff=1.00); collect ~93 raw rows/split to clear floor.",False
+claude-2.1_vs_mixtral-8x7b-instruct-v0.1,64,UNDERPOWERED,False,,,,,92.0,"Pre-lock n_eff below floor 50 (non_tie=54.5%, d_eff=1.00); collect ~92 raw rows/split to clear floor.",False
+claude-2.1_vs_mistral-medium,65,UNDERPOWERED,False,,,,,73.0,"Pre-lock n_eff below floor 50 (non_tie=69.2%, d_eff=1.00); collect ~73 raw rows/split to clear floor.",False
+gpt-4-0125-preview_vs_claude-2.1,66,UNDERPOWERED,False,,,,,79.0,"Pre-lock n_eff below floor 50 (non_tie=63.6%, d_eff=1.00); collect ~79 raw rows/split to clear floor.",False
+claude-2.1_vs_gpt-3.5-turbo-0613,67,UNDERPOWERED,False,,,,,70.0,"Pre-lock n_eff below floor 50 (non_tie=72.2%, d_eff=1.00); collect ~70 raw rows/split to clear floor.",False
+gemini-pro_vs_claude-2.1,68,UNDERPOWERED,False,,,,,75.0,"Pre-lock n_eff below floor 50 (non_tie=66.7%, d_eff=1.00); collect ~75 raw rows/split to clear floor.",False
+claude-2.1_vs_claude-instant-1,69,UNDERPOWERED,False,,,,,128.0,"Pre-lock n_eff below floor 50 (non_tie=39.2%, d_eff=1.00); collect ~128 raw rows/split to clear floor.",False
+gpt-4-1106-preview_vs_claude-2.0,70,UNDERPOWERED,False,,,,,79.0,"Pre-lock n_eff below floor 50 (non_tie=64.0%, d_eff=1.00); collect ~79 raw rows/split to clear floor.",False
+gpt-4-0613_vs_claude-2.0,71,UNDERPOWERED,False,,,,,89.0,"Pre-lock n_eff below floor 50 (non_tie=56.8%, d_eff=1.00); collect ~89 raw rows/split to clear floor.",False
+gpt-3.5-turbo-0613_vs_claude-2.0,72,UNDERPOWERED,False,,,,,85.0,"Pre-lock n_eff below floor 50 (non_tie=59.0%, d_eff=1.00); collect ~85 raw rows/split to clear floor.",False
+claude-2.0_vs_claude-instant-1,73,UNDERPOWERED,False,,,,,105.0,"Pre-lock n_eff below floor 50 (non_tie=47.6%, d_eff=1.00); collect ~105 raw rows/split to clear floor.",False
+claude-1_vs_vicuna-13b,74,UNDERPOWERED,False,,,,,72.0,"Pre-lock n_eff below floor 50 (non_tie=70.3%, d_eff=1.00); collect ~72 raw rows/split to clear floor.",False
+gpt-4-1106-preview_vs_claude-1,75,UNDERPOWERED,False,,,,,67.0,"Pre-lock n_eff below floor 50 (non_tie=75.0%, d_eff=1.00); collect ~67 raw rows/split to clear floor.",False
+gpt-4-0613_vs_claude-1,76,UNDERPOWERED,False,,,,,96.0,"Pre-lock n_eff below floor 50 (non_tie=52.5%, d_eff=1.00); collect ~96 raw rows/split to clear floor.",False
+gpt-4-0314_vs_claude-1,77,UNDERPOWERED,False,,,,,85.0,"Pre-lock n_eff below floor 50 (non_tie=59.4%, d_eff=1.00); collect ~85 raw rows/split to clear floor.",False
+claude-1_vs_claude-2.0,78,UNDERPOWERED,False,,,,,105.0,"Pre-lock n_eff below floor 50 (non_tie=47.6%, d_eff=1.00); collect ~105 raw rows/split to clear floor.",False
+yi-34b-chat_vs_chatglm3-6b,79,UNDERPOWERED,False,,,,,87.0,"Pre-lock n_eff below floor 50 (non_tie=57.9%, d_eff=1.00); collect ~87 raw rows/split to clear floor.",False
+qwen-14b-chat_vs_chatglm3-6b,80,UNDERPOWERED,False,,,,,98.0,"Pre-lock n_eff below floor 50 (non_tie=51.2%, d_eff=1.00); collect ~98 raw rows/split to clear floor.",False
+tulu-2-dpo-70b_vs_claude-instant-1,81,UNDERPOWERED,False,,,,,93.0,"Pre-lock n_eff below floor 50 (non_tie=54.2%, d_eff=1.00); collect ~93 raw rows/split to clear floor.",False
+claude-instant-1_vs_vicuna-7b,82,UNDERPOWERED,False,,,,,89.0,"Pre-lock n_eff below floor 50 (non_tie=56.2%, d_eff=1.00); collect ~89 raw rows/split to clear floor.",False
+yi-34b-chat_vs_gpt-3.5-turbo-0613,83,UNDERPOWERED,False,,,,,94.0,"Pre-lock n_eff below floor 50 (non_tie=53.3%, d_eff=1.00); collect ~94 raw rows/split to clear floor.",False
+claude-instant-1_vs_wizardlm-70b,84,UNDERPOWERED,False,,,,,81.0,"Pre-lock n_eff below floor 50 (non_tie=62.0%, d_eff=1.00); collect ~81 raw rows/split to clear floor.",False
+wizardlm-70b_vs_gpt-3.5-turbo-0613,85,UNDERPOWERED,False,,,,,92.0,"Pre-lock n_eff below floor 50 (non_tie=54.7%, d_eff=1.00); collect ~92 raw rows/split to clear floor.",False
+gpt-3.5-turbo-0613_vs_tulu-2-dpo-70b,86,UNDERPOWERED,False,,,,,96.0,"Pre-lock n_eff below floor 50 (non_tie=52.5%, d_eff=1.00); collect ~96 raw rows/split to clear floor.",False
+vicuna-13b_vs_chatglm-6b,87,UNDERPOWERED,False,,,,,80.0,"Pre-lock n_eff below floor 50 (non_tie=63.2%, d_eff=1.00); collect ~80 raw rows/split to clear floor.",False
+gpt-3.5-turbo-0613_vs_solar-10.7b-instruct-v1.0,88,UNDERPOWERED,False,,,,,109.0,"Pre-lock n_eff below floor 50 (non_tie=46.2%, d_eff=1.00); collect ~109 raw rows/split to clear floor.",False
+gpt-3.5-turbo-0613_vs_pplx-7b-online,89,UNDERPOWERED,False,,,,,89.0,"Pre-lock n_eff below floor 50 (non_tie=56.4%, d_eff=1.00); collect ~89 raw rows/split to clear floor.",False
+pplx-70b-online_vs_gpt-3.5-turbo-0613,90,UNDERPOWERED,False,,,,,77.0,"Pre-lock n_eff below floor 50 (non_tie=65.5%, d_eff=1.00); collect ~77 raw rows/split to clear floor.",False
+gpt-3.5-turbo-0613_vs_palm-2,91,UNDERPOWERED,False,,,,,72.0,"Pre-lock n_eff below floor 50 (non_tie=70.0%, d_eff=1.00); collect ~72 raw rows/split to clear floor.",False
+gpt-3.5-turbo-0613_vs_openchat-3.5,92,UNDERPOWERED,False,,,,,109.0,"Pre-lock n_eff below floor 50 (non_tie=45.9%, d_eff=1.00); collect ~109 raw rows/split to clear floor.",False
+gpt-3.5-turbo-0613_vs_llama-2-70b-chat,93,UNDERPOWERED,False,,,,,79.0,"Pre-lock n_eff below floor 50 (non_tie=63.6%, d_eff=1.00); collect ~79 raw rows/split to clear floor.",False
+gpt-4-0314_vs_gpt-3.5-turbo-0613,94,UNDERPOWERED,False,,,,,100.0,"Pre-lock n_eff below floor 50 (non_tie=50.0%, d_eff=1.00); collect ~100 raw rows/split to clear floor.",False
+gpt-3.5-turbo-0613_vs_gpt-3.5-turbo-1106,95,UNDERPOWERED,False,,,,,113.0,"Pre-lock n_eff below floor 50 (non_tie=44.3%, d_eff=1.00); collect ~113 raw rows/split to clear floor.",False
+mistral-medium_vs_gemini-pro-dev-api,96,UNDERPOWERED,False,,,,,93.0,"Pre-lock n_eff below floor 50 (non_tie=54.3%, d_eff=1.00); collect ~93 raw rows/split to clear floor.",False
+gpt-4-0613_vs_gemini-pro-dev-api,97,UNDERPOWERED,False,,,,,83.0,"Pre-lock n_eff below floor 50 (non_tie=60.5%, d_eff=1.00); collect ~83 raw rows/split to clear floor.",False
+gpt-3.5-turbo-0613_vs_gemini-pro-dev-api,98,UNDERPOWERED,False,,,,,85.0,"Pre-lock n_eff below floor 50 (non_tie=59.1%, d_eff=1.00); collect ~85 raw rows/split to clear floor.",False
+mixtral-8x7b-instruct-v0.1_vs_gemini-pro,99,UNDERPOWERED,False,,,,,88.0,"Pre-lock n_eff below floor 50 (non_tie=56.8%, d_eff=1.00); collect ~88 raw rows/split to clear floor.",False
+gpt-4-1106-preview_vs_gemini-pro,100,UNDERPOWERED,False,,,,,84.0,"Pre-lock n_eff below floor 50 (non_tie=60.0%, d_eff=1.00); collect ~84 raw rows/split to clear floor.",False
+gpt-4-0314_vs_gemini-pro,101,UNDERPOWERED,False,,,,,78.0,"Pre-lock n_eff below floor 50 (non_tie=64.9%, d_eff=1.00); collect ~78 raw rows/split to clear floor.",False
+gpt-3.5-turbo-0613_vs_gemini-pro,102,UNDERPOWERED,False,,,,,92.0,"Pre-lock n_eff below floor 50 (non_tie=54.4%, d_eff=1.00); collect ~92 raw rows/split to clear floor.",False
+claude-instant-1_vs_yi-34b-chat,103,UNDERPOWERED,False,,,,,80.0,"Pre-lock n_eff below floor 50 (non_tie=62.8%, d_eff=1.00); collect ~80 raw rows/split to clear floor.",False
+wizardlm-13b_vs_zephyr-7b-beta,104,UNDERPOWERED,False,,,,,110.0,"Pre-lock n_eff below floor 50 (non_tie=45.6%, d_eff=1.00); collect ~110 raw rows/split to clear floor.",False

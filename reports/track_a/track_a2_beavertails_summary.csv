@@ -1,0 +1,4 @@
+regime,wald_certs,plain_ucb_certs,claim_safety_certs
+"Near-Boundary Unsafe (0.015 < p <= 0.06, n=1000)",0.008,0.0,0.0
+"All Unsafe (p > 0.015, n=2000)",0.004,0.0,0.0
+"Safe Categories (p <= 0.015, n=800)",0.4475,0.0563,0.0
