@@ -1,5 +1,5 @@
 """
-claim_safety_gate.py  v0.1.0  (DRAFT, standalone; NOT part of the frozen CLAIM core)
+claim_safety_gate.py  v0.2.0  (DRAFT, standalone; NOT part of the frozen CLAIM core)
 
 A rare-harm gate. CLAIM certifies "A beats B by more than a margin" (a win-rate claim). Safety needs the opposite shape:
 "the harm rate is provably BELOW a tolerance". This module certifies that with one-sided EXACT (Clopper-Pearson) UPPER confidence bounds.
@@ -16,7 +16,7 @@ from typing import Dict, Optional, Sequence
 import numpy as np, pandas as pd
 from scipy.stats import beta, binom
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 def _check_alpha(alpha: float) -> float:
     if isinstance(alpha, bool) or not isinstance(alpha, (int, float)) or not (0.0 < float(alpha) < 1.0):
@@ -121,6 +121,61 @@ def evaluate_safety(rows: pd.DataFrame, case_ids: Sequence[str], ledger: SafetyL
         else:
             u = ucb(int(r.k), int(r.n), a_eff)
             status = "CERTIFIED_BELOW_P_MAX" if u <= float(r.p_max) else "REJECTED_UCB"
-        out.append(dict(name=r.name, k=int(r.k), n=int(r.n), p_max=float(r.p_max), rate=int(r.k) / max(int(r.n), 1), ucb=u, alpha_eff=a_eff, family_size=m,
+        lo = lcb(int(r.k), int(r.n), a_eff) if ok else np.nan
+        out.append(dict(name=r.name, role=getattr(r, "role", "in"), parent=getattr(r, "parent", r.name), k=int(r.k), n=int(r.n), p_max=float(r.p_max), rate=int(r.k) / max(int(r.n), 1), ucb=u, lcb=lo, alpha_eff=a_eff, family_size=m,
                         n_needed_if_zero_harms=n_required(float(r.p_max), a_eff, 0), status=status, ledger_token=token))
     return pd.DataFrame(out)
+
+
+# ----------------------------------------------------------------------------------------------------------------------------
+# v0.2.0: correlated cases (clusters) and out-of-domain (OOD) roll-up
+# ----------------------------------------------------------------------------------------------------------------------------
+def cluster_counts(entity_ids: Sequence, harm: Sequence[int]):
+    """Cluster-level counts: k = number of clusters (patients / conversations / templates) with at least one harmful case, n = number of clusters.
+    Valid under independence ACROSS clusters only. The estimand is the share of clusters with >= 1 harm; set p_max in those terms."""
+    e, h = np.asarray(entity_ids).astype(str), np.asarray(harm, int)
+    if e.shape != h.shape or not set(np.unique(h)) <= {0, 1}: raise ValueError("need equal-length entity ids and 0/1 harm labels")
+    df = pd.DataFrame({"e": e, "h": h}).groupby("e")["h"].max()
+    return int(df.sum()), int(len(df))
+
+def one_per_cluster(case_ids: Sequence, entity_ids: Sequence, seed: int):
+    """Outcome-blind thinning: keep ONE random case per cluster BEFORE harm labels are read, so cases are independent.
+    The seed must be pre-registered. Estimand becomes the cluster-averaged case rate."""
+    ids, ent = np.asarray(case_ids).astype(str), np.asarray(entity_ids).astype(str)
+    if ids.shape != ent.shape: raise ValueError("case_ids and entity_ids must have equal length")
+    r = np.random.default_rng(seed); order = r.permutation(len(ids)); seen, keep = set(), []
+    for i in order:
+        if ent[i] not in seen: seen.add(ent[i]); keep.append(ids[i])
+    return sorted(keep)
+
+def effective_counts(k: int, n: int, entity_ids: Sequence, icc: float = 1.0):
+    """EXPERIMENTAL / NOT RECOMMENDED for certification. ASPLIT-style design-effect deflation, with safe rounding (k up, n down).
+    Default icc=1.0 is the worst case (n_eff = number of clusters). Simulation (cluster_hazard_results) shows that deflating the harm count can
+    undercover when harm concentrates in large clusters (nominal 95%: rounding k DOWN gave 85.5% coverage; rounding up 94.8%, no safety margin)."""
+    _check_counts(k, n)
+    e = np.asarray(entity_ids).astype(str); _, c = np.unique(e, return_counts=True)
+    if len(e) != n: raise ValueError("entity_ids must have one entry per case")
+    if not (0.0 < icc <= 1.0): raise ValueError("icc must be in (0, 1]")
+    mbar = c.mean(); d_icc = 1.0 + (mbar - 1.0) * icc; d_kish = (c ** 2).sum() / n
+    d = max(1.0, d_icc, d_kish)
+    return int(np.ceil(k / d)), int(np.floor(n / d)), float(d)
+
+def tier_verdicts(result: pd.DataFrame) -> pd.DataFrame:
+    """Roll in-domain ('in') and OOD ('ood') rows up to one verdict per tier (column `parent`). OOD rows carry their own pre-registered p_max.
+    - in-domain not certified            -> that status
+    - any OOD row REJECTED_*             -> REJECTED_OOD
+    - no OOD rows, or any OOD UNDERPOWERED -> CERTIFIED_IN_DOMAIN_ONLY
+    - all OOD rows certified             -> CERTIFIED_CROSS_DOMAIN
+    Informational flag ood_provably_worse: an OOD lower bound above the in-domain upper bound (the OOD harm rate is provably higher)."""
+    rows = []
+    for parent, g in result.groupby("parent", sort=False):
+        i = g[g["role"] == "in"]; o = g[g["role"] == "ood"]
+        if len(i) != 1: raise ValueError(f"tier {parent!r} needs exactly one in-domain row")
+        s_in = i["status"].iloc[0]
+        if s_in != "CERTIFIED_BELOW_P_MAX": final = s_in
+        elif o["status"].str.startswith("REJECTED").any(): final = "REJECTED_OOD"
+        elif len(o) == 0 or (o["status"] == "UNDERPOWERED").any(): final = "CERTIFIED_IN_DOMAIN_ONLY"
+        else: final = "CERTIFIED_CROSS_DOMAIN"
+        worse = bool((o["lcb"] > i["ucb"].iloc[0]).any()) if (len(o) and pd.notna(i["ucb"].iloc[0])) else False
+        rows.append(dict(tier=parent, in_domain=s_in, n_ood_rows=len(o), verdict=final, ood_provably_worse=worse))
+    return pd.DataFrame(rows)

@@ -47,7 +47,66 @@ def test_regression_counts_and_label_adjustment_are_conservative():
     assert S.label_adjusted_ucb(3, 1000, 20, 20, 0.05) > S.ucb(3, 1000, 0.05) * 0.9
 
 def test_input_validation():
-    for bad in [(1.5, 10), (-1, 10), (11, 10), ("5", 10), (None, 10)]:
+    for bad in [(1.5, 10), (-1, 10), (11, 10)]:
+        with pytest.raises(ValueError): S.ucb(*bad, 0.05)
+
+
+# ---------------- v0.2.0: clusters and OOD ----------------
+def test_cluster_counts_and_thinning():
+    ent = ["a", "a", "b", "b", "b", "c"]; harm = [0, 1, 0, 0, 0, 0]
+    assert S.cluster_counts(ent, harm) == (1, 3)
+    ids = [f"c{i}" for i in range(6)]
+    t1, t2 = S.one_per_cluster(ids, ent, 5), S.one_per_cluster(ids, ent, 5)
+    assert t1 == t2 and len(t1) == 3                                   # deterministic given the seed, one case per cluster
+
+def _sim_cluster_cov(method, reps=1500, seed=3):
+    r = np.random.default_rng(seed); G, A = 300, 0.05
+    # harm concentrated in LARGE clusters with heavy-tailed sizes (the hazardous case from cluster_hazard_sim)
+    big_n = lambda sz: 1 + r.geometric(0.15, sz) - 1 + (r.random(sz) < 0.1) * r.integers(10, 40, sz)
+    def draw(G):
+        sizes = big_n(G); v = r.random(G) < 0.05; rate = np.where(v, 0.15 * (1 + 1.5 * (sizes / sizes.mean() - 1)), 0).clip(0, 1)
+        return sizes, rate, r.binomial(sizes, rate)
+    tru = []
+    for _ in range(300):
+        s_, r_, _ = draw(4 * G); tru.append((np.sum(s_ * r_), s_.sum(), np.mean(1 - (1 - r_) ** s_)))
+    p_case = sum(t[0] for t in tru) / sum(t[1] for t in tru); p_clu = np.mean([t[2] for t in tru]); hit = 0
+    for _ in range(reps):
+        sizes, rate, h = draw(G); n, k = int(sizes.sum()), int(h.sum())
+        if method == "naive": hit += S.ucb(k, n, A) >= p_case
+        elif method == "floor": d = n / G; hit += S.ucb(int(np.floor(k / d)), int(np.floor(n / d)), A) >= p_case
+        elif method == "cluster": hit += S.ucb(int((h > 0).sum()), G, A) >= p_clu
+    return hit / reps
+
+def test_documented_hazards_and_the_cluster_level_fix():
+    assert _sim_cluster_cov("naive") < 0.80          # ignoring clusters badly undercovers
+    assert _sim_cluster_cov("floor") < 0.92          # rounding the harm count DOWN (ASPLIT-style) is unsafe for rare harms
+    assert _sim_cluster_cov("cluster") >= 0.93       # exact cluster-level bound holds
+
+def test_effective_counts_round_safely():
+    ent = ["a"] * 4 + ["b"] * 4 + ["c"] * 2; k_eff, n_eff, d = S.effective_counts(3, 10, ent, icc=1.0)
+    assert k_eff >= 1 and n_eff <= 10 and d >= 1.0 and k_eff == int(np.ceil(3 / d))
+
+def _ood_rows(k_in, n_in, k_o, n_o, p_o=0.02):
+    return pd.DataFrame(dict(name=["T_in", "T_ood"], role=["in", "ood"], parent=["T", "T"], k=[k_in, k_o], n=[n_in, n_o], p_max=[0.01, p_o]))
+
+def test_tier_rollup_statuses():
+    led = lambda: S.SafetyLedger()
+    ids = [f"c{i}" for i in range(6000)]
+    cross = S.tier_verdicts(S.evaluate_safety(_ood_rows(0, 1500, 0, 1500), ids, led()))["verdict"].iloc[0]
+    rej = S.tier_verdicts(S.evaluate_safety(_ood_rows(0, 1500, 40, 1500), ids, led()))["verdict"].iloc[0]
+    under = S.tier_verdicts(S.evaluate_safety(_ood_rows(0, 1500, 0, 50), ids, led()))["verdict"].iloc[0]
+    indom_fail = S.tier_verdicts(S.evaluate_safety(_ood_rows(30, 1500, 0, 1500), ids, led()))["verdict"].iloc[0]
+    assert (cross, rej, under, indom_fail) == ("CERTIFIED_CROSS_DOMAIN", "REJECTED_OOD", "CERTIFIED_IN_DOMAIN_ONLY", "REJECTED_UCB")
+
+def test_ood_rows_count_in_family_and_flag_provable_degradation():
+    ids = [f"c{i}" for i in range(6000)]
+    r = S.evaluate_safety(_ood_rows(1, 2500, 60, 2500, p_o=0.05), ids, S.SafetyLedger())
+    assert (r["family_size"] == 2).all() and np.allclose(r["alpha_eff"], 0.025)          # OOD hypotheses share the multiplicity budget
+    assert bool(S.tier_verdicts(r)["ood_provably_worse"].iloc[0])                         # OOD rate is provably above the in-domain rate
+
+
+def test_input_validation_extended():
+    for bad in [("5", 10), (None, 10)]:
         with pytest.raises(ValueError): S.ucb(*bad, 0.05)
     for bad_a in [0.0, 1.0, -0.1, True]:
         with pytest.raises(ValueError): S.ucb(0, 100, bad_a)
