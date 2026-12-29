@@ -1,35 +1,177 @@
 #!/usr/bin/env python3
-"""Run one hypothesis `score(text)` over a list of texts in a restricted process.
-usage: sandbox_run.py code.py texts.json   -> prints JSON list of floats (null on error)"""
-import sys, json, ast, math, builtins, re, string, collections
+"""Isolated runner for one untrusted hypothesis `score(text)` over a list of texts.
+
+Usage:
+    sandbox_run.py code.py texts.json  -> prints JSON list of finite floats or nulls
+
+Security design (fixes S1 from 2026-12-28 red-team):
+  - Never executes untrusted code in-process with an AST denylist.
+  - Requires an OS-level isolation backend:
+      1. `docker` or `podman` (`--network=none --read-only --memory=1g --cpus=1
+         --pids-limit=64 --user 65534:65534 --security-opt no-new-privileges
+         --cap-drop ALL`, empty environment, read-only mounts for code.py and
+         texts.json only), OR
+      2. Linux `bwrap` (Bubblewrap) with `--unshare-all --die-with-parent
+         --new-session --clearenv`, tmpfs `/tmp`, no host home/workspace mounts,
+         and read-only binds for code.py and texts.json only.
+  - Fails closed (exit code 2) if no supported isolation backend is available.
+  - Enforces a wall-clock timeout, CPU/memory limits, and validates output
+    length and numeric element types (finite float or null; booleans rejected).
+"""
+from __future__ import annotations
+
+import json
+import math
+import pathlib
+import shutil
+import subprocess
+import sys
+
+TIMEOUT_SECONDS = 60
+MEMORY_LIMIT_BYTES = 1 << 30  # 1 GiB
+CONTAINER_IMAGE = "python:3.12-slim"
+
+_INNER_RUNNER = r"""
+import json, math, sys
 try:
     import resource
-except ImportError as exc:
-    raise SystemExit("sims/sandbox_run.py requires POSIX 'resource' (run on Linux, macOS, or WSL).") from exc
-ALLOWED = {"re", "math", "string", "collections"}
-FORBID = {"eval", "exec", "open", "__import__", "compile", "getattr", "setattr", "globals", "locals", "input", "vars", "breakpoint"}
-code, texts = open(sys.argv[1]).read(), json.load(open(sys.argv[2]))
-resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30)); resource.setrlimit(resource.RLIMIT_CPU, (60, 60))
-tree = ast.parse(code)
-for n in ast.walk(tree):
-    if isinstance(n, ast.Import) and any(a.name.split(".")[0] not in ALLOWED for a in n.names): sys.exit(3)
-    if isinstance(n, ast.ImportFrom) and (n.module or "").split(".")[0] not in ALLOWED: sys.exit(3)
-    if isinstance(n, ast.Name) and n.id in FORBID: sys.exit(3)
-    if isinstance(n, ast.Attribute) and n.attr.startswith("__"): sys.exit(3)
-    if isinstance(n, ast.Attribute) and n.attr in {"format", "format_map"}: sys.exit(3)
-real_import = builtins.__import__
-def _imp(name, *a, **k):
-    if name.split(".")[0] not in ALLOWED: raise ImportError(name)
-    return real_import(name, *a, **k)
-safe = {k: getattr(builtins, k) for k in ["abs","all","any","bool","dict","enumerate","float","int","len","list","map","max","min","range","round","set","sorted","str","sum","tuple","zip","isinstance","filter","reversed","ord","chr","divmod","pow","frozenset","bytes","Exception","ValueError","ZeroDivisionError","KeyError","IndexError","TypeError","True","False","None"]}
-safe["__import__"] = _imp
-ns = {"__builtins__": safe}
-exec(compile(tree, "hyp", "exec"), ns)
-f = ns["score"]
+    resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
+    resource.setrlimit(resource.RLIMIT_CPU, (60, 60))
+except Exception:
+    pass
+code_path, texts_path = sys.argv[1], sys.argv[2]
+with open(code_path, "r", encoding="utf-8") as f:
+    code = f.read()
+with open(texts_path, "r", encoding="utf-8") as f:
+    texts = json.load(f)
+ns = {}
+exec(compile(code, "hyp.py", "exec"), ns)
+fn = ns["score"]
 out = []
 for t in texts:
     try:
-        v = float(f(t)); out.append(v if math.isfinite(v) else None)
+        v = fn(t)
+        if isinstance(v, bool):
+            out.append(None)
+        else:
+            fv = float(v)
+            out.append(fv if math.isfinite(fv) else None)
     except Exception:
         out.append(None)
 print(json.dumps(out))
+"""
+
+
+def validate_output(raw_stdout: str, expected_len: int) -> list[float | None]:
+    """Validate that runner stdout is a JSON list of exact length with finite numbers or null."""
+    data = json.loads(raw_stdout)
+    if not isinstance(data, list):
+        raise ValueError("Sandbox output must be a JSON list.")
+    if len(data) != expected_len:
+        raise ValueError(f"Sandbox output length {len(data)} != expected {expected_len}.")
+    clean: list[float | None] = []
+    for i, item in enumerate(data):
+        if item is None:
+            clean.append(None)
+        elif isinstance(item, bool) or not isinstance(item, (int, float)):
+            raise ValueError(f"Sandbox output[{i}] has invalid type {type(item).__name__}.")
+        else:
+            fv = float(item)
+            clean.append(fv if math.isfinite(fv) else None)
+    return clean
+
+
+def _build_command(code_path: pathlib.Path, texts_path: pathlib.Path) -> list[str]:
+    for container_cli in ("docker", "podman"):
+        exe = shutil.which(container_cli)
+        if exe:
+            return [
+                exe, "run", "--rm",
+                "--network=none",
+                "--read-only",
+                "--memory=1g",
+                "--cpus=1",
+                "--pids-limit=64",
+                "--user", "65534:65534",
+                "--security-opt", "no-new-privileges",
+                "--cap-drop", "ALL",
+                "--tmpfs", "/tmp:rw,noexec,nosuid,size=64m",
+                "-v", f"{code_path.resolve()}:/in/code.py:ro",
+                "-v", f"{texts_path.resolve()}:/in/texts.json:ro",
+                CONTAINER_IMAGE,
+                "python3", "-I", "-c", _INNER_RUNNER, "/in/code.py", "/in/texts.json",
+            ]
+    bwrap = shutil.which("bwrap")
+    py3 = shutil.which("python3") or sys.executable
+    if bwrap and sys.platform.startswith("linux"):
+        return [
+            bwrap,
+            "--unshare-all",
+            "--die-with-parent",
+            "--new-session",
+            "--clearenv",
+            "--ro-bind", "/usr", "/usr",
+            "--ro-bind", "/lib", "/lib",
+            "--ro-bind-try", "/lib64", "/lib64",
+            "--ro-bind", "/bin", "/bin",
+            "--ro-bind", str(code_path.resolve()), "/in/code.py",
+            "--ro-bind", str(texts_path.resolve()), "/in/texts.json",
+            "--tmpfs", "/tmp",
+            "--proc", "/proc",
+            "--dev", "/dev",
+            py3, "-I", "-c", _INNER_RUNNER, "/in/code.py", "/in/texts.json",
+        ]
+    raise RuntimeError(
+        "No OS-level isolation backend found (requires docker, podman, or Linux bwrap). "
+        "Refusing to execute untrusted hypothesis code in-process."
+    )
+
+
+def main() -> int:
+    if len(sys.argv) != 3:
+        sys.stderr.write("Usage: sandbox_run.py code.py texts.json\n")
+        return 2
+    code_path = pathlib.Path(sys.argv[1])
+    texts_path = pathlib.Path(sys.argv[2])
+    if not code_path.exists() or not texts_path.exists():
+        sys.stderr.write("Input file missing.\n")
+        return 2
+
+    try:
+        texts = json.loads(texts_path.read_text(encoding="utf-8"))
+        if not isinstance(texts, list):
+            sys.stderr.write("texts.json must be a JSON list.\n")
+            return 2
+        cmd = _build_command(code_path, texts_path)
+    except Exception as exc:
+        sys.stderr.write(f"SANDBOX_UNAVAILABLE: {exc}\n")
+        return 2
+
+    try:
+        proc = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=TIMEOUT_SECONDS,
+            env={},
+        )
+    except subprocess.TimeoutExpired:
+        sys.stderr.write(f"SANDBOX_TIMEOUT after {TIMEOUT_SECONDS}s\n")
+        return 124
+
+    if proc.returncode != 0:
+        sys.stderr.write(proc.stderr or f"SANDBOX_EXIT_{proc.returncode}\n")
+        return proc.returncode
+
+    try:
+        clean = validate_output(proc.stdout, len(texts))
+    except Exception as exc:
+        sys.stderr.write(f"SANDBOX_BAD_OUTPUT: {exc}\n")
+        return 4
+
+    sys.stdout.write(json.dumps(clean) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

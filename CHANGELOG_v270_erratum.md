@@ -1,8 +1,28 @@
 # CLAIM v2.7.0 Changelog & v2.6.2 Sanitizer Erratum
 
-**Date:** 2026-12-24  
+**Date:** 2026-12-24 (amended 2026-12-29 after red-team review)  
 **Branch:** `v2-paper`  
-**Frozen baseline status:** `src/claim_core.py`, `src/claim_fast.py`, and `src/claim_cli.py` remain strictly untouched at `v2.6.2` (`claim-gate verify` passes verbatim). `src/claim_v270.py` is added as an independent, **fail-closed secondary diagnostic module** without rewiring `claim_cli.py`.
+**Frozen baseline status:** `src/claim_core.py`, `src/claim_fast.py`, and `src/claim_cli.py` remain strictly untouched at `v2.6.2` (`claim-gate verify` passes verbatim):
+- `src/claim_core.py`: `c630e0b948ba47a310edd088229f85805b3b4ee7ab7c7000d140cc136d914c28` (`v2.6.2`)
+- `src/claim_fast.py`: `ebe2a67ef6e0d33ab8365763df3e87673bb8e9983f056d7286ac8cbbc616c8b4` (**`v2.6.2.post2`**; note DOI `10.5281/zenodo.25418579` `post1` holds `e104800b...`)
+- `src/claim_cli.py`: untouched.
+
+> **Warning (all v2.6.x): length adjustment.** `TextLengthSanitizer`, used by `claim-gate audit --score-col`, removes slope x (length difference - training mean), not slope x length difference. If one side is systematically longer, part or all of that length advantage survives and can be certified. Do not rely on length-adjusted verdicts from v2.6.x unless the training mean length difference is close to zero; recheck earlier results. A fix is planned as v2.7.0.
+
+---
+
+## 0. Post-Attack Specification Change (2026-12-29)
+
+After Claude's 2026-12-28/29 red-team demonstrated that zero-mean skewed noise and zero-mean zero-skew asymmetric noise (`P(>0) = 0.62`) pass OLS residualization and certify `100/100` under the downstream exact binomial sign test, the `v2.7.0` null hypothesis was **explicitly changed post-attack** (author-confirmed 2026-12-29):
+
+- **Locked `v2.7.0` null:** `"pairwise win share of length-adjusted scores <= 0.55, conditional on the train-fitted linear term, among raw non-ties."`
+- **Price / non-claim:** The sign test certifies a **win share**, NOT a mean "quality edge beyond length". Report the mean adjusted difference with an interval only as a secondary descriptive result.
+- **Exactness assumptions:**
+  1. Train split is disjoint from eval split (enforced by ledger).
+  2. Eval pairs are independent.
+  3. The raw-tie rule (`|raw| < tie_tol` excluded) is fixed in advance.
+- **Guard roles under this null:** Curvature (`Guard #3`), heavy-tail/skew (`Guard #4`), and coarse-lattice (`Guard #1`, now mode-gap + mode-anchor) guards are **not required for type-I validity** of the win-share null conditional on the train-fitted linear term. They are kept as **deliberately conservative refusals / interpretation guards** (and `transform()` emits an explicit `eval_confounder_shift` warning when eval confounders shift materially in mean or exceed train `[q01, q99]` on `> 5%` of rows).
+- **Stage 4 pre-registration:** If any Stage 4 / Part B pre-registration document states the old "quality edge beyond length" null, file a dated amendment BEFORE any scoring runs.
 
 ---
 
@@ -11,26 +31,28 @@
 Auditing `v2.6.2` (`src/claim_core.py`) on real LLM hypothesis evaluations and unequal-length stress tests uncovered **two distinct bugs** in centered OLS length residualization:
 
 1. **Bug A — Sparse-feature pairwise tie-breaking (`|raw_diff| == 0`):**  
-   In `v2.6.2`, `TextLengthSanitizer.transform` subtracts `intercept + slope * words_diff` from every row, including raw pairwise ties (`score_A == score_B`, i.e., `raw_diff == 0`). When a sparse regex/keyword feature ties on >= 50% of pairs and has a non-zero fitted length slope, residualization converts every raw tie into `-intercept - slope * words_diff`, injecting a pure length signal into rows where the hypothesis abstained.
-   - **Impact on Layer 2 HypoBench strict `claim_v262_2sided` counts (`m = arm * task`):**
+   In `v2.6.2` (`src/claim_core.py:222,229`), `TextLengthSanitizer.transform` subtracts `Z_centered @ slope` from every row, including raw pairwise ties (`score_A == score_B`, i.e., `raw_diff == 0`), where `Z_centered = Z - mean(Z_train)` using train-standardized confounders. When a sparse regex/keyword feature ties on >= 50% of pairs and has a non-zero fitted length slope, residualization converts every raw tie into `-(Z_centered @ slope)`, injecting a pure length signal into rows where the hypothesis abstained.
+   - **Impact on Layer 2 HypoBench strict `claim_v262_2sided` counts (`m = arm * task`, unverified here; data not in repo):**
      - **Muse Spark 1.3:** `24/384` (legacy `v1` tie-breaking) -> **`18/384`** (pair-only raw-tie preservation, `clip=False`).
      - **Gemini 3.5 Flash:** `8/384` (legacy `v1` tie-breaking) -> **`1/384`** (pair-only raw-tie preservation, `clip=False`).
-   - **Manuscript rule:** The legacy `24/384` and `8/384` numbers are retired as headline counts and reported strictly side-by-side with corrected `18/384` and `1/384` in the erratum/ablation table.
+   - **Manuscript rule:** Do not cite `18/384` or `1/384` until reproduced from `responses.jsonl` and `hypobench_real.zip`.
 
-2. **Bug B — Centered residualization erases real quality edges under equal or unequal lengths (and attenuates slopes when ties remain in the fit):**  
-   Subtracting the fitted `intercept` (`score - (intercept + slope * words_diff)`) re-centers the residual mean to `0` on `train`, collapsing a true constant quality advantage (`score = 0.4 + 0.5 * wd + eps`, true win share Phi(0.4) ~= 0.6554) down to chance (`~0.500`, `0.00` power in `stage3_length_stress.csv` Regimes 2 and 4). Furthermore, retaining 50% raw ties in the OLS fit halves the fitted slope, leaving `0.9415` false-positive win share under `pair_tie_preserving` alone (Regime 5).
+2. **Bug B — Centered-confounder subtraction leaves `E[Z_train] @ slope` under unequal lengths (and retaining raw ties biases the slope):**  
+   In `src/claim_core.py:197,222,229`, `fit()` fits L2-penalized slopes (`RIDGE_ALPHA = 1.0`, line 46) against `Z_centered = Z - mean(Z_train)` and `vals - mean(vals)`, and `transform()` returns `vals - (Z_centered @ slope)` with default `clip=True` (no intercept subtraction). Under equal lengths (`E[words_diff] = 0`, Regime 2 `2_equal_len_edge04`), `v2.6.2` preserves the true quality edge (`1.00` rejection rate, mean win share `0.6574`). Under unequal lengths (`E[words_diff] = 10.0`, Regime 3 `3_unequal_len_null`), subtracting `Z_centered @ slope` leaves the full length-mean bias `E[Z_train] @ slope` inside every residual, producing `1.00` false rejections (mean win share `1.0000`). Measured sweep (`claude_step2_probe.py`, pure length score, no edge): `mu=0 -> 0.487`, `mu=2 -> 0.831` (certifies), `mu=5 -> 0.993` (certifies), `mu=10 -> 1.000` (certifies).
 
 ---
 
-## 2. `v2.7.0` (Option A Hardening) Changes & Red-Team Results
+## 2. `v2.7.0` Changes & Red-Team Fixes (2026-12-24 & 2026-12-29)
 
-`src/claim_v270.py` implements uncentered slope-only residualization (`score - C @ slope`) with pairwise raw-tie exclusion in `fit()` and preservation (`NaN`) in `transform(..., clip=False)`, hardened via Option A after red-teaming commit `d8532ac` (`sims/redteam_v270_probe.py`):
+`src/claim_v270.py` implements uncentered slope-only residualization (`score - C @ slope`) with pairwise raw-tie exclusion in `fit()` and preservation (`NaN`) in `transform(..., clip=False)`:
 
-- **Guard #1 (Discrete / Ordinal / Integer-Lattice Refusal):** Upgraded beyond `n_unique < 3` to refuse `n_unique_fit < 20`, point-mass dominance (`top1 >= 0.25` or `top2 >= 0.50`, defeating binary + 1 jittered point), and coarse integer lattices (`>= 99%` exact integers with `1 / scale_eff >= 0.15`, refusing Poisson/Skellam count-diffs and 5-point Likert diffs).
-- **Guard #4 (Heavy-Tail / Outlier Scale Guard):** Computes `mad_sd = 1.4826 * MAD(resid_lin)` and `tail_scale_ratio = resid_sd / mad_sd`, refusing continuous features with `tail_scale_ratio > 1.50` and normalizing leverage/nonlinearity bounds by `min(resid_sd, mad_sd)`. Eliminates 1% outlier contamination (`20.6% -> 0.0%` FWER on linear; `100% -> 0.0%` on `log1p`) and tail heteroskedasticity (`22.4% -> 0.0%`).
-- **Code Bug 8 Fix (Constant / Unidentifiable Confounder):** Zero-variance confounder columns are excluded from `lstsq` (slope fixed to `0.0`) so constant non-zero confounders cannot steal the intercept; constant non-zero `train` confounders (or constant-zero `train` confounders that become non-zero in `eval`) fail closed (`certifiable=False`).
-- **Code Bug 9 Fix (`transform()` Type Guard):** Enforces `_is_valid_numeric_series` in `transform()`, rejecting boolean score series with `TypeError`.
-- **Ridge Shrinkage Guard:** Refuses `ridge_alpha > 0.0` for certification (`certifiable=False`, raising `ValueError` unless `allow_ridge=True`), eliminating L2 slope-attenuation bias (`42.7% -> 0.0%` FWER at `ridge_alpha=1500`).
+- **Guard #1 (Discrete / Ordinal / Coarse-Lattice Refusal, conservative):** Refuses `n_unique_fit < 20`, point-mass dominance (`top1 >= 0.25` or `top2 >= 0.50`), exact integers with `1 / scale_eff >= 0.15`, and (2026-12-29 fix for V3/V3b) any coarse uniform lattice anchored at the sample mode using the **mode positive gap** (`step / scale_eff >= 0.15`, `>= 99%` on-grid), blocking scaled/half-integer count diffs even with jittered outlier rows.
+- **Guard #4 (Heavy-Tail / Outlier Scale Guard, conservative):** Computes `mad_sd = 1.4826 * MAD(resid_lin)` and `tail_scale_ratio = resid_sd / mad_sd`, refusing continuous features with `tail_scale_ratio > 1.50`.
+- **V4 Fix (Fail-Closed Eval Confounders, 2026-12-29):** `transform()` refuses missing/non-finite eval confounders unless `allow_missing_confounders=True`.
+- **V1 Warning (Eval Confounder Shift Interpretation Warning, 2026-12-29):** `transform()` emits a `UserWarning` and populates `last_transform_warnings_` if `eval_C` shifts in mean (`|z| > 0.50`) or falls outside train `[q01, q99]` on `> 5%` of rows.
+- **Code Bug 8 & 9 & Ridge Guards:** Zero-variance confounders excluded from `lstsq` (constant non-zero train confounders fail closed); boolean feature series rejected in `transform()`; `ridge_alpha > 0.0` refused for certification.
+- **C1 Fix (`sims/v2_partb_analyze.py`, 2026-12-29):** Score cache keyed on `sha256(hid, sha256(code), texts_sha256, sandbox_sha256)` with stored-key verification on read.
+- **S1 Fix (`sims/sandbox_run.py`, 2026-12-29):** Replaced in-process AST denylist + `exec()` with a fail-closed OS-isolation wrapper requiring `docker`, `podman`, or Linux `bwrap` (no network, empty env, read-only input mounts, CPU/memory/timeout limits, output length and type validation). **Stage 4 scoring remains blocked** until the escape probe is executed inside a real Linux `docker`/`podman`/`bwrap` runtime and fails to read the canary.
 
 ---
 
@@ -38,22 +60,21 @@ Auditing `v2.6.2` (`src/claim_core.py`) on real LLM hypothesis evaluations and u
 
 | Regime | Null? | `raw` Rej (Share) | `v262_legacy` Rej (Share) | `pair_tie_preserving` Rej (Share) | `v270_optA` Accept / Rej (Share) |
 |---|:---:|---:|---:|---:|---:|
-| `1_equal_len_null` | Yes | 0.00 (0.500) | 0.00 (0.501) | 0.00 (0.501) | **1.00 / 0.00** (0.501) |
-| `2_equal_len_edge04` | No | 0.41 (0.560) | 0.00 (0.502) | 0.00 (0.502) | **0.99 / 0.99** (0.656) |
-| `3_unequal_len_null` | Yes | 1.00 (0.968) | 0.00 (0.500) | 0.00 (0.500) | **1.00 / 0.00** (0.502) |
-| `4_unequal_len_edge04` | No | 1.00 (0.977) | 0.00 (0.499) | 0.00 (0.499) | **1.00 / 1.00** (0.654) |
-| `5_sparse_50pct_ties_null` | Yes | 1.00 (0.969) | 0.00 (0.483) | 1.00 (0.942) | **1.00 / 0.00** (0.501) |
-| `6_nonlinear_log1p_null` | Yes | 1.00 (0.959) | 0.00 (0.506) | 0.00 (0.506) | **0.00 / 0.00** *(refused)* |
-| `7_poisson_count_null` | Yes | 1.00 (0.643) | 0.00 (0.497) | 0.99 (0.590) | **0.00 / 0.00** *(refused)* |
-| `8_outliers_1pct_linear_null` | Yes | 1.00 (0.964) | 0.11 (0.506) | 0.11 (0.506) | **0.00 / 0.00** *(refused)* |
+| `1_equal_len_null` | Yes | 0.00 (0.500) | 0.01 (0.502) | 0.01 (0.502) | **1.00 / 0.00** (0.501) |
+| `2_equal_len_edge04` | No | 0.41 (0.560) | 1.00 (0.657) | 1.00 (0.657) | **0.99 / 0.99** (0.656) |
+| `3_unequal_len_null` | Yes | 1.00 (0.968) | 1.00 (1.000) | 1.00 (1.000) | **1.00 / 0.00** (0.502) |
+| `4_unequal_len_edge04` | No | 1.00 (0.977) | 1.00 (1.000) | 1.00 (1.000) | **1.00 / 1.00** (0.654) |
+| `5_sparse_50pct_ties_null` | Yes | 1.00 (0.969) | 1.00 (0.750) | 1.00 (0.999) | **1.00 / 0.00** (0.501) |
+| `6_nonlinear_log1p_null` | Yes | 1.00 (0.959) | 1.00 (0.981) | 1.00 (0.981) | **0.00 / 0.00** *(refused)* |
+| `7_poisson_count_null` | Yes | 1.00 (0.643) | 1.00 (0.626) | 1.00 (0.644) | **0.00 / 0.00** *(refused)* |
+| `8_outliers_1pct_linear_null` | Yes | 1.00 (0.964) | 1.00 (1.000) | 1.00 (0.995) | **0.00 / 0.00** *(refused)* |
 
 ---
 
-## 4. Explicit Scope & Non-Claims (Mandatory for Manuscript)
+## 4. Explicit Scope & Non-Claims
 
-- **Length bias is NOT solved in general.** Linear residualization cannot debias discrete count-difference features (which suffer MNAR `y == 0` truncation), ordinal Likert scales, nonlinear length curves, or small-sample training splits (`HypoBench` train `n = 200 < MIN_FIT_N = 1000`).
-- **`claim_v270` is strictly a fail-closed secondary diagnostic** restricted to continuous, light-tailed, homoskedastic, i.i.d. linear features with `n_fit >= 1000` and bounded length leverage (`bias_z <= 0.05`).
-- **Known out-of-scope residual assumptions (documented transparently):**
-  1. Clustered training splits (e.g., high-ICC shared `post_id`s without deduplicating train to 1 pair/post) underestimate homoskedastic OLS slope SE (`15.4%` cond. FWER in `redteam_v270_probe.py` Attack 4b).
+- **Length bias is NOT solved in general.** Linear residualization does not certify a mean quality edge beyond length, and does not cover discrete count-difference features, ordinal Likert scales, nonlinear length curves, or small-sample training splits (`HypoBench` train `n = 200 < MIN_FIT_N = 1000`).
+- **Known out-of-scope residual assumptions:**
+  1. Clustered training splits (e.g., high-ICC shared `post_id`s without deduplicating train to 1 pair/post) underestimate homoskedastic OLS slope SE (`15.3%` cond. FWER, `19/124` accepted, `9.5%` uncond. in `redteam_v270_probe.py` Attack 4b).
   2. High-noise nonlinearities below the `NONLIN_ALPHA = 0.001` F-test power floor (`log1p` with `noise = 4.0` at `n_train = 2000`, Attack 5).
   3. Zero-mean heavily skewed evaluation confounders (`mean(C_eval) == 0` with asymmetric tails, Attack 6).

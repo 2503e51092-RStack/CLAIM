@@ -4,11 +4,22 @@ CLAIM v2.7.0 Sanitizer Module — Option A Hardened Fail-Closed Secondary Diagno
 (frozen v2.6.2 `src/claim_core.py`, `src/claim_fast.py`, and `src/claim_cli.py`
 remain completely untouched).
 
+Formal Null Hypothesis & Estimand (post-attack spec change, 2026-12-29):
+  - Null: "pairwise win share of length-adjusted scores <= 0.55, conditional on
+    the train-fitted linear term, among raw non-ties."
+  - Because the downstream gate is an exact binomial sign test on `san > 0`,
+    it certifies a win share, NOT a mean "quality edge beyond length" (which
+    requires untestable symmetry assumptions). Report mean adjusted difference
+    with an interval only as a secondary descriptive result.
+  - Exactness assumptions:
+      1. Train split is disjoint from eval split (enforced by ledger).
+      2. Eval pairs are independent.
+      3. The raw-tie rule (`|raw| < tie_tol` excluded) is fixed in advance.
+
 Implements uncentered slope-only linear residualization with fail-closed guards:
   1. Uncentered slope-only residualization (keeps intercept): fits
      `score = intercept + confounder @ slope + eps` strictly on `train`
-     and returns `score - confounder @ slope`, preserving the intercept even
-     when one side is systematically longer (`E[words_diff] != 0`).
+     and returns `score - confounder @ slope`.
   2. Pairwise raw-tie preservation (both fit and transform):
      - `fit(..., drop_raw_ties=True)` (default) excludes raw ties
        (`|raw| < tie_tol`) from slope estimation.
@@ -16,14 +27,15 @@ Implements uncentered slope-only linear residualization with fail-closed guards:
        non-finite raw entries as `NaN`; `clip=False` is the default.
      - `binarize_pairwise_v270` marks every raw tie (`|raw| < tol` or
        non-finite) as `non_tie=False`.
-  3. Discrete / ordinal / integer-lattice score guard (Guard #1, Option A):
-     Linear residualization cannot debias binary, sign-valued, ordinal Likert,
-     or coarse integer count-difference scores. Refuses any feature with:
+  3. Discrete / ordinal / coarse-lattice score guard (Guard #1, deliberately
+     conservative refusal; not required for type-I validity of the win-share
+     null among fixed raw non-ties):
        - `n_unique_fit < MIN_UNIQUE_CONTINUOUS` (20), OR
        - top-1 mass >= `MAX_SINGLE_VALUE_MASS` (0.25) or top-2 mass >=
          `MAX_TOP2_VALUE_MASS` (0.50) (blocks jittered-binary bypasses), OR
-       - >= 99% exact integers with coarse lattice step `1 / resid_sd >= 0.15`
-         (blocks Skellam / Poisson count-diff features).
+       - >= 99% of values lie on a coarse uniform lattice anchored at the sample
+         mode with mode positive gap `step / scale_eff >= 0.15` (blocks integer
+         and float-scaled Poisson/Skellam count-diffs, even with jittered outliers).
   4. Constant / unidentifiable confounder guard (Code Bug 8 fix):
      Zero-variance confounder columns are excluded from `lstsq` (slope = 0.0)
      so a constant non-zero confounder cannot steal the intercept. If a
@@ -35,27 +47,33 @@ Implements uncentered slope-only linear residualization with fail-closed guards:
      for certification (unless `allow_ridge=True` for diagnostics), and
      `(|mean(C)| @ slope_se_vec) / min(resid_sd, mad_sd) <= MAX_SLOPE_SHIFT_Z`
      (`0.05`) on both `train` and `eval`.
-  6. Heavy-tail / outlier scale guard (Guard #4, Option A):
-     Checks `tail_scale_ratio = resid_sd / mad_sd <= MAX_TAIL_SCALE_RATIO`
-     (`1.50`), where `mad_sd = 1.4826 * median(|r - median(r)|)`. Blocks
-     outlier contamination and severe tail heteroskedasticity that otherwise
-     inflate `resid_sd` and blind leverage/nonlinearity tests.
-  7. Residual-SD-scaled nonlinearity guard (Guard #3): tests `[1, C]` vs
+  6. Heavy-tail / outlier scale guard (Guard #4, deliberately conservative
+     refusal): checks `tail_scale_ratio = resid_sd / mad_sd <= MAX_TAIL_SCALE_RATIO`
+     (`1.50`), where `mad_sd = 1.4826 * median(|r - median(r)|)`.
+  7. Residual-SD-scaled nonlinearity guard (Guard #3, deliberately conservative
+     refusal / interpretation guard): tests `[1, C]` vs
      `[1, C, c_std^2, sign(c)*log1p(|c|)]` via F-test and measures
      `nonlin_rms_z = sqrt(mean((yhat_nl - yhat_lin)^2)) / min(resid_sd, mad_sd)`.
-  8. Strict type & fail-closed `transform()` guard (Code Bug 9 fix):
+  8. Eval confounder missingness & distribution-shift guard (V4 fail-closed +
+     V1 interpretation warning):
+     - `transform()` refuses missing/non-finite eval confounders unless
+       `allow_missing_confounders=True`.
+     - `transform()` emits a `UserWarning` and records shift telemetry in
+       `last_transform_warnings_` if `eval_C` shifts in mean (`|z| > 0.50`) or
+       exceeds train `[q01, q99]` on `> 5%` of rows (because mild curvature plus
+       length shift can still reflect length even under the win-share null).
+  9. Strict type & fail-closed `transform()` guard (Code Bug 9 fix):
      Enforces `_is_valid_numeric_series` on every feature in `transform()` and
      refuses any feature with `certifiable=False` unless `allow_uncertifiable=True`.
 
-Explicit Scope & Non-Claims (Option A):
+Explicit Scope & Non-Claims:
   - `claim_v270` is a **fail-closed secondary diagnostic** for continuous,
     light-tailed, homoskedastic, i.i.d. linear features with `n_fit >= 1000`.
-  - It does **not** solve length bias in general (it intentionally refuses
-    discrete count-diffs, Likert scales, heavy-tailed features, nonlinear
-    effects, small-N benchmarks such as HypoBench `n=200`, and high-leverage
-    splits).
-  - Clustered training sets and zero-mean skewed evaluation confounders remain
-    explicitly out of scope (documented as residual assumptions).
+  - It does **not** certify a mean "quality edge beyond length" and does not
+    solve length bias in general (it intentionally refuses discrete count-diffs,
+    Likert scales, heavy-tailed features, nonlinear effects, small-N benchmarks
+    such as HypoBench `n=200`, and high-leverage splits).
+  - Clustered training sets remain explicitly out of scope.
   - `src/claim_cli.py` remains untouched on frozen v2.6.2 `claim_core.py`.
 """
 from __future__ import annotations
@@ -118,6 +136,10 @@ class SanitizerV270Params:
     linear_assumption_flagged: bool
     certifiable: bool
     constant_confounder_mask: List[bool]
+    train_c_mean_vec: List[float]
+    train_c_std_vec: List[float]
+    train_c_q01_vec: List[float]
+    train_c_q99_vec: List[float]
 
 
 class TextLengthSanitizerV270:
@@ -169,6 +191,7 @@ class TextLengthSanitizerV270:
         self.confounder_medians_: Dict[str, float] = {}
         self.feature_cols_: List[str] = []
         self.params_: Dict[str, SanitizerV270Params] = {}
+        self.last_transform_warnings_: Dict[str, List[str]] = {}
         self.fitted_: bool = False
 
     @staticmethod
@@ -221,23 +244,58 @@ class TextLengthSanitizerV270:
 
     @staticmethod
     def _check_integer_lattice(y_fit: np.ndarray, scale_eff: float) -> Tuple[bool, str]:
-        """Post-fit check for coarse integer count-difference lattices (e.g. Skellam / Poisson)."""
+        """Post-fit check for coarse uniform lattices (integers or float-scaled count diffs).
+
+        Uses the mode positive gap among rounded unique values and anchors at the
+        sample mode so a few jittered outliers cannot defeat detection.
+        Deliberately conservative refusal under the win-share null.
+        """
         if scale_eff <= 1e-18 or len(y_fit) == 0:
             return False, ""
+        # Fast exact-integer check (unchanged behavior for unscaled Poisson/Skellam)
         int_frac = float(np.mean(np.abs(y_fit - np.round(y_fit)) <= 1e-9))
-        step_z = 1.0 / scale_eff
-        if int_frac >= INT_LATTICE_FRAC and step_z >= INT_LATTICE_MIN_STEP_Z:
-            return True, f"integer_lattice(int_frac={int_frac:.3f},step_z={step_z:.3f})"
+        int_step_z = 1.0 / scale_eff
+        if int_frac >= INT_LATTICE_FRAC and int_step_z >= INT_LATTICE_MIN_STEP_Z:
+            return True, f"integer_lattice(int_frac={int_frac:.3f},step_z={int_step_z:.3f})"
+
+        # General coarse uniform lattice check (mode gap + mode anchor; jitter-resistant)
+        y_round = np.round(y_fit, 9)
+        u_vals, u_counts = np.unique(y_round, return_counts=True)
+        if len(u_vals) < 2:
+            return False, ""
+        pos_diffs = np.diff(u_vals)
+        pos_diffs = pos_diffs[pos_diffs > 1e-9]
+        if len(pos_diffs) == 0:
+            return False, ""
+        gap_bins, gap_counts = np.unique(np.round(pos_diffs, 6), return_counts=True)
+        mode_step = float(gap_bins[int(np.argmax(gap_counts))])
+        if mode_step <= 1e-9:
+            return False, ""
+        step_z = mode_step / scale_eff
+        if step_z < INT_LATTICE_MIN_STEP_Z:
+            return False, ""
+        anchor = float(u_vals[int(np.argmax(u_counts))])
+        k = (y_fit - anchor) / mode_step
+        on_grid = float(np.mean(np.abs(k - np.round(k)) <= 1e-5))
+        if on_grid >= INT_LATTICE_FRAC:
+            return True, f"coarse_lattice(step={mode_step:.6g},on_grid={on_grid:.3f},step_z={step_z:.3f})"
         return False, ""
 
-    def _raw_confounder_matrix(self, X: pd.DataFrame) -> np.ndarray:
+    def _raw_confounder_matrix(self, X: pd.DataFrame, fail_on_missing: bool = False) -> np.ndarray:
         cols = []
         for c_col in self.confounder_cols:
             if c_col not in X.columns:
                 raise KeyError(f"Confounder column '{c_col}' missing from input DataFrame.")
             if not self._is_valid_numeric_series(X[c_col]):
                 raise TypeError(f"Confounder column '{c_col}' must be non-boolean numeric.")
-            cols.append(self._impute(X[c_col].to_numpy(), self.confounder_medians_[c_col]))
+            raw_c = np.asarray(X[c_col].to_numpy(), dtype=float)
+            bad_n = int((~np.isfinite(raw_c)).sum())
+            if fail_on_missing and bad_n > 0:
+                raise ValueError(
+                    f"Confounder column '{c_col}' has {bad_n} missing/non-finite value(s) in eval. "
+                    "Pass allow_missing_confounders=True for diagnostic imputation only."
+                )
+            cols.append(self._impute(raw_c, self.confounder_medians_[c_col]))
         return np.column_stack(cols)
 
     def _nonlinearity_test(
@@ -602,6 +660,10 @@ class TextLengthSanitizerV270:
                 linear_assumption_flagged=nl_flag,
                 certifiable=certifiable,
                 constant_confounder_mask=const_mask,
+                train_c_mean_vec=[float(m) for m in c_means],
+                train_c_std_vec=[float(sd) for sd in c_stds],
+                train_c_q01_vec=[float(np.quantile(C_fit[:, j], 0.01)) for j in range(n_conf)],
+                train_c_q99_vec=[float(np.quantile(C_fit[:, j], 0.99)) for j in range(n_conf)],
             )
 
         self.fitted_ = True
@@ -613,16 +675,18 @@ class TextLengthSanitizerV270:
         clip: bool = False,
         preserve_raw_ties: bool = True,
         allow_uncertifiable: bool = False,
+        allow_missing_confounders: bool = False,
     ) -> pd.DataFrame:
         """Return `score - confounder @ slope` (keeping the intercept)."""
         if not self.fitted_:
             raise RuntimeError("Sanitizer must be fitted before calling transform().")
         if X.columns.duplicated().any():
             raise ValueError("Input DataFrame contains duplicate column names.")
+        self.last_transform_warnings_ = {}
         if len(X) == 0:
             return pd.DataFrame(index=X.index, columns=list(self.params_.keys()), dtype=float)
 
-        C_raw = self._raw_confounder_matrix(X)
+        C_raw = self._raw_confounder_matrix(X, fail_on_missing=not allow_missing_confounders)
         out = pd.DataFrame(index=X.index)
 
         for col, p in self.params_.items():
@@ -675,6 +739,34 @@ class TextLengthSanitizerV270:
                     f"Feature '{col}' eval split fails the leverage-adjusted slope uncertainty guard "
                     f"(eval_bias_z={eval_bias_z:.4f} > max_slope_shift_z={self.max_slope_shift_z:.4f}). "
                     "Pass allow_uncertifiable=True for diagnostics only."
+                )
+
+            # V1 interpretation warning: mild curvature + eval length shift can still reflect
+            # length under the win-share null; warn when eval confounders shift materially vs train.
+            shift_msgs: List[str] = []
+            if len(eval_C) > 0:
+                for j, is_const in enumerate(p.constant_confounder_mask):
+                    if is_const:
+                        continue
+                    tr_sd = p.train_c_std_vec[j]
+                    if tr_sd <= 1e-12:
+                        continue
+                    col_j = eval_C[:, j]
+                    mean_shift_z = abs(float(np.mean(col_j)) - p.train_c_mean_vec[j]) / tr_sd
+                    out_frac = float(np.mean((col_j < p.train_c_q01_vec[j]) | (col_j > p.train_c_q99_vec[j])))
+                    if mean_shift_z > 0.50 or out_frac > 0.05:
+                        msg = (
+                            f"eval_confounder_shift({self.confounder_cols[j]}: "
+                            f"mean_shift_z={mean_shift_z:.2f},outside_train_q01_q99={out_frac:.3f})"
+                        )
+                        shift_msgs.append(msg)
+            self.last_transform_warnings_[col] = shift_msgs
+            if shift_msgs:
+                warnings.warn(
+                    f"Feature '{col}' interpretation warning: {'; '.join(shift_msgs)}. "
+                    "A mild nonlinear length effect may still influence the adjusted win share.",
+                    UserWarning,
+                    stacklevel=2,
                 )
 
             slopes = np.asarray(p.slope_vec, dtype=float)

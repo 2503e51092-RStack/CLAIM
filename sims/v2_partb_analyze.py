@@ -448,6 +448,42 @@ def stage_audit_responses(resp_path: pathlib.Path, out_dir: pathlib.Path) -> Non
 # Subcommand 2: score (POSIX-only via sims/sandbox_run.py, repaired superset)
 # =============================================================================
 
+def compute_score_cache_key(
+    hid: str,
+    code: str,
+    texts_sha256: str,
+    sandbox_sha256: str,
+) -> str:
+    """Content-addressed cache key over hypothesis id, code, task texts, and sandbox runner."""
+    code_sha = hashlib.sha256(code.encode("utf-8")).hexdigest()
+    payload = json.dumps(
+        [hid, code_sha, texts_sha256, sandbox_sha256],
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def load_cached_score_entry(
+    cache_dir: pathlib.Path,
+    cache_key: str,
+) -> Optional[dict]:
+    """Load a cached score entry only if its stored cache_key matches."""
+    cf = cache_dir / f"{cache_key}.json"
+    if not cf.exists():
+        return None
+    try:
+        data = json.loads(cf.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(data, dict) or data.get("cache_key") != cache_key:
+        return None
+    return data
+
+
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
 def stage_score(
     resp_path: pathlib.Path,
     cache_dir: pathlib.Path,
@@ -458,7 +494,7 @@ def stage_score(
     if os.name != "posix":
         raise RuntimeError(
             "HARD RULE #5 VIOLATION BLOCKED: `score` must run on POSIX (Linux/WSL/Kaggle) "
-            "with `resource` limits via sims/sandbox_run.py. Never run untrusted code on Windows."
+            "with isolated container/bwrap sandbox via sims/sandbox_run.py. Never run untrusted code on Windows."
         )
     import resource as _res  # noqa: F401
 
@@ -477,22 +513,29 @@ def stage_score(
     hyps, excl, _ = load_hyps(resp_path, parse_mode="repaired")
     sandbox = ROOT / "sims" / "sandbox_run.py"
     if not sandbox.exists():
-        raise FileNotFoundError(f"Missing POSIX sandbox runner: {sandbox}")
+        raise FileNotFoundError(f"Missing sandbox runner: {sandbox}")
+    sandbox_sha = _sha256_bytes(sandbox.read_bytes())
 
     scored = 0
     cached = 0
     with tempfile.TemporaryDirectory() as td_texts:
         task_text_files: Dict[str, pathlib.Path] = {}
+        task_text_shas: Dict[str, str] = {}
         for tname, tlist in texts_by_task.items():
             tf = pathlib.Path(td_texts) / f"{tname}_texts.json"
-            tf.write_text(json.dumps(tlist), encoding="utf-8")
+            payload = json.dumps(tlist).encode("utf-8")
+            tf.write_bytes(payload)
             task_text_files[tname] = tf
+            task_text_shas[tname] = _sha256_bytes(payload)
 
         for h in hyps:
-            out_f = cache_dir / f"{hashlib.md5(h['hid'].encode()).hexdigest()}.json"
-            if out_f.exists():
+            cache_key = compute_score_cache_key(
+                h["hid"], h["code"], task_text_shas[h["task"]], sandbox_sha
+            )
+            if load_cached_score_entry(cache_dir, cache_key) is not None:
                 cached += 1
                 continue
+            out_f = cache_dir / f"{cache_key}.json"
             with tempfile.TemporaryDirectory() as td_code:
                 cf = pathlib.Path(td_code) / "c.py"
                 cf.write_text(h["code"], encoding="utf-8")
@@ -511,7 +554,16 @@ def stage_score(
                 except Exception as exc:
                     sc, st = None, f"err:{type(exc).__name__}"
             out_f.write_text(
-                json.dumps({"hid": h["hid"], "task": h["task"], "status": st, "scores": sc}),
+                json.dumps({
+                    "cache_key": cache_key,
+                    "hid": h["hid"],
+                    "code_sha256": _sha256_bytes(h["code"].encode("utf-8")),
+                    "texts_sha256": task_text_shas[h["task"]],
+                    "sandbox_sha256": sandbox_sha,
+                    "task": h["task"],
+                    "status": st,
+                    "scores": sc,
+                }),
                 encoding="utf-8",
             )
             scored += 1
@@ -754,6 +806,18 @@ def stage_analyze(
 
     rw_rng = np.random.default_rng(RW_SEED)
 
+    sandbox_path = ROOT / "sims" / "sandbox_run.py"
+    sandbox_sha = _sha256_bytes(sandbox_path.read_bytes()) if sandbox_path.exists() else ""
+    task_text_shas: Dict[str, str] = {}
+    for tname, tk in tasks.items():
+        all_t: List[str] = []
+        for s in ("train", "cal", "test", "ood"):
+            sp = tk["splits"][s]
+            all_t.extend(sp["a"])
+            if sp["b"] is not None:
+                all_t.extend(sp["b"])
+        task_text_shas[tname] = _sha256_bytes(json.dumps(all_t).encode("utf-8"))
+
     for model_name, resp_path, cache_dir in model_specs:
         for parse_mode in ("repaired", "strict"):
             hyps, call_excl, _ = load_hyps(resp_path, parse_mode=parse_mode)
@@ -771,14 +835,16 @@ def stage_analyze(
 
                 sc_valid: Dict[str, np.ndarray] = {}
                 for h in H_t:
-                    cf = cache_dir / f"{hashlib.md5(h['hid'].encode()).hexdigest()}.json"
-                    if not cf.exists():
+                    cache_key = compute_score_cache_key(
+                        h["hid"], h["code"], task_text_shas[tname], sandbox_sha
+                    )
+                    d = load_cached_score_entry(cache_dir, cache_key)
+                    if d is None:
                         exclusions_rows.append(dict(
                             model=model_name, job_id=h["job_id"], task=tname, arm=h["arm"], seed=h["seed"],
                             hid=h["hid"], stage="score", parse_mode=parse_mode, reason="missing_cache",
                         ))
                         continue
-                    d = json.loads(cf.read_text(encoding="utf-8"))
                     if d.get("status") != "ok" or d.get("scores") is None:
                         exclusions_rows.append(dict(
                             model=model_name, job_id=h["job_id"], task=tname, arm=h["arm"], seed=h["seed"],
