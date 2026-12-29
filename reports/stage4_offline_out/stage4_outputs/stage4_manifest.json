@@ -1,0 +1,64 @@
+{
+  "split_seed": 20261225,
+  "rw_seed": 20261226,
+  "b_rw": 2000,
+  "tasks": {
+    "dreaddit": {
+      "kind": "single",
+      "sizes": {
+        "train": 200,
+        "cal": 250,
+        "test": 250,
+        "ood": 500
+      },
+      "n_ood_dropped_overlap": 0
+    },
+    "gptgc_detect": {
+      "kind": "single",
+      "sizes": {
+        "train": 200,
+        "cal": 150,
+        "test": 150,
+        "ood": 173
+      },
+      "n_ood_dropped_overlap": 127
+    },
+    "shp_matched": {
+      "kind": "pair",
+      "sizes": {
+        "train": 5248,
+        "cal": 2711,
+        "test": 2490,
+        "ood": 1654
+      },
+      "n_ood_dropped_overlap": 0
+    },
+    "shp_upward_w4": {
+      "kind": "pair",
+      "sizes": {
+        "train": 3154,
+        "cal": 1309,
+        "test": 1329,
+        "ood": 1987
+      },
+      "n_ood_dropped_overlap": 0
+    }
+  },
+  "aggregate_files": {
+    "audit_gemini-3.8-flash/response_audit.json": "5bf44e26a31c050168c71286286d8c8e5b87fc5996b8b47fb0d003ae6c135af6",
+    "audit_gemini-3.8-flash/response_exclusions.csv": "6d9bfe768e38f8e6e6a909c2c301f387271f2a942a9a1088b556e2cfa52ba65c",
+    "audit_gpt-oss-120b/response_audit.json": "0da3399eba44c1af3d8e25792f0d2422dd404e726c84d77ad748e6d622c7d89c",
+    "audit_gpt-oss-120b/response_exclusions.csv": "31d4f9678debed89ee5635eca8652e6aee0012f790d719f737cbe13669b781d7",
+    "partb_ast_dedup.csv": "f614301ae3c703a1fb9fb0f6f3c2b972caa76d05f92fa1d446d0326379e80784",
+    "partb_bp_verdicts.csv": "854d7e6ea4a49944c57f6fe6ba5ba9d1725441c165e82ee53d8ae2dcbd332d4f",
+    "partb_exclusions_ledger.csv": "b5ade960c7f9313d6c015363a53d8d49fd46a165794bc9767864e12b53c4a4d1",
+    "partb_hypothesis_details.csv": "8f8e90491bb0ef51da2ca2084bce899a6e90e17e5b637332e140ae608dbecc56",
+    "partb_item_churn.csv": "215911fe18d3a2f7e0860d6b9a2030e3fc5ad17c1c0c8587c71c949894290316",
+    "partb_preconditions.csv": "c80080c62b1ea10b6df0d538faa76b66c704ddfeda4b3c13e8816cd570e7bb9b",
+    "partb_primary_totals.csv": "53086026c88ffdb854c00e72a24816f5604a3c1d9b2ae4586c40103bb5a981b0",
+    "partb_rule_summary.csv": "b1d04f918e2ac1716c77c30366a7a1a3c936ef913e68cb796175b9fbe5da797b",
+    "partb_sparse_resid_check.csv": "19ae3f9361e9b7e1b8d12af7ba17301789124f5b1be141187b9ae3d65806875e",
+    "partb_v270_refusals.csv": "e94e7dc70ce85591c31a6d261be100f3358a077b516289d471288c89b7d06b19",
+    "partb_w1_ladder.csv": "335a21b76fb193739d668e846d3b01b28076132ca913f1297a0d79cd6fd42ab6"
+  }
+}

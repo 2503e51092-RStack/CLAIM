@@ -1,0 +1,34 @@
+{
+  "responses_path": "/kaggle/input/datasets/drpashamd4r/claim-v2-stage4-inputs/responses/gemini-3.8-flash/responses_partb.jsonl",
+  "responses_sha256": "7f717bdbb4dffac5795ea997560f3ff4c334555e88718e6ff7c56722f62dd372",
+  "strict": {
+    "n_unique_jobs": 48,
+    "n_resumed_dup_lines": 0,
+    "n_http_200": 48,
+    "n_parse_ok_strict": 40,
+    "n_parse_ok_repaired": 48,
+    "n_repaired_calls": 8,
+    "total_apos_repairs": 15,
+    "bleed_warnings": 0,
+    "ab_max_input_tokens": 0,
+    "total_cost_usd": 0.0,
+    "n_hypotheses": 320,
+    "n_unique_asts": 244,
+    "n_exclusions": 8
+  },
+  "repaired": {
+    "n_unique_jobs": 48,
+    "n_resumed_dup_lines": 0,
+    "n_http_200": 48,
+    "n_parse_ok_strict": 40,
+    "n_parse_ok_repaired": 48,
+    "n_repaired_calls": 8,
+    "total_apos_repairs": 15,
+    "bleed_warnings": 0,
+    "ab_max_input_tokens": 0,
+    "total_cost_usd": 0.0,
+    "n_hypotheses": 384,
+    "n_unique_asts": 298,
+    "n_exclusions": 0
+  }
+}

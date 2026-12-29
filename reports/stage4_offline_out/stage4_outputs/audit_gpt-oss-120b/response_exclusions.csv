@@ -1,0 +1,11 @@
+job_id,task,arm,seed,hid,stage,parse_mode,reason
+shp_upward_w4|C_data|2,shp_upward_w4,C_data,2,,call,strict,strict_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+shp_upward_w4|C_data|3,shp_upward_w4,C_data,3,,call,strict,strict_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+shp_upward_w4|D_lit_data|1,shp_upward_w4,D_lit_data,1,,call,strict,strict_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+shp_upward_w4|D_lit_data|2,shp_upward_w4,D_lit_data,2,,call,strict,strict_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+shp_upward_w4|D_lit_data|3,shp_upward_w4,D_lit_data,3,,call,strict,strict_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+shp_upward_w4|C_data|2,shp_upward_w4,C_data,2,,call,repaired,repaired_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+shp_upward_w4|C_data|3,shp_upward_w4,C_data,3,,call,repaired,repaired_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+shp_upward_w4|D_lit_data|1,shp_upward_w4,D_lit_data,1,,call,repaired,repaired_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+shp_upward_w4|D_lit_data|2,shp_upward_w4,D_lit_data,2,,call,repaired,repaired_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+shp_upward_w4|D_lit_data|3,shp_upward_w4,D_lit_data,3,,call,repaired,repaired_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)

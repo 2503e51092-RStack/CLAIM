@@ -1,0 +1,10 @@
+prediction,parse_mode,verdict,evidence
+B-P1,repaired,SUPPORTED,dreaddit+gptgc uncorr_050=184 -> twosplit_bonf=42 (core_drop=142) -> claim_v262_in=42 (guard_drop=0) -> 2sided=17
+B-P2,repaired,NOT_SUPPORTED,"SHP high-tie(>=50%) broken_by_v1=240/240; raw->v1 entered=94; v1->pair_tie_preserving exited=94, entered=72"
+B-P3,repaired,SUPPORTED,cluster_safe_1pp: ni=0 vs 2s=0; ungrouped: ni=4 vs 2s=3
+B-P3,strict,SUPPORTED,cluster_safe_1pp: ni=0 vs 2s=0; ungrouped: ni=4 vs 2s=3
+B-P4,repaired,SUPPORTED,"6/6 (model, rule) pairs have ungrouped > cluster_safe_1pp"
+B-P4,strict,SUPPORTED,"6/6 (model, rule) pairs have ungrouped > cluster_safe_1pp"
+B-P5,repaired,SUPPORTED,"4/4 (model, m_def) cells satisfy v262_2sided < sqrt_ni and v262_2sided < holm_pooled"
+B-P5,strict,SUPPORTED,"4/4 (model, m_def) cells satisfy v262_2sided < sqrt_ni and v262_2sided < holm_pooled"
+B-P6,dataset_invariant,SUPPORTED,"gptgc_detect full_test: tic_drop=229/300 (0.7633), leakage_collapse=True, post_AI_count=0 (pre=150)"

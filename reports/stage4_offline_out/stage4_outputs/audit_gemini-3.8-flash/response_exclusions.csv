@@ -1,0 +1,9 @@
+job_id,task,arm,seed,hid,stage,parse_mode,reason
+gptgc_detect|A_zeroshot|1,gptgc_detect,A_zeroshot,1,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 30 column 246 (char 4315)
+gptgc_detect|A_zeroshot|2,gptgc_detect,A_zeroshot,2,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 30 column 248 (char 4430)
+gptgc_detect|A_zeroshot|3,gptgc_detect,A_zeroshot,3,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 30 column 248 (char 4399)
+gptgc_detect|B_literature|1,gptgc_detect,B_literature,1,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 30 column 259 (char 5071)
+gptgc_detect|B_literature|2,gptgc_detect,B_literature,2,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 25 column 248 (char 3954)
+gptgc_detect|B_literature|3,gptgc_detect,B_literature,3,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 30 column 248 (char 4876)
+gptgc_detect|C_data|1,gptgc_detect,C_data,1,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 5 column 212 (char 457)
+gptgc_detect|D_lit_data|1,gptgc_detect,D_lit_data,1,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 5 column 205 (char 496)

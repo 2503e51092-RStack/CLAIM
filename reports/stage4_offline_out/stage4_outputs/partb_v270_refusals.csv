@@ -1,0 +1,717 @@
+model,task,arm,seed,hid,v270_available,certifiable,n_fit,n_unique_fit,bias_z,nonlin_rms_z,nonlin_p,reasons
+gemini-3.8-flash,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h1,True,False,200,42,4.586230543993954,0.8268681662914781,0.8798631348286049,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h2,True,False,200,163,0.23901604331245732,0.16871094790871558,0.13802147955447333,small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h3,True,False,200,2,1.8379555160521792,0.10056908363529915,0.9882872945890993,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h4,True,False,200,20,2.294516059422696,0.5692883937932011,0.7846479835795583,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h5,True,False,200,68,1.7191536658849724,2.1615710590808277,0.0016174837864985166,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h6,True,False,200,71,1.4912624435576236,0.40361857891151787,0.7492594392607927,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h7,True,False,200,79,0.19937401775723934,0.1401323534932053,0.14037894274221815,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h8,True,False,200,18,4.534027643616021,0.7992601891762491,0.8848378380285794,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h1,True,False,200,13,13.205295565400604,5.934551607612816,0.45025204544120645,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h2,True,False,200,23,1.7133290661752987,0.4938884155649831,0.7207133389184284,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h3,True,False,200,22,1.7509520225578121,1.0953623704232187,0.21179506685633373,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h4,True,False,200,172,0.2896872481358003,0.7513680796256166,3.971337239000626e-14,small_train;train_leverage;nonlinear
+gemini-3.8-flash,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h5,True,False,200,42,2.9611562384657457,0.43642045220717257,0.9180461145989215,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h6,True,False,200,158,0.20260896698341513,0.1611968400978807,0.08022571066218685,small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h7,True,False,200,2,37.01713503006837,6.751774393817262,0.8772238162579736,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h8,True,False,200,45,0.5450839812366873,1.0401868060047146,1.8709275581937876e-07,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h1,True,False,200,41,2.3985452193639563,0.694862877888942,0.7183500967446588,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h2,True,False,200,53,1.3316145397841086,0.43447966760419215,0.6571799724532188,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h3,True,False,200,14,7.6500415764751395,1.6505895803231483,0.8324753668726779,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h4,True,False,200,17,3.122109020629743,0.7132846839291038,0.8141625144426262,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h5,True,False,200,70,1.9156329696297847,0.5962230451877466,0.682552968306654,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h6,True,False,200,22,1.695539347138637,1.02224197201571,0.23673467561885425,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h7,True,False,200,19,4.036321548332298,0.8114093945614927,0.8528738912759668,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h8,True,False,200,61,1.641479060061616,1.8126266556671011,0.007302099323419201,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,1,dreaddit|B_literature|1|h1,True,False,200,161,0.2086829953115672,0.10199977736910652,0.3888386956840837,small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,1,dreaddit|B_literature|1|h2,True,False,200,73,0.22232844841943228,0.153451220145854,0.15067513226298906,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,1,dreaddit|B_literature|1|h3,True,False,200,12,3.7268239201389224,0.5890800904183168,0.9063229076778079,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,1,dreaddit|B_literature|1|h4,True,False,200,14,2.422171852937526,0.5469240084278477,0.8180558791180744,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,1,dreaddit|B_literature|1|h5,True,False,200,56,1.0929676822373275,0.3763725826669775,0.6264293487898982,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,1,dreaddit|B_literature|1|h6,True,False,200,20,1.6920728908071534,0.9143983385477399,0.31477481006915575,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,1,dreaddit|B_literature|1|h7,True,False,200,60,1.1791108847051894,1.6986369736098272,0.00019812695125446728,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,dreaddit,B_literature,1,dreaddit|B_literature|1|h8,True,False,200,19,3.7093311684037804,0.8220492689885452,0.8241138628215721,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,2,dreaddit|B_literature|2|h1,True,False,200,156,0.20622485402400081,0.13755550240253744,0.1709325867408709,small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,2,dreaddit|B_literature|2|h2,True,False,200,73,0.22232844841943228,0.153451220145854,0.15067513226298906,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,2,dreaddit|B_literature|2|h3,True,False,200,12,3.7268239201389224,0.5890800904183168,0.9063229076778079,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,2,dreaddit|B_literature|2|h4,True,False,200,15,2.1509730289048283,0.5315936512273095,0.7861320276431996,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,2,dreaddit|B_literature|2|h5,True,False,200,78,0.7835696283168688,0.15039919938529944,0.8649595297005643,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,2,dreaddit|B_literature|2|h6,True,False,200,20,1.6920728908071534,0.9143983385477399,0.31477481006915575,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,2,dreaddit|B_literature|2|h7,True,False,200,60,1.1791108847051894,1.6986369736098272,0.00019812695125446728,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,dreaddit,B_literature,2,dreaddit|B_literature|2|h8,True,False,200,19,3.7093311684037804,0.8220492689885452,0.8241138628215721,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,3,dreaddit|B_literature|3|h1,True,False,200,156,0.20622485402400081,0.13755550240253744,0.1709325867408709,small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,3,dreaddit|B_literature|3|h2,True,False,200,73,0.20186662356397395,0.11278756730308868,0.29051179635872965,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,3,dreaddit|B_literature|3|h3,True,False,200,12,3.7268239201389224,0.5890800904183168,0.9063229076778079,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,3,dreaddit|B_literature|3|h4,True,False,200,15,2.1509730289048283,0.5315936512273095,0.7861320276431996,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,3,dreaddit|B_literature|3|h5,True,False,200,80,0.9227913510980118,0.22187749736899642,0.7963259699677105,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,3,dreaddit|B_literature|3|h6,True,False,200,60,1.1791108847051894,1.6986369736098272,0.00019812695125446728,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,dreaddit,B_literature,3,dreaddit|B_literature|3|h7,True,False,200,19,3.7093311684037804,0.8220492689885452,0.8241138628215721,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,B_literature,3,dreaddit|B_literature|3|h8,True,False,200,27,51.723806093114725,25.764919740497554,0.37484446702056806,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,1,dreaddit|C_data|1|h1,True,False,200,73,0.7892545093490025,0.22570093261142457,0.7244731588980613,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,1,dreaddit|C_data|1|h2,True,False,200,14,2.0051078818689905,2.5867121857834654,0.0011389320494564882,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,1,dreaddit|C_data|1|h3,True,False,200,41,1.348747333759477,0.6117339645966277,0.4436074985442764,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,1,dreaddit|C_data|1|h4,True,False,200,161,0.2638694139128852,0.10109613140358993,0.5602916191893583,small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,1,dreaddit|C_data|1|h5,True,False,200,66,4.032962191143137,1.7829181315954021,0.46205937669240515,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,1,dreaddit|C_data|1|h6,True,False,200,54,1.5057379812361822,0.6683713780363337,0.4591518793211061,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,1,dreaddit|C_data|1|h7,True,False,200,17,2.870730630466642,1.139681293849874,0.5367947507815343,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,1,dreaddit|C_data|1|h8,True,False,200,20,4.410555947722468,1.9131072788454753,0.475622259466177,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,2,dreaddit|C_data|2|h1,True,False,200,14,1.3655940780216678,1.2727025112562014,0.030845766415478114,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,2,dreaddit|C_data|2|h2,True,False,200,44,4.655562173007627,1.1254595797824172,0.7943543914526896,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,2,dreaddit|C_data|2|h3,True,False,200,167,0.19937401775723934,0.13593334394481674,0.15780295434199523,small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,2,dreaddit|C_data|2|h4,True,False,200,28,1.9987664233134201,1.1198455355279417,0.28851708116918806,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,2,dreaddit|C_data|2|h5,True,False,200,57,5.000484425561164,2.7068419063590556,0.31353720995744366,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,2,dreaddit|C_data|2|h6,True,False,200,25,1.9895881596930274,0.8617807103446027,0.476622491893283,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,2,dreaddit|C_data|2|h7,True,False,200,7,3.092757973510126,2.9928261176939936,0.02338336119810922,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,2,dreaddit|C_data|2|h8,True,False,200,16,8.872476281823907,3.739888477296458,0.4957755660862294,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,3,dreaddit|C_data|3|h1,True,False,200,46,35.343403242277404,15.067376786760684,0.4878464328805904,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,3,dreaddit|C_data|3|h2,True,False,200,35,1.813050670662019,1.047090935335967,0.26678832085449034,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,3,dreaddit|C_data|3|h3,True,False,200,11,2.163680783046706,0.8982956729218754,0.506316704117727,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,3,dreaddit|C_data|3|h4,True,False,200,10,4.520924951625187,2.102055703271551,0.4255448259105171,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,3,dreaddit|C_data|3|h5,True,False,200,52,1.7968475820532914,1.320699730807461,0.11658301742641287,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,3,dreaddit|C_data|3|h6,True,False,200,77,1.3040748738323862,0.2699779752319629,0.8446840161544563,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,3,dreaddit|C_data|3|h7,True,False,200,10,3.194521591804786,1.096832558755763,0.6281526356251393,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,C_data,3,dreaddit|C_data|3|h8,True,False,200,60,3.137645025707993,0.9108402213235882,0.7173762480265815,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h1,True,False,200,66,0.5566341376516829,0.21550764842297207,0.553444292231422,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h2,True,False,200,18,2.303048384979974,1.996414351470262,0.04967107319207839,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h3,True,False,200,29,21.64601028806398,6.14006229171577,0.7282451266508261,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h4,True,False,200,16,1.88357266800943,3.3750294995069527,1.3368848941450626e-06,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h5,True,False,200,18,14.962596425466312,2.869638847441563,0.8651604353975038,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h6,True,False,200,31,2.1451599364410727,0.8956752575653589,0.5023845101140905,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h7,True,False,200,82,4.2598735369818765,1.251896329537355,0.7114656682380898,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h8,True,False,200,43,2.3689298818181093,0.8731045148000045,0.5850995610318204,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h1,True,False,200,17,1.2654406988359583,1.2825583139756793,0.016119203364413134,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h2,True,False,200,29,1716.2751576866497,609.1204246408741,0.6084193649508726,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h3,True,False,200,40,6.144103657779837,2.5568108570320573,0.5047008304951015,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h4,True,False,200,31,4.917950385097918,1.5010571211884949,0.6926330345878969,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h5,True,False,200,14,1.7601583865598276,1.0033345581491562,0.2761092851309621,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h6,True,False,200,59,3.1760480263392408,0.46196689547487424,0.9200900619305805,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h7,True,False,200,167,0.19937401775723934,0.13183707168703307,0.17625431673020114,small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h8,True,False,200,7,4.297584046791532,1.3078914110091857,0.6941158222812226,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h1,True,False,200,62,0.8949248103203475,0.40028217583480824,0.453671036447596,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h2,True,False,200,9,2.628293453601796,0.9170820798647021,0.6186334918761746,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h3,True,False,200,25,2.6682645819534216,1.3706886576187802,0.3520789203026104,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h4,True,False,200,30,1.8489834367968008,0.8594815858324207,0.4257354635267224,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h5,True,False,200,34,4.709272354324843,0.6977642775512926,0.9172061721760882,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h6,True,False,200,38,0.6439983265573792,0.8467204683338038,0.0008677420700523813,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h7,True,False,200,12,5.162839547900704,0.3865998423741133,0.9781757046170767,discrete;small_train;train_leverage
+gemini-3.8-flash,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h8,True,False,200,17,3.4854007203230926,2.172289478379489,0.21426994309731043,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h1,True,False,200,92,0.31061093140376533,0.598734053324357,0.00013857926006157628,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h2,True,False,200,200,0.1673630361328127,0.30166483798850025,0.0004426511070349825,small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h3,True,False,200,3,0.7523090563694662,0.9745706145377846,0.019979248741454955,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h4,True,False,200,66,1.6516815550616655,1.0046398581590166,0.4276903039097091,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h5,True,False,200,182,0.20214820287159121,0.19129907625041878,0.12634681544263496,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h7,True,False,200,190,0.16415721069452405,0.041887388291665995,0.8616189812567545,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h8,True,False,200,158,0.20186022588798957,0.10698732875360736,0.5250746195472374,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h1,True,False,200,92,0.31332846792621183,0.6023110948313168,0.00014584078711060868,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h2,True,False,200,200,0.1673630361328127,0.30166483798850025,0.0004426511070349825,small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h3,True,False,200,3,0.7350260267571929,0.9798640665110688,0.01578256264353679,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h4,True,False,200,182,0.20214820287159121,0.19129907625041878,0.12634681544263496,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h5,True,False,200,60,10.087353931978058,6.020039202727209,0.44152791179727546,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h8,True,False,200,80,0.5363002425019924,0.5312582704978493,0.1034047381434213,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h1,True,False,200,87,0.30399102025962543,0.588305675134373,0.0001286692916655219,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h2,True,False,200,200,0.1673630361328127,0.30166483798850025,0.0004426511070349825,small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h3,True,False,200,3,0.7350260267571929,0.9798640665110688,0.01578256264353679,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h4,True,False,200,182,0.20214820287159121,0.19129907625041878,0.12634681544263496,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h5,True,False,200,60,10.087353931978058,6.020039202727209,0.44152791179727546,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h7,True,False,200,158,0.20186022588798957,0.10698732875360736,0.5250746195472374,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h8,True,False,200,193,0.15195850768245106,0.43482120787574857,9.55092423464232e-10,small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h1,True,False,200,198,0.16220056326113694,0.157160257238665,0.11419993062871661,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h2,True,False,200,200,0.1673630361328127,0.30166483798850025,0.0004426511070349825,small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h3,True,False,200,2,1.1362866078349416,1.2207132470202133,0.06895742941885218,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h4,True,False,200,182,0.20214820287159121,0.19129907625041878,0.12634681544263496,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h5,True,False,200,60,10.087353931978058,6.020039202727209,0.44152791179727546,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h7,True,False,200,158,0.20186022588798957,0.10698732875360736,0.5250746195472374,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h8,True,False,200,193,0.15195850768245106,0.43482120787574857,9.55092423464232e-10,small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h1,True,False,200,198,0.16967643705034996,0.5349536185348794,5.940215116290678e-12,small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h2,True,False,200,200,0.1673630361328127,0.30166483798850025,0.0004426511070349825,small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h3,True,False,200,44,0.990096525428383,0.9409667923756635,0.1241020602473387,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h4,True,False,200,76,0.2934303756176252,0.6243793590366984,1.7769587737132795e-05,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h6,True,False,200,2,1.1764745127913692,1.2673514244050823,0.06793869552054935,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h7,True,False,200,182,0.20214820287159121,0.19129907625041878,0.12634681544263496,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h8,True,False,200,158,0.20186022588798957,0.10698732875360736,0.5250746195472374,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h1,True,False,200,198,0.16967643705034996,0.5349536185348794,5.940215116290678e-12,small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h2,True,False,200,200,0.1673630361328127,0.30166483798850025,0.0004426511070349825,small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h3,True,False,200,85,0.29948888598018925,0.5768062946627578,0.0001407780829618491,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h4,True,False,200,182,0.20214820287159121,0.19129907625041878,0.12634681544263496,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h5,True,False,200,2,1.0972504122940792,1.2254808679562024,0.05537656556350384,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h7,True,False,200,158,0.20186022588798957,0.10698732875360736,0.5250746195472374,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h8,True,False,200,35,0.8168510574010073,0.8664773895019292,0.07380378394048118,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h2,True,False,200,91,0.30452933310129043,0.6923651954301409,3.403214497297727e-06,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h3,True,False,200,27,0.785706384079979,0.8195103843059883,0.08055395976934566,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h4,True,False,200,122,0.20295379962333795,0.5287223223285636,4.6292749519179997e-08,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h5,True,False,200,182,0.15195850768245103,0.07245227091178988,0.5939184113502951,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h6,True,False,200,114,0.1756981209655195,0.23321259779778908,0.016369124883301098,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h8,True,False,200,71,0.3863097041328142,0.8098861846354803,2.4924057651575046e-05,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h1,True,False,200,3,0.8794337403078522,1.2669901907274121,0.00772658165119561,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h2,True,False,200,98,0.27473595495811787,0.637144487590107,1.9726461501883766e-06,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h3,True,False,200,13,1.0651322667427292,0.998295027464969,0.13149318504078542,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h4,True,False,200,2,0.4726914294172017,0.741000298349974,0.003074400741663022,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h5,True,False,200,10,19.439730660028022,40.354329758802805,3.101576849449242e-05,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h6,True,False,200,182,0.15195850768245103,0.07245227091178988,0.5939184113502951,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h7,True,False,200,119,0.18394367679905163,0.28242021247552423,0.003917742643772815,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h8,True,False,200,21,1.3383672827800452,1.1850893988194882,0.16384807194279277,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h1,True,False,200,3,0.8813749455192422,1.2464403260182277,0.009264144984610876,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h2,True,False,200,104,0.2440867978027856,0.5781773901639221,1.0719661277161658e-06,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h3,True,False,200,119,0.17926139998681132,0.28233845885093534,0.0029060011106687334,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h4,True,False,200,2,0.6446453223535993,0.822235435750902,0.02257084410434359,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h5,True,False,200,12,1.5925487235890488,2.7298060474391863,0.0009516148528174885,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h6,True,False,200,127,0.2069681453381839,0.569298431415324,5.44788982625975e-09,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h7,True,False,200,182,0.15195850768245103,0.07245227091178988,0.5939184113502951,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h8,True,False,200,193,0.166189090832646,0.356632714164035,1.4581750439949665e-05,small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h2,True,False,200,89,0.3204870147038508,0.7043070692898148,8.193488017954267e-06,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h3,True,False,200,17,1.019046848824324,0.8755865444760625,0.18227741571079095,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h4,True,False,200,182,0.15195850768245103,0.0655748661948306,0.652731164139996,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h5,True,False,200,8,2.6638856557636594,3.4364006470650845,0.020659386712828822,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h6,True,False,200,111,0.17618379919177257,0.2333819846375672,0.016650648867711285,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h8,True,False,200,94,0.21127612184779482,0.5240025204608796,2.5612377260970434e-07,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h1,True,False,200,3,0.9886350558449584,1.3546148110008744,0.0124229197391815,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h2,True,False,200,100,0.2684255916628076,0.6509107402390975,5.265511406358812e-07,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h3,True,False,200,182,0.15195850768245103,0.07245227091178988,0.5939184113502951,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h4,True,False,200,13,1.0651322667427292,0.998295027464969,0.13149318504078542,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h5,True,False,200,10,19.439730660028022,40.354329758802805,3.101576849449242e-05,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h6,True,False,200,119,0.18394367679905163,0.28242021247552423,0.003917742643772815,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h7,True,False,200,2,0.4726914294172017,0.741000298349974,0.003074400741663022,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h8,True,False,200,198,0.16967643705034996,0.5349536185348794,5.940215116290678e-12,small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h1,True,False,200,3,0.9876014383633525,1.325471429354926,0.014900675411252414,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h2,True,False,200,100,0.2684255916628076,0.6509107402390975,5.265511406358812e-07,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h3,True,False,200,182,0.15195850768245103,0.07245227091178988,0.5939184113502951,small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h4,True,False,200,13,1.0651322667427292,0.998295027464969,0.13149318504078542,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h5,True,False,200,10,19.439730660028022,40.354329758802805,3.101576849449242e-05,discrete;small_train;train_leverage;nonlinear
+gemini-3.8-flash,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h6,True,False,200,119,0.18394367679905163,0.28242021247552423,0.003917742643772815,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h7,True,False,200,2,0.4726914294172017,0.741000298349974,0.003074400741663022,discrete;small_train;train_leverage
+gemini-3.8-flash,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h8,True,False,200,198,0.16967643705034996,0.5349536185348794,5.940215116290678e-12,small_train;train_leverage;nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h1,True,False,5191,3268,9.369931556193898e-07,0.9933176929166408,0.0,nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h2,True,False,123,13,0.00829168836425877,0.38304378889733703,0.0029383472427283192,discrete;small_train
+gemini-3.8-flash,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h3,True,False,668,323,0.00033857822446000025,0.3304285147626184,1.4652421338751797e-11,small_train;nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h4,True,False,1624,686,0.000223056553116659,0.29431686469431056,1.2179889744592808e-32,nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h5,True,False,2747,1325,0.0002056791503726693,0.2953875373713228,3.789529723118659e-55,nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|1|h6' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h7,True,False,307,10,0.0006150558746731862,0.08727802981245039,0.31158346592089786,discrete;small_train
+gemini-3.8-flash,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|1|h8' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h1,True,False,5191,3268,9.369931556193898e-07,0.9933176929166408,0.0,nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h2,True,False,123,13,0.00829168836425877,0.38304378889733703,0.0029383472427283192,discrete;small_train
+gemini-3.8-flash,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h3,True,False,686,334,0.0005347959691315845,0.3218134566626405,2.557028921817722e-11,small_train;nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h4,True,False,1640,693,0.00017197407979675634,0.29556708524161185,3.0444265613489127e-33,nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|2|h5' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h6,True,False,3049,1542,8.839526512039799e-06,0.2980958471838939,2.661842490635294e-62,nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|2|h7' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|2|h8' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h1,True,False,5191,3268,9.369931556193898e-07,0.9933176929166408,0.0,nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h2,True,False,123,13,0.00829168836425877,0.38304378889733703,0.0029383472427283192,discrete;small_train
+gemini-3.8-flash,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h3,True,False,686,334,0.0005347959691315845,0.3218134566626405,2.557028921817722e-11,small_train;nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h4,True,False,1640,693,0.00017197407979675634,0.29556708524161185,3.0444265613489127e-33,nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|3|h5' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h6,True,False,3049,1542,8.839526512039799e-06,0.2980958471838939,2.661842490635294e-62,nonlinear
+gemini-3.8-flash,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h7,True,False,307,10,0.0006150558746731862,0.08727802981245039,0.31158346592089786,discrete;small_train
+gemini-3.8-flash,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|3|h8' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,B_literature,1,shp_matched|B_literature|1|h1,True,False,5191,3268,9.369931556193898e-07,0.9933176929166408,0.0,nonlinear
+gemini-3.8-flash,shp_matched,B_literature,1,shp_matched|B_literature|1|h2,True,False,130,13,0.0071705036424021176,0.3533767962930611,0.00410856553966192,discrete;small_train
+gemini-3.8-flash,shp_matched,B_literature,1,shp_matched|B_literature|1|h3,True,False,686,334,0.0005347959691315845,0.3218134566626405,2.557028921817722e-11,small_train;nonlinear
+gemini-3.8-flash,shp_matched,B_literature,1,shp_matched|B_literature|1|h4,True,False,1640,693,0.00017197407979675634,0.29556708524161185,3.0444265613489127e-33,nonlinear
+gemini-3.8-flash,shp_matched,B_literature,1,shp_matched|B_literature|1|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|1|h5' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_matched,B_literature,1,shp_matched|B_literature|1|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|1|h6' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_matched,B_literature,1,shp_matched|B_literature|1|h7,True,False,3003,1510,2.0339920410391396e-05,0.2996003919713513,5.1429787700015115e-62,nonlinear
+gemini-3.8-flash,shp_matched,B_literature,1,shp_matched|B_literature|1|h8,True,False,307,10,0.0006150558746731862,0.08727802981245039,0.31158346592089786,discrete;small_train
+gemini-3.8-flash,shp_matched,B_literature,2,shp_matched|B_literature|2|h1,True,False,5191,3268,9.369931556193898e-07,0.9933176929166408,0.0,nonlinear
+gemini-3.8-flash,shp_matched,B_literature,2,shp_matched|B_literature|2|h2,True,False,130,13,0.0071705036424021176,0.3533767962930611,0.00410856553966192,discrete;small_train
+gemini-3.8-flash,shp_matched,B_literature,2,shp_matched|B_literature|2|h3,True,False,686,334,0.0005347959691315845,0.3218134566626405,2.557028921817722e-11,small_train;nonlinear
+gemini-3.8-flash,shp_matched,B_literature,2,shp_matched|B_literature|2|h4,True,False,1640,693,0.00017197407979675634,0.29556708524161185,3.0444265613489127e-33,nonlinear
+gemini-3.8-flash,shp_matched,B_literature,2,shp_matched|B_literature|2|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|2|h5' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_matched,B_literature,2,shp_matched|B_literature|2|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|2|h6' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_matched,B_literature,2,shp_matched|B_literature|2|h7,True,False,3003,1510,2.0339920410391396e-05,0.2996003919713513,5.1429787700015115e-62,nonlinear
+gemini-3.8-flash,shp_matched,B_literature,2,shp_matched|B_literature|2|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|2|h8' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_matched,B_literature,3,shp_matched|B_literature|3|h1,True,False,5191,3268,9.369931556193898e-07,0.9933176929166408,0.0,nonlinear
+gemini-3.8-flash,shp_matched,B_literature,3,shp_matched|B_literature|3|h2,True,False,130,13,0.0071705036424021176,0.3533767962930611,0.00410856553966192,discrete;small_train
+gemini-3.8-flash,shp_matched,B_literature,3,shp_matched|B_literature|3|h3,True,False,686,334,0.0005347959691315845,0.3218134566626405,2.557028921817722e-11,small_train;nonlinear
+gemini-3.8-flash,shp_matched,B_literature,3,shp_matched|B_literature|3|h4,True,False,1640,693,0.00017197407979675634,0.29556708524161185,3.0444265613489127e-33,nonlinear
+gemini-3.8-flash,shp_matched,B_literature,3,shp_matched|B_literature|3|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|3|h5' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_matched,B_literature,3,shp_matched|B_literature|3|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|3|h6' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_matched,B_literature,3,shp_matched|B_literature|3|h7,True,False,3003,1510,2.0339920410391396e-05,0.2996003919713513,5.1429787700015115e-62,nonlinear
+gemini-3.8-flash,shp_matched,B_literature,3,shp_matched|B_literature|3|h8,True,False,307,10,0.0006150558746731862,0.08727802981245039,0.31158346592089786,discrete;small_train
+gemini-3.8-flash,shp_matched,C_data,1,shp_matched|C_data|1|h1,True,False,2112,825,0.0002559448368406198,0.16423013489484248,3.13250425405173e-10,nonlinear
+gemini-3.8-flash,shp_matched,C_data,1,shp_matched|C_data|1|h2,True,False,564,19,0.0020311454618287842,0.075524626200897,0.2076430701139557,discrete;small_train
+gemini-3.8-flash,shp_matched,C_data,1,shp_matched|C_data|1|h3,True,False,1219,589,0.000925523070537009,0.24301027128540775,1.5234495167810358e-12,nonlinear
+gemini-3.8-flash,shp_matched,C_data,1,shp_matched|C_data|1|h4,True,False,120,5,0.0014354408719554515,0.13811584273164398,0.3210312703673072,discrete;small_train
+gemini-3.8-flash,shp_matched,C_data,1,shp_matched|C_data|1|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|1|h5' fails the heavy-tail / outlier scale guard (re
+gemini-3.8-flash,shp_matched,C_data,1,shp_matched|C_data|1|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|1|h6' fails the heavy-tail / outlier scale guard (re
+gemini-3.8-flash,shp_matched,C_data,1,shp_matched|C_data|1|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|1|h7' fails the heavy-tail / outlier scale guard (re
+gemini-3.8-flash,shp_matched,C_data,1,shp_matched|C_data|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|1|h8' fails the heavy-tail / outlier scale guard (re
+gemini-3.8-flash,shp_matched,C_data,2,shp_matched|C_data|2|h1,True,False,445,10,0.0030376530523496606,0.0922423927588049,0.15065997823210112,discrete;small_train
+gemini-3.8-flash,shp_matched,C_data,2,shp_matched|C_data|2|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|2|h2' fails the heavy-tail / outlier scale guard (re
+gemini-3.8-flash,shp_matched,C_data,2,shp_matched|C_data|2|h3,True,False,40,4,0.011465332803810686,0.1585569558052292,0.6170785355900601,discrete;small_train
+gemini-3.8-flash,shp_matched,C_data,2,shp_matched|C_data|2|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|2|h4' fails the heavy-tail / outlier scale guard (re
+gemini-3.8-flash,shp_matched,C_data,2,shp_matched|C_data|2|h5,True,True,3166,1547,1.2428771624560238e-05,0.015852923078483093,0.8344146410305949,certifiable
+gemini-3.8-flash,shp_matched,C_data,2,shp_matched|C_data|2|h6,True,False,837,8,0.00045088444614893694,0.29449477239322414,3.539776645591564e-17,discrete;small_train;nonlinear
+gemini-3.8-flash,shp_matched,C_data,2,shp_matched|C_data|2|h8,True,False,2216,1235,2.9537486772474056e-05,0.1391465585314629,1.0076493652716114e-06,nonlinear
+gemini-3.8-flash,shp_matched,C_data,3,shp_matched|C_data|3|h1,True,False,73,2,0.008715498228452035,0.16249097698471066,0.3869261220849892,discrete;small_train
+gemini-3.8-flash,shp_matched,C_data,3,shp_matched|C_data|3|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|3|h2' fails the heavy-tail / outlier scale guard (re
+gemini-3.8-flash,shp_matched,C_data,3,shp_matched|C_data|3|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|3|h3' fails the heavy-tail / outlier scale guard (re
+gemini-3.8-flash,shp_matched,C_data,3,shp_matched|C_data|3|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|3|h4' fails the heavy-tail / outlier scale guard (re
+gemini-3.8-flash,shp_matched,C_data,3,shp_matched|C_data|3|h5,True,False,331,19,0.0018248372514398574,0.0835978788176589,0.31548518674283593,discrete;small_train
+gemini-3.8-flash,shp_matched,C_data,3,shp_matched|C_data|3|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|3|h6' fails the heavy-tail / outlier scale guard (re
+gemini-3.8-flash,shp_matched,C_data,3,shp_matched|C_data|3|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|3|h7' fails the heavy-tail / outlier scale guard (re
+gemini-3.8-flash,shp_matched,C_data,3,shp_matched|C_data|3|h8,True,False,316,154,0.008771229396712111,0.3342912525794773,0.0002641160692853278,small_train;nonlinear
+gemini-3.8-flash,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h1,True,False,1098,444,0.0007939966731915373,0.1689465726698909,0.00024259877266116477,nonlinear
+gemini-3.8-flash,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h2,True,False,1647,698,0.00015520137033156483,0.2871140663208285,1.850934356592164e-31,nonlinear
+gemini-3.8-flash,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h3,True,False,576,16,0.00033899591344300903,0.018813586838463573,0.9033901468513439,discrete;small_train
+gemini-3.8-flash,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h4,True,False,120,5,0.0014354408719554515,0.14149374850003976,0.30329302115718887,discrete;small_train
+gemini-3.8-flash,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|1|h5' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h6,True,False,1266,596,0.0006508842597727716,0.2661330165765172,1.996435861902552e-14,nonlinear
+gemini-3.8-flash,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|1|h7' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|1|h8' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h1,True,False,540,10,0.00024130249755474853,0.11137272303290552,0.03482071295713003,discrete;small_train
+gemini-3.8-flash,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|2|h2' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h3,True,False,40,4,0.011465332803810686,0.1585569558052292,0.6170785355900601,discrete;small_train
+gemini-3.8-flash,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|2|h4' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|2|h5' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h6,True,False,1640,693,0.00017197407979675634,0.29556708524161185,3.0444265613489127e-33,nonlinear
+gemini-3.8-flash,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|2|h7' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h8,True,False,646,311,0.0010322541395530228,0.3368786885247726,1.2663367957845502e-11,small_train;nonlinear
+gemini-3.8-flash,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h1,True,False,73,2,0.008715498228452035,0.16249097698471054,0.3869261220849999,discrete;small_train
+gemini-3.8-flash,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|3|h2' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h3,True,False,1134,591,1.5955454222828257e-05,0.20956756152230963,7.670138003304554e-11,nonlinear
+gemini-3.8-flash,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h4,True,False,307,11,0.000615055874673186,0.09220706713222415,0.2719598885145284,discrete;small_train
+gemini-3.8-flash,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|3|h5' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|3|h6' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h7,True,False,1251,590,0.000714278507890874,0.267276113547524,3.1792090653771655e-14,nonlinear
+gemini-3.8-flash,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|3|h8' fails the heavy-tail / outlier scale guard
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h1,True,False,3124,2197,0.000283479716207278,0.9567598402072639,0.0,nonlinear
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h2,True,False,418,208,0.0022534757616966116,0.2623718592258512,5.314978043229389e-06,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h3,True,False,91,13,0.005249008529305717,0.25502734196720256,0.11333184433909783,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h4,True,False,1148,559,0.000253661474544917,0.2820007580274108,2.3853875288847907e-21,nonlinear
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|1|h5' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h6,True,False,353,154,0.0012887845708850368,0.39292255959401057,1.6310613118560955e-13,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h7,True,False,239,13,0.005529996525491496,0.10990480571009421,0.23691449075121568,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|1|h8' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h1,True,False,3124,2197,0.000283479716207278,0.9567598402072639,0.0,nonlinear
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h2,True,False,418,208,0.0022534757616966116,0.2623718592258512,5.314978043229389e-06,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h3,True,False,91,13,0.005249008529305717,0.25502734196720256,0.11333184433909783,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h4,True,False,1148,559,0.000253661474544917,0.2820007580274108,2.3853875288847907e-21,nonlinear
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|2|h5' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|2|h6' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h7,True,False,269,13,0.004768751399638242,0.1131412914942935,0.23659644119067066,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|2|h8' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h1,True,False,3124,2197,0.000283479716207278,0.9567598402072639,0.0,nonlinear
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h2,True,False,418,208,0.0022534757616966116,0.2623718592258512,5.314978043229389e-06,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h3,True,False,91,13,0.005249008529305717,0.25502734196720256,0.11333184433909783,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h4,True,False,1148,559,0.000253661474544917,0.2820007580274108,2.3853875288847907e-21,nonlinear
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|3|h5' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|3|h6' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h7,True,False,269,13,0.004768751399638242,0.1131412914942935,0.23659644119067066,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|3|h8' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h1,True,False,3124,2197,0.000283479716207278,0.9567598402072639,0.0,nonlinear
+gemini-3.8-flash,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h2,True,False,418,208,0.0022534757616966116,0.2623718592258512,5.314978043229389e-06,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h3,True,False,91,13,0.005249008529305717,0.25502734196720256,0.11333184433909783,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h4,True,False,1148,559,0.000253661474544917,0.2820007580274108,2.3853875288847907e-21,nonlinear
+gemini-3.8-flash,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|1|h5' fails the heavy-tail / outlier scale g
+gemini-3.8-flash,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|1|h6' fails the heavy-tail / outlier scale g
+gemini-3.8-flash,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h7,True,False,269,13,0.004768751399638242,0.1131412914942935,0.23659644119067066,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|1|h8' fails the heavy-tail / outlier scale g
+gemini-3.8-flash,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h1,True,False,3124,2197,0.000283479716207278,0.9567598402072639,0.0,nonlinear
+gemini-3.8-flash,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h2,True,False,418,208,0.0022534757616966116,0.2623718592258512,5.314978043229389e-06,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h3,True,False,91,13,0.005249008529305717,0.25502734196720256,0.11333184433909783,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h4,True,False,1148,559,0.000253661474544917,0.2820007580274108,2.3853875288847907e-21,nonlinear
+gemini-3.8-flash,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|2|h5' fails the heavy-tail / outlier scale g
+gemini-3.8-flash,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|2|h6' fails the heavy-tail / outlier scale g
+gemini-3.8-flash,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h7,True,False,269,13,0.004768751399638242,0.1131412914942935,0.23659644119067066,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|2|h8' fails the heavy-tail / outlier scale g
+gemini-3.8-flash,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h1,True,False,3124,2197,0.000283479716207278,0.9567598402072639,0.0,nonlinear
+gemini-3.8-flash,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h2,True,False,418,208,0.0022534757616966116,0.2623718592258512,5.314978043229389e-06,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h3,True,False,91,13,0.005249008529305717,0.25502734196720256,0.11333184433909783,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h4,True,False,1148,559,0.000253661474544917,0.2820007580274108,2.3853875288847907e-21,nonlinear
+gemini-3.8-flash,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h5,True,False,353,154,0.0012887845708850368,0.3883723710657297,3.408378866920619e-13,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|3|h6' fails the heavy-tail / outlier scale g
+gemini-3.8-flash,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h7,True,False,269,13,0.004768751399638242,0.1131412914942935,0.23659644119067066,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|3|h8' fails the heavy-tail / outlier scale g
+gemini-3.8-flash,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h1,True,False,127,13,0.004973657516283206,0.17581464029434507,0.14051955569738608,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h2,True,False,439,187,0.00235588994190584,0.07769598419118368,0.36525454606184254,small_train
+gemini-3.8-flash,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h3,True,False,334,142,0.0022326031142342576,0.14981383837910187,0.07523504783992305,small_train
+gemini-3.8-flash,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h4,True,False,873,454,0.0006486784266236117,0.2466563282260549,9.941738269789375e-11,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h5,True,False,203,14,0.001169664816432462,0.152056875160211,0.09527215098050995,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h6,True,False,283,128,0.000519691307845927,0.428424156896299,4.600174100899377e-09,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h7,True,False,484,267,0.003318408629336318,0.0952498479256185,0.3105636278433468,small_train
+gemini-3.8-flash,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h8,True,False,533,247,0.0025866204856310007,0.23339233652569571,3.474970549597012e-07,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,C_data,2,shp_upward_w4|C_data|2|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|C_data|2|h1' fails the heavy-tail / outlier scale guard (
+gemini-3.8-flash,shp_upward_w4,C_data,2,shp_upward_w4|C_data|2|h2,True,False,493,221,0.005172634049030434,0.10101668600764752,0.23308169059409828,small_train
+gemini-3.8-flash,shp_upward_w4,C_data,2,shp_upward_w4|C_data|2|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|C_data|2|h3' fails the heavy-tail / outlier scale guard (
+gemini-3.8-flash,shp_upward_w4,C_data,2,shp_upward_w4|C_data|2|h4,True,False,151,9,0.0024805890875268122,0.15284234717978515,0.17187407441870425,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,C_data,2,shp_upward_w4|C_data|2|h5,True,False,206,11,0.0017126971606031046,0.09223075274678436,0.41839534223963504,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,C_data,2,shp_upward_w4|C_data|2|h6,True,False,656,342,0.0009276611197502785,0.09389077296645867,0.12107079919522543,small_train
+gemini-3.8-flash,shp_upward_w4,C_data,2,shp_upward_w4|C_data|2|h7,True,False,441,225,0.0014339365966943764,0.2457711738222682,0.00019732087059234812,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,C_data,2,shp_upward_w4|C_data|2|h8,True,False,497,8,0.0017548206493447666,0.0494129798613295,0.5460533459282787,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,C_data,3,shp_upward_w4|C_data|3|h1,True,False,677,328,0.002326863396355452,0.03384788765433765,0.801441390033053,small_train
+gemini-3.8-flash,shp_upward_w4,C_data,3,shp_upward_w4|C_data|3|h2,True,False,846,413,0.0003192719275815527,0.15661720653296027,2.8077670363924855e-05,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,C_data,3,shp_upward_w4|C_data|3|h3,True,False,328,24,0.004060529687814338,0.1308320757112288,0.09789562044767075,small_train
+gemini-3.8-flash,shp_upward_w4,C_data,3,shp_upward_w4|C_data|3|h4,True,False,913,472,0.0005352032426655333,0.25213417676302263,2.089677732255769e-10,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,C_data,3,shp_upward_w4|C_data|3|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|C_data|3|h5' fails the heavy-tail / outlier scale guard (
+gemini-3.8-flash,shp_upward_w4,C_data,3,shp_upward_w4|C_data|3|h6,True,False,34,2,0.008814108831599153,0.7611896854148522,0.21699448573254862,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,C_data,3,shp_upward_w4|C_data|3|h7,True,False,621,289,0.0007321624214339885,0.3895352333538935,7.483386741634336e-23,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,C_data,3,shp_upward_w4|C_data|3|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|C_data|3|h8' fails the heavy-tail / outlier scale guard (
+gemini-3.8-flash,shp_upward_w4,D_lit_data,1,shp_upward_w4|D_lit_data|1|h1,True,False,127,13,0.004973657516283206,0.17581464029434507,0.14051955569738608,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,1,shp_upward_w4|D_lit_data|1|h2,True,False,892,459,0.00013163849029790658,0.23712655269358796,9.778039214241397e-11,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,D_lit_data,1,shp_upward_w4|D_lit_data|1|h3,True,False,841,472,0.0018620738977817837,0.10800892199213676,0.03544268893704299,small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,1,shp_upward_w4|D_lit_data|1|h4,True,False,233,14,0.0065705810701830155,0.12702592546966035,0.15276542693000963,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,1,shp_upward_w4|D_lit_data|1|h5,True,False,354,143,0.005287537758274774,0.4302027259299274,3.0562197033303466e-12,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,D_lit_data,1,shp_upward_w4|D_lit_data|1|h6,True,False,173,87,0.010585419481706474,0.030964241584592118,0.923348160023538,small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,1,shp_upward_w4|D_lit_data|1|h7,True,False,533,247,0.002586620485631001,0.23339233652569571,3.474970549597228e-07,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,D_lit_data,1,shp_upward_w4|D_lit_data|1|h8,True,False,348,154,0.00022846641540689915,0.4480499121612095,3.374668255244512e-11,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,D_lit_data,2,shp_upward_w4|D_lit_data|2|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|D_lit_data|2|h1' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_upward_w4,D_lit_data,2,shp_upward_w4|D_lit_data|2|h2,True,False,597,255,0.0014827347043552294,0.13220863165516558,0.012251390384947871,small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,2,shp_upward_w4|D_lit_data|2|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|D_lit_data|2|h3' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_upward_w4,D_lit_data,2,shp_upward_w4|D_lit_data|2|h4,True,False,261,14,0.0028291233590120235,0.08205902159476162,0.41689043946161,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,2,shp_upward_w4|D_lit_data|2|h5,True,False,206,13,0.0017126971606031046,0.1027036871292085,0.3390635127235673,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,2,shp_upward_w4|D_lit_data|2|h6,True,False,656,342,0.0009276611197502785,0.09389077296645867,0.12107079919522543,small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,2,shp_upward_w4|D_lit_data|2|h7,True,False,496,9,0.0019219903842829637,0.035848875476930255,0.7278721897594034,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,2,shp_upward_w4|D_lit_data|2|h8,True,False,852,443,0.0006108268732394184,0.22702601393318245,3.854900760521466e-09,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,D_lit_data,3,shp_upward_w4|D_lit_data|3|h1,True,False,750,388,0.0005474694022816746,0.14459667935760173,0.0025784631153988775,small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,3,shp_upward_w4|D_lit_data|3|h2,True,False,1257,633,0.0011194792171832881,0.1363885765552096,5.0213012592442654e-05,nonlinear
+gemini-3.8-flash,shp_upward_w4,D_lit_data,3,shp_upward_w4|D_lit_data|3|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|D_lit_data|3|h3' fails the heavy-tail / outlier scale gua
+gemini-3.8-flash,shp_upward_w4,D_lit_data,3,shp_upward_w4|D_lit_data|3|h4,True,False,328,24,0.004060529687814338,0.1308320757112288,0.09789562044767075,small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,3,shp_upward_w4|D_lit_data|3|h5,True,False,613,267,0.003071981638151908,0.11516718874160105,0.03408528053083086,small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,3,shp_upward_w4|D_lit_data|3|h6,True,False,82,4,0.0014920703736845816,0.17533465536702939,0.28687753930333043,discrete;small_train
+gemini-3.8-flash,shp_upward_w4,D_lit_data,3,shp_upward_w4|D_lit_data|3|h7,True,False,621,289,0.0007321624214339885,0.3895352333538935,7.483386741634336e-23,small_train;nonlinear
+gemini-3.8-flash,shp_upward_w4,D_lit_data,3,shp_upward_w4|D_lit_data|3|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|D_lit_data|3|h8' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h1,True,False,200,6,1.3154258341737546,0.32871017885916376,0.7819082833145572,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h2,True,False,200,34,3.849120932463168,1.682886036437738,0.4699784616595166,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h3,True,False,200,8,0.827410749998641,0.3052717736647257,0.5844454670222061,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h4,True,False,200,19,0.6652159392639344,0.8790357350051073,0.0008057915437305056,discrete;small_train;train_leverage;nonlinear
+gpt-oss-120b,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h5,True,False,200,2,2.8828830823659817,0.8029080078105179,0.7366141772723389,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h6,True,False,200,5,1.5038741704744307,1.2313156291165999,0.06897838369339292,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h7,True,False,200,179,0.2139319623022794,0.2104209797504246,0.020595945028529617,small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,1,dreaddit|A_zeroshot|1|h8,True,False,200,51,2.849838898157872,1.3099929055430792,0.43388481592302064,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h1,True,False,200,6,1.3154258341737546,0.32871017885916376,0.7819082833145572,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h2,True,False,200,34,3.849120932463168,1.682886036437738,0.4699784616595166,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h3,True,False,200,8,0.827410749998641,0.3052717736647257,0.5844454670222061,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h4,True,False,200,19,0.6652159392639344,0.8790357350051073,0.0008057915437305056,discrete;small_train;train_leverage;nonlinear
+gpt-oss-120b,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h5,True,False,200,2,2.8828830823659817,0.8029080078105179,0.7366141772723389,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h6,True,False,200,5,1.5038741704744307,1.2313156291165999,0.06897838369339292,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h7,True,False,200,179,0.2139319623022794,0.2104209797504246,0.020595945028529617,small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,2,dreaddit|A_zeroshot|2|h8,True,False,200,51,2.849838898157872,1.3099929055430792,0.43388481592302064,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h1,True,False,200,6,1.3154258341737546,0.32871017885916376,0.7819082833145572,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h2,True,False,200,34,3.849120932463168,1.682886036437738,0.4699784616595166,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h3,True,False,200,8,0.827410749998641,0.3052717736647257,0.5844454670222061,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h4,True,False,200,19,0.6652159392639344,0.8790357350051073,0.0008057915437305056,discrete;small_train;train_leverage;nonlinear
+gpt-oss-120b,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h5,True,False,200,2,2.8828830823659817,0.8029080078105179,0.7366141772723389,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h6,True,False,200,5,1.5038741704744307,1.2313156291165999,0.06897838369339292,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h7,True,False,200,179,0.2139319623022794,0.2104209797504246,0.020595945028529617,small_train;train_leverage
+gpt-oss-120b,dreaddit,A_zeroshot,3,dreaddit|A_zeroshot|3|h8,True,False,200,51,2.849838898157872,1.3099929055430792,0.43388481592302064,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,1,dreaddit|B_literature|1|h1,True,False,200,35,3.9964358571177905,1.6612590131495761,0.5054590145244149,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,1,dreaddit|B_literature|1|h2,True,False,200,161,0.2230909201963335,0.16659351238397643,0.10870056060467151,small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,1,dreaddit|B_literature|1|h3,True,False,200,42,24.803013139992164,10.698072891471638,0.4796109665728221,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,1,dreaddit|B_literature|1|h4,True,False,200,8,0.827410749998641,0.3052717736647257,0.5844454670222061,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,1,dreaddit|B_literature|1|h5,True,False,200,2,2.8828830823659817,0.8029080078105179,0.7366141772723389,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,1,dreaddit|B_literature|1|h6,True,False,200,179,0.2139319623022794,0.2104209797504246,0.020595945028529617,small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,1,dreaddit|B_literature|1|h7,True,False,200,5,1.5038741704744307,1.2313156291165999,0.06897838369339292,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,1,dreaddit|B_literature|1|h8,True,False,200,51,2.849838898157872,1.3099929055430792,0.43388481592302064,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,2,dreaddit|B_literature|2|h1,True,False,200,35,3.9964358571177905,1.6612590131495761,0.5054590145244149,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,2,dreaddit|B_literature|2|h2,True,False,200,161,0.2230909201963335,0.16659351238397643,0.10870056060467151,small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,2,dreaddit|B_literature|2|h3,True,False,200,42,24.803013139992164,10.698072891471638,0.4796109665728221,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,2,dreaddit|B_literature|2|h4,True,False,200,8,0.827410749998641,0.3052717736647257,0.5844454670222061,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,2,dreaddit|B_literature|2|h5,True,False,200,2,2.8828830823659817,0.8029080078105179,0.7366141772723389,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,2,dreaddit|B_literature|2|h6,True,False,200,179,0.2139319623022794,0.2104209797504246,0.020595945028529617,small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,2,dreaddit|B_literature|2|h7,True,False,200,5,1.5038741704744307,1.2313156291165999,0.06897838369339292,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,2,dreaddit|B_literature|2|h8,True,False,200,129,0.20057539196340582,0.04111008911939129,0.8475221517789306,small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,3,dreaddit|B_literature|3|h1,True,False,200,35,3.9964358571177905,1.6612590131495761,0.5054590145244149,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,3,dreaddit|B_literature|3|h2,True,False,200,161,0.2230909201963335,0.16659351238397643,0.10870056060467151,small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,3,dreaddit|B_literature|3|h3,True,False,200,42,24.803013139992164,10.698072891471638,0.4796109665728221,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,3,dreaddit|B_literature|3|h4,True,False,200,8,0.827410749998641,0.3052717736647257,0.5844454670222061,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,3,dreaddit|B_literature|3|h5,True,False,200,2,2.8828830823659817,0.8029080078105179,0.7366141772723389,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,3,dreaddit|B_literature|3|h6,True,False,200,179,0.2139319623022794,0.2104209797504246,0.020595945028529617,small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,3,dreaddit|B_literature|3|h7,True,False,200,5,1.5038741704744307,1.2313156291165999,0.06897838369339292,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,B_literature,3,dreaddit|B_literature|3|h8,True,False,200,129,0.20057539196340582,0.04111008911939129,0.8475221517789306,small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,1,dreaddit|C_data|1|h1,True,False,200,15,3.3188532473797574,1.5166186550847782,0.43817021329530925,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,1,dreaddit|C_data|1|h2,True,False,200,33,2.207582863190344,0.17071101388254306,0.9767421700848785,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,1,dreaddit|C_data|1|h3,True,False,200,92,0.19937401775723937,0.18414386148977333,0.03286072785756793,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,1,dreaddit|C_data|1|h4,True,False,200,2,3.194058207018145,0.8683366347736042,0.7473299001567548,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,1,dreaddit|C_data|1|h5,True,False,200,20,0.7696826827034193,0.38542673475868294,0.3709425893478365,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,1,dreaddit|C_data|1|h6,True,False,200,3,3.23032798785175,0.8766183869910708,0.7481132446252625,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,1,dreaddit|C_data|1|h7,True,False,200,3,1.5047976117247204,0.8866026342181461,0.2527023198435478,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,1,dreaddit|C_data|1|h8,True,False,200,54,2.5385708205219646,1.7170226303655696,0.16253560837278752,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,2,dreaddit|C_data|2|h1,True,False,200,54,2.5385708205219646,1.7170226303655696,0.16253560837278752,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,2,dreaddit|C_data|2|h2,True,False,200,46,2.4242807146805365,1.657519520169547,0.1561566539722252,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,2,dreaddit|C_data|2|h3,True,False,200,3,4.549339850370934,0.8666886559433257,0.8668288075339726,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,2,dreaddit|C_data|2|h4,True,False,200,3,1.5157657651748533,0.750038477614995,0.37975801813904175,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,2,dreaddit|C_data|2|h5,True,False,200,20,0.7696826827034193,0.38542673475868294,0.3709425893478365,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,2,dreaddit|C_data|2|h6,True,False,200,3,4.040008282930757,1.165822471572034,0.7202098141678046,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,2,dreaddit|C_data|2|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'dreaddit|C_data|2|h7' fails the heavy-tail / outlier scale guard (resid
+gpt-oss-120b,dreaddit,C_data,2,dreaddit|C_data|2|h8,True,False,200,4,1.417710780531223,0.7353101241104011,0.3449812532183285,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,3,dreaddit|C_data|3|h1,True,False,200,56,9.050094831146614,1.4892408537746558,0.8988783991842839,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,3,dreaddit|C_data|3|h2,True,False,200,46,2.4242807146805365,1.657519520169547,0.1561566539722252,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,3,dreaddit|C_data|3|h3,True,False,200,3,1.5157657651748533,0.750038477614995,0.37975801813904175,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,3,dreaddit|C_data|3|h4,True,False,200,3,4.549339850370934,0.8666886559433257,0.8668288075339726,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,3,dreaddit|C_data|3|h5,True,False,200,20,0.7696826827034193,0.38542673475868294,0.3709425893478365,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,3,dreaddit|C_data|3|h6,True,False,200,3,4.040008282930757,1.165822471572034,0.7202098141678046,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,C_data,3,dreaddit|C_data|3|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'dreaddit|C_data|3|h7' fails the heavy-tail / outlier scale guard (resid
+gpt-oss-120b,dreaddit,C_data,3,dreaddit|C_data|3|h8,True,False,200,4,1.417710780531223,0.7353101241104011,0.3449812532183285,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h1,True,False,200,56,9.050094831146614,1.4892408537746558,0.8988783991842839,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h2,True,False,200,46,2.4242807146805365,1.657519520169547,0.1561566539722252,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h3,True,False,200,6,13.747828069507037,3.1159561961338818,0.8168137245425728,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h4,True,False,200,3,1.5157657651748533,0.750038477614995,0.37975801813904175,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h5,True,False,200,3,4.040008282930757,1.165822471572034,0.7202098141678046,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h6,True,False,200,20,0.7696826827034193,0.38542673475868294,0.3709425893478365,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'dreaddit|D_lit_data|1|h7' fails the heavy-tail / outlier scale guard (r
+gpt-oss-120b,dreaddit,D_lit_data,1,dreaddit|D_lit_data|1|h8,True,False,200,4,1.417710780531223,0.7353101241104011,0.3449812532183285,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h1,True,False,200,56,11.6536828695255,2.0536930145012446,0.8849035154709874,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h2,True,False,200,46,2.4242807146805365,1.657519520169547,0.1561566539722252,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h3,True,False,200,3,1.5157657651748533,0.750038477614995,0.37975801813904175,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h4,True,False,200,3,4.040008282930757,1.165822471572034,0.7202098141678046,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h5,True,False,200,20,0.7696826827034193,0.38542673475868294,0.3709425893478365,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'dreaddit|D_lit_data|2|h6' fails the heavy-tail / outlier scale guard (r
+gpt-oss-120b,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h7,True,False,200,4,1.417710780531223,0.7353101241104011,0.3449812532183285,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,2,dreaddit|D_lit_data|2|h8,True,False,200,2,2.1008331763359753,0.8799565562722009,0.5001787082718889,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h1,True,False,200,56,11.6536828695255,2.0536930145012446,0.8849035154709874,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h2,True,False,200,46,2.4242807146805365,1.657519520169547,0.1561566539722252,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h3,True,False,200,3,1.5157657651748533,0.750038477614995,0.37975801813904175,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h4,True,False,200,3,4.040008282930757,1.165822471572034,0.7202098141678046,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h5,True,False,200,20,0.7696826827034193,0.38542673475868294,0.3709425893478365,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'dreaddit|D_lit_data|3|h6' fails the heavy-tail / outlier scale guard (r
+gpt-oss-120b,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h7,True,False,200,4,1.417710780531223,0.7353101241104011,0.3449812532183285,discrete;small_train;train_leverage
+gpt-oss-120b,dreaddit,D_lit_data,3,dreaddit|D_lit_data|3|h8,True,False,200,2,2.1008331763359753,0.8799565562722009,0.5001787082718889,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|A_zeroshot|1|h1' fails the heavy-tail / outlier scale guar
+gpt-oss-120b,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h2,True,False,200,197,0.18469839944094524,0.613493119894397,2.174704421097446e-13,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h3,True,False,200,75,0.319310200259561,0.35517492202223383,0.05671344506236228,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|A_zeroshot|1|h4' fails the heavy-tail / outlier scale guar
+gpt-oss-120b,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h5,True,False,200,195,0.1905126172007981,0.3866483755595511,5.0244204410820595e-05,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h6,True,False,200,146,0.22126054641309678,0.44434467526221255,6.241926218148753e-05,discrete;small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h7,True,False,200,188,0.15956239704269787,0.04305562444253901,0.8465597053511741,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h8,True,False,200,194,0.18220005609213777,0.15732092761472402,0.17921352553272174,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|A_zeroshot|2|h1' fails the heavy-tail / outlier scale guar
+gpt-oss-120b,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h2,True,False,200,197,0.18469839944094524,0.613493119894397,2.174704421097446e-13,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h3,True,False,200,75,0.319310200259561,0.35517492202223383,0.05671344506236228,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|A_zeroshot|2|h4' fails the heavy-tail / outlier scale guar
+gpt-oss-120b,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h5,True,False,200,195,0.1905126172007981,0.3866483755595511,5.0244204410820595e-05,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h6,True,False,200,146,0.22126054641309678,0.44434467526221255,6.241926218148753e-05,discrete;small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h7,True,False,200,188,0.15956239704269787,0.04305562444253901,0.8465597053511741,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h8,True,False,200,194,0.18220005609213777,0.15732092761472402,0.17921352553272174,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|A_zeroshot|3|h1' fails the heavy-tail / outlier scale guar
+gpt-oss-120b,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h2,True,False,200,197,0.18469839944094524,0.613493119894397,2.174704421097446e-13,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h3,True,False,200,75,0.319310200259561,0.35517492202223383,0.05671344506236228,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|A_zeroshot|3|h4' fails the heavy-tail / outlier scale guar
+gpt-oss-120b,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h5,True,False,200,195,0.1905126172007981,0.3866483755595511,5.0244204410820595e-05,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h6,True,False,200,146,0.22126054641309678,0.44434467526221255,6.241926218148753e-05,discrete;small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h7,True,False,200,188,0.15956239704269787,0.04305562444253901,0.8465597053511741,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h8,True,False,200,194,0.18220005609213777,0.15732092761472402,0.17921352553272174,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|B_literature|1|h1' fails the heavy-tail / outlier scale gu
+gpt-oss-120b,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h2,True,False,200,197,0.18469839944094524,0.613493119894397,2.174704421097446e-13,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h3,True,False,200,75,0.319310200259561,0.35517492202223383,0.05671344506236228,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|B_literature|1|h4' fails the heavy-tail / outlier scale gu
+gpt-oss-120b,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h5,True,False,200,195,0.1905126172007981,0.3866483755595511,5.0244204410820595e-05,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h6,True,False,200,146,0.22126054641309678,0.44434467526221255,6.241926218148753e-05,discrete;small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h7,True,False,200,188,0.15956239704269787,0.04305562444253901,0.8465597053511741,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h8,True,False,200,194,0.18220005609213777,0.15732092761472402,0.17921352553272174,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|B_literature|2|h1' fails the heavy-tail / outlier scale gu
+gpt-oss-120b,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h2,True,False,200,197,0.18469839944094524,0.613493119894397,2.174704421097446e-13,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h3,True,False,200,75,0.319310200259561,0.35517492202223383,0.05671344506236228,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|B_literature|2|h4' fails the heavy-tail / outlier scale gu
+gpt-oss-120b,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h5,True,False,200,195,0.1905126172007981,0.3866483755595511,5.0244204410820595e-05,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h6,True,False,200,146,0.22126054641309678,0.44434467526221255,6.241926218148753e-05,discrete;small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h7,True,False,200,188,0.15956239704269787,0.04305562444253901,0.8465597053511741,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h8,True,False,200,194,0.18220005609213777,0.15732092761472402,0.17921352553272174,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h1,True,False,200,184,0.1700903840730527,0.3284874037054147,0.0001337776504234297,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h2,True,False,200,200,0.17722145760293812,0.5207226505131535,2.690672050232223e-10,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h3,True,False,200,141,0.23734510357091945,0.1520247896727975,0.3897251020763465,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h4,True,False,200,172,0.19864435297270425,0.3278530098451833,0.0016073877448664524,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|B_literature|3|h5' fails the heavy-tail / outlier scale gu
+gpt-oss-120b,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h6,True,False,200,97,0.19891959623212868,0.19882662352696856,0.09919112290151329,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h7,True,False,200,199,0.17159269888332015,0.24265456950015185,0.009268466766197709,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h8,True,False,200,194,0.19776783468305006,0.33157579643424073,0.0012996649336704537,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|C_data|1|h1' fails the heavy-tail / outlier scale guard (r
+gpt-oss-120b,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h2,True,False,200,197,0.18469839944094524,0.613493119894397,2.174704421097446e-13,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h3,True,False,200,75,0.319310200259561,0.35517492202223383,0.05671344506236228,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|C_data|1|h4' fails the heavy-tail / outlier scale guard (r
+gpt-oss-120b,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h5,True,False,200,195,0.1905126172007981,0.3866483755595511,5.0244204410820595e-05,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h6,True,False,200,146,0.22126054641309678,0.44434467526221255,6.241926218148753e-05,discrete;small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h7,True,False,200,188,0.15956239704269787,0.04305562444253901,0.8465597053511741,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|C_data|1|h8' fails the heavy-tail / outlier scale guard (r
+gpt-oss-120b,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|C_data|2|h1' fails the heavy-tail / outlier scale guard (r
+gpt-oss-120b,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h2,True,False,200,197,0.18469839944094524,0.613493119894397,2.174704421097446e-13,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h3,True,False,200,75,0.319310200259561,0.35517492202223383,0.05671344506236228,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|C_data|2|h4' fails the heavy-tail / outlier scale guard (r
+gpt-oss-120b,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h5,True,False,200,195,0.1905126172007981,0.3866483755595511,5.0244204410820595e-05,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h6,True,False,200,146,0.22126054641309678,0.44434467526221255,6.241926218148753e-05,discrete;small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h7,True,False,200,188,0.15956239704269787,0.04305562444253901,0.8465597053511741,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,C_data,2,gptgc_detect|C_data|2|h8,True,False,200,194,0.18220005609213777,0.15732092761472402,0.17921352553272174,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|C_data|3|h1' fails the heavy-tail / outlier scale guard (r
+gpt-oss-120b,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h2,True,False,200,197,0.18469839944094524,0.613493119894397,2.174704421097446e-13,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h3,True,False,200,75,0.319310200259561,0.35517492202223383,0.05671344506236228,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|C_data|3|h4' fails the heavy-tail / outlier scale guard (r
+gpt-oss-120b,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h5,True,False,200,195,0.1905126172007981,0.3866483755595511,5.0244204410820595e-05,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h6,True,False,200,146,0.22126054641309678,0.44434467526221255,6.241926218148753e-05,discrete;small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h7,True,False,200,188,0.15956239704269787,0.04305562444253901,0.8465597053511741,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,C_data,3,gptgc_detect|C_data|3|h8,True,False,200,200,0.17722145760293812,0.5207226505131535,2.690672050232223e-10,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h1,True,False,200,200,0.17494825856519503,0.49119496826088366,2.2520615442722944e-09,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h2,True,False,200,184,0.17015474596654365,0.3278257536458859,0.00013987966869046154,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h3,True,False,200,178,0.18867062594793063,0.28417406442744425,0.004854426625762297,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h4,True,False,200,178,0.18466744434539775,0.1337683779516915,0.2991504190590764,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h5,True,False,200,75,0.319310200259561,0.35517492202223383,0.05671344506236228,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h6,True,False,200,84,1.1926234312076551,0.9848324356263777,0.2077924512828514,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h7,True,False,200,198,0.20366673430238785,0.44801373917640874,7.998647713523957e-06,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|D_lit_data|1|h8' fails the heavy-tail / outlier scale guar
+gpt-oss-120b,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h1,True,False,200,199,0.1876606210844897,0.4833277099319398,7.013904762011629e-08,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h2,True,False,200,184,0.17015474596654365,0.3278257536458859,0.00013987966869046154,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h3,True,False,200,75,0.319310200259561,0.35517492202223383,0.05671344506236228,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|D_lit_data|2|h4' fails the heavy-tail / outlier scale guar
+gpt-oss-120b,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h5,True,False,200,178,0.18466744434539775,0.1337683779516915,0.2991504190590764,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h6,True,False,200,84,1.1926234312076551,0.9848324356263777,0.2077924512828514,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|D_lit_data|2|h7' fails the heavy-tail / outlier scale guar
+gpt-oss-120b,gptgc_detect,D_lit_data,2,gptgc_detect|D_lit_data|2|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|D_lit_data|2|h8' fails the heavy-tail / outlier scale guar
+gpt-oss-120b,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h1,True,False,200,200,0.17494825856519503,0.49119496826088366,2.2520615442722944e-09,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h2,True,False,200,178,0.18091365691186584,0.3471515120680321,0.0001507116602849479,small_train;train_leverage;nonlinear
+gpt-oss-120b,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h3,True,False,200,75,0.319310200259561,0.35517492202223383,0.05671344506236228,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h4,True,False,200,178,0.18466744434539775,0.1337683779516915,0.2991504190590764,small_train;train_leverage
+gpt-oss-120b,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h5,True,False,200,18,2.3088092409502674,1.5743598934211263,0.3434692467889014,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h6,True,False,200,84,1.1926234312076551,0.9848324356263777,0.2077924512828514,discrete;small_train;train_leverage
+gpt-oss-120b,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|D_lit_data|3|h7' fails the heavy-tail / outlier scale guar
+gpt-oss-120b,gptgc_detect,D_lit_data,3,gptgc_detect|D_lit_data|3|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'gptgc_detect|D_lit_data|3|h8' fails the heavy-tail / outlier scale guar
+gpt-oss-120b,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|1|h1' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h2,True,True,4002,2091,4.389376700068548e-05,0.029955647088822673,0.3917676419700974,certifiable
+gpt-oss-120b,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h3,True,False,38,2,0.02564290464462239,0.45362951030759996,0.2665960716782401,discrete;small_train
+gpt-oss-120b,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h4,True,True,3433,1958,1.8810424680872386e-05,0.02558700245054969,0.46198351510650526,certifiable
+gpt-oss-120b,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|1|h5' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|1|h6' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|1|h7' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,1,shp_matched|A_zeroshot|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|1|h8' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|2|h1' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h2,True,True,4002,2091,4.389376700068548e-05,0.029955647088822673,0.3917676419700974,certifiable
+gpt-oss-120b,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h3,True,False,38,2,0.02564290464462239,0.45362951030759996,0.2665960716782401,discrete;small_train
+gpt-oss-120b,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h4,True,True,3433,1958,1.8810424680872386e-05,0.02558700245054969,0.46198351510650526,certifiable
+gpt-oss-120b,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|2|h5' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|2|h6' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|2|h7' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,2,shp_matched|A_zeroshot|2|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|2|h8' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|3|h1' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h2,True,True,4002,2091,4.389376700068548e-05,0.029955647088822673,0.3917676419700974,certifiable
+gpt-oss-120b,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h3,True,False,38,2,0.02564290464462239,0.45362951030759996,0.2665960716782401,discrete;small_train
+gpt-oss-120b,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h4,True,True,3433,1958,1.8810424680872386e-05,0.02558700245054969,0.46198351510650526,certifiable
+gpt-oss-120b,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|3|h5' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|3|h6' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|3|h7' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,A_zeroshot,3,shp_matched|A_zeroshot|3|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|A_zeroshot|3|h8' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,B_literature,1,shp_matched|B_literature|1|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|1|h1' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,1,shp_matched|B_literature|1|h2,True,True,4002,2091,4.389376700068548e-05,0.029955647088822673,0.3917676419700974,certifiable
+gpt-oss-120b,shp_matched,B_literature,1,shp_matched|B_literature|1|h3,True,False,38,2,0.02564290464462239,0.45362951030759996,0.2665960716782401,discrete;small_train
+gpt-oss-120b,shp_matched,B_literature,1,shp_matched|B_literature|1|h4,True,True,3433,1958,1.8810424680872386e-05,0.02558700245054969,0.46198351510650526,certifiable
+gpt-oss-120b,shp_matched,B_literature,1,shp_matched|B_literature|1|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|1|h5' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,1,shp_matched|B_literature|1|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|1|h6' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,1,shp_matched|B_literature|1|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|1|h7' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,1,shp_matched|B_literature|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|1|h8' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,2,shp_matched|B_literature|2|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|2|h1' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,2,shp_matched|B_literature|2|h2,True,True,4002,2091,4.389376700068548e-05,0.029955647088822673,0.3917676419700974,certifiable
+gpt-oss-120b,shp_matched,B_literature,2,shp_matched|B_literature|2|h3,True,False,38,2,0.02564290464462239,0.45362951030759996,0.2665960716782401,discrete;small_train
+gpt-oss-120b,shp_matched,B_literature,2,shp_matched|B_literature|2|h4,True,True,3433,1958,1.8810424680872386e-05,0.02558700245054969,0.46198351510650526,certifiable
+gpt-oss-120b,shp_matched,B_literature,2,shp_matched|B_literature|2|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|2|h5' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,2,shp_matched|B_literature|2|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|2|h6' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,2,shp_matched|B_literature|2|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|2|h7' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,2,shp_matched|B_literature|2|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|2|h8' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,3,shp_matched|B_literature|3|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|3|h1' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,3,shp_matched|B_literature|3|h2,True,True,4002,2091,4.389376700068548e-05,0.029955647088822673,0.3917676419700974,certifiable
+gpt-oss-120b,shp_matched,B_literature,3,shp_matched|B_literature|3|h3,True,False,38,2,0.02564290464462239,0.45362951030759996,0.2665960716782401,discrete;small_train
+gpt-oss-120b,shp_matched,B_literature,3,shp_matched|B_literature|3|h4,True,True,3433,1958,1.8810424680872386e-05,0.02558700245054969,0.46198351510650526,certifiable
+gpt-oss-120b,shp_matched,B_literature,3,shp_matched|B_literature|3|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|3|h5' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,3,shp_matched|B_literature|3|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|3|h6' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,3,shp_matched|B_literature|3|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|3|h7' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,B_literature,3,shp_matched|B_literature|3|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|B_literature|3|h8' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_matched,C_data,1,shp_matched|C_data|1|h1,True,False,5191,650,1.4465273985538356e-06,0.13493663089883834,1.6241953929283346e-05,discrete;nonlinear
+gpt-oss-120b,shp_matched,C_data,1,shp_matched|C_data|1|h2,True,True,4002,2091,4.389376700068548e-05,0.029955647088822673,0.3917676419700974,certifiable
+gpt-oss-120b,shp_matched,C_data,1,shp_matched|C_data|1|h3,True,False,38,2,0.02564290464462239,0.45362951030759996,0.2665960716782401,discrete;small_train
+gpt-oss-120b,shp_matched,C_data,1,shp_matched|C_data|1|h4,True,True,3433,1958,1.8810424680872386e-05,0.02558700245054969,0.46198351510650526,certifiable
+gpt-oss-120b,shp_matched,C_data,1,shp_matched|C_data|1|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|1|h5' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,1,shp_matched|C_data|1|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|1|h6' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,1,shp_matched|C_data|1|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|1|h7' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,1,shp_matched|C_data|1|h8,True,False,4394,2670,1.9638293766154344e-05,0.07577692042835699,4.536787050110061e-05,nonlinear
+gpt-oss-120b,shp_matched,C_data,2,shp_matched|C_data|2|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|2|h1' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,2,shp_matched|C_data|2|h2,True,False,4394,2670,1.9638293766154344e-05,0.07577692042835699,4.536787050110061e-05,nonlinear
+gpt-oss-120b,shp_matched,C_data,2,shp_matched|C_data|2|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|2|h3' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,2,shp_matched|C_data|2|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|2|h4' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,2,shp_matched|C_data|2|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|2|h5' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,2,shp_matched|C_data|2|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|2|h6' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,2,shp_matched|C_data|2|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|2|h7' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,2,shp_matched|C_data|2|h8,True,False,38,2,0.02564290464462239,0.45362951030759996,0.2665960716782401,discrete;small_train
+gpt-oss-120b,shp_matched,C_data,3,shp_matched|C_data|3|h1,True,True,4002,2091,4.389376700068548e-05,0.029955647088822673,0.3917676419700974,certifiable
+gpt-oss-120b,shp_matched,C_data,3,shp_matched|C_data|3|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|3|h2' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,3,shp_matched|C_data|3|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|3|h3' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,3,shp_matched|C_data|3|h4,True,False,4394,2670,1.9638293766154344e-05,0.07577692042835699,4.536787050110061e-05,nonlinear
+gpt-oss-120b,shp_matched,C_data,3,shp_matched|C_data|3|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|3|h5' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,3,shp_matched|C_data|3|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|3|h6' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,3,shp_matched|C_data|3|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|C_data|3|h7' fails the heavy-tail / outlier scale guard (re
+gpt-oss-120b,shp_matched,C_data,3,shp_matched|C_data|3|h8,True,False,38,2,0.02564290464462239,0.45362951030759996,0.2665960716782401,discrete;small_train
+gpt-oss-120b,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|1|h1' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|1|h2' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|1|h3' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h4,True,True,4002,2091,4.389376700068548e-05,0.029955647088822673,0.3917676419700974,certifiable
+gpt-oss-120b,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h5,True,False,4394,2670,1.9638293766154344e-05,0.07577692042835699,4.536787050110061e-05,nonlinear
+gpt-oss-120b,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|1|h6' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h7,True,True,3433,1958,1.8810424680872386e-05,0.02558700245054969,0.46198351510650526,certifiable
+gpt-oss-120b,shp_matched,D_lit_data,1,shp_matched|D_lit_data|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|1|h8' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|2|h1' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|2|h2' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h3,True,True,4002,2091,4.389376700068548e-05,0.029955647088822673,0.3917676419700974,certifiable
+gpt-oss-120b,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|2|h4' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|2|h5' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h6,True,False,4394,2670,1.9638293766154344e-05,0.07577692042835699,4.536787050110061e-05,nonlinear
+gpt-oss-120b,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h7,True,True,3433,1958,1.8810424680872386e-05,0.02558700245054969,0.46198351510650526,certifiable
+gpt-oss-120b,shp_matched,D_lit_data,2,shp_matched|D_lit_data|2|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|2|h8' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|3|h1' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h2,True,True,4002,2091,4.389376700068548e-05,0.029955647088822673,0.3917676419700974,certifiable
+gpt-oss-120b,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|3|h3' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|3|h4' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h5,True,False,4394,2670,1.9638293766154344e-05,0.07577692042835699,4.536787050110061e-05,nonlinear
+gpt-oss-120b,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h6,True,True,3433,1958,1.8810424680872386e-05,0.02558700245054969,0.46198351510650526,certifiable
+gpt-oss-120b,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|3|h7' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_matched,D_lit_data,3,shp_matched|D_lit_data|3|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_matched|D_lit_data|3|h8' fails the heavy-tail / outlier scale guard
+gpt-oss-120b,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|1|h1' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|1|h2' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|1|h3' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|1|h4' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h5,True,False,2650,1769,0.00030186033033448306,0.13921730509327387,2.682742857986031e-10,nonlinear
+gpt-oss-120b,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h6,True,True,1968,1250,0.0005236942381081788,0.025380122712509817,0.6694141562037381,certifiable
+gpt-oss-120b,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|1|h7' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,1,shp_upward_w4|A_zeroshot|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|1|h8' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|2|h1' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|2|h2' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|2|h3' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|2|h4' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h5,True,False,2650,1769,0.00030186033033448306,0.13921730509327387,2.682742857986031e-10,nonlinear
+gpt-oss-120b,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h6,True,True,1968,1250,0.0005236942381081788,0.025380122712509817,0.6694141562037381,certifiable
+gpt-oss-120b,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|2|h7' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,2,shp_upward_w4|A_zeroshot|2|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|2|h8' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|3|h1' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|3|h2' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|3|h3' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|3|h4' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h5,True,False,2650,1769,0.00030186033033448306,0.13921730509327387,2.682742857986031e-10,nonlinear
+gpt-oss-120b,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h6,True,True,1968,1250,0.0005236942381081788,0.025380122712509817,0.6694141562037381,certifiable
+gpt-oss-120b,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|3|h7' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,A_zeroshot,3,shp_upward_w4|A_zeroshot|3|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|A_zeroshot|3|h8' fails the heavy-tail / outlier scale gua
+gpt-oss-120b,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|1|h1' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|1|h2' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|1|h3' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|1|h4' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h5,True,False,2650,1769,0.00030186033033448306,0.13921730509327387,2.682742857986031e-10,nonlinear
+gpt-oss-120b,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h6,True,True,1968,1250,0.0005236942381081788,0.025380122712509817,0.6694141562037381,certifiable
+gpt-oss-120b,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|1|h7' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,1,shp_upward_w4|B_literature|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|1|h8' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|2|h1' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|2|h2' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|2|h3' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|2|h4' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h5,True,False,2650,1769,0.00030186033033448306,0.13921730509327387,2.682742857986031e-10,nonlinear
+gpt-oss-120b,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h6,True,True,1968,1250,0.0005236942381081788,0.025380122712509817,0.6694141562037381,certifiable
+gpt-oss-120b,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|2|h7' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,2,shp_upward_w4|B_literature|2|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|2|h8' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h1,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|3|h1' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|3|h2' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h3,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|3|h3' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|3|h4' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h5,True,False,2650,1769,0.00030186033033448306,0.13921730509327387,2.682742857986031e-10,nonlinear
+gpt-oss-120b,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h6,True,True,1968,1250,0.0005236942381081788,0.025380122712509817,0.6694141562037381,certifiable
+gpt-oss-120b,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h7,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|3|h7' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,B_literature,3,shp_upward_w4|B_literature|3|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|B_literature|3|h8' fails the heavy-tail / outlier scale g
+gpt-oss-120b,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h1,True,False,1919,1004,0.0003704918961521717,0.11391367848013241,0.0008365048361138747,nonlinear
+gpt-oss-120b,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h2,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|C_data|1|h2' fails the heavy-tail / outlier scale guard (
+gpt-oss-120b,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h3,True,False,2645,1896,0.00038758051292473345,0.20795395820123402,3.3618376982767873e-12,nonlinear
+gpt-oss-120b,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h4,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|C_data|1|h4' fails the heavy-tail / outlier scale guard (
+gpt-oss-120b,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h5,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|C_data|1|h5' fails the heavy-tail / outlier scale guard (
+gpt-oss-120b,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h6,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|C_data|1|h6' fails the heavy-tail / outlier scale guard (
+gpt-oss-120b,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h7,True,False,393,188,0.0019730546568478805,0.13389400009637623,0.15169179049199383,small_train
+gpt-oss-120b,shp_upward_w4,C_data,1,shp_upward_w4|C_data|1|h8,True,False,0,0,,,,fit_error:ValueError:Feature 'shp_upward_w4|C_data|1|h8' fails the heavy-tail / outlier scale guard (

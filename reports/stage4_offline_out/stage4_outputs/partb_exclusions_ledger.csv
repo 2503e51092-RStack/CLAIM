@@ -1,0 +1,32 @@
+model,job_id,task,arm,seed,hid,stage,parse_mode,reason
+gemini-3.8-flash,gptgc_detect|A_zeroshot|1,gptgc_detect,A_zeroshot,1,gptgc_detect|A_zeroshot|1|h6,score,repaired,sandbox_exit1
+gemini-3.8-flash,gptgc_detect|A_zeroshot|2,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h6,score,repaired,sandbox_exit1
+gemini-3.8-flash,gptgc_detect|A_zeroshot|2,gptgc_detect,A_zeroshot,2,gptgc_detect|A_zeroshot|2|h7,score,repaired,sandbox_exit1
+gemini-3.8-flash,gptgc_detect|A_zeroshot|3,gptgc_detect,A_zeroshot,3,gptgc_detect|A_zeroshot|3|h6,score,repaired,sandbox_exit1
+gemini-3.8-flash,gptgc_detect|B_literature|1,gptgc_detect,B_literature,1,gptgc_detect|B_literature|1|h6,score,repaired,sandbox_exit1
+gemini-3.8-flash,gptgc_detect|B_literature|2,gptgc_detect,B_literature,2,gptgc_detect|B_literature|2|h5,score,repaired,sandbox_exit1
+gemini-3.8-flash,gptgc_detect|B_literature|3,gptgc_detect,B_literature,3,gptgc_detect|B_literature|3|h6,score,repaired,sandbox_exit1
+gemini-3.8-flash,gptgc_detect|C_data|1,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h1,score,repaired,sandbox_exit1
+gemini-3.8-flash,gptgc_detect|C_data|1,gptgc_detect,C_data,1,gptgc_detect|C_data|1|h7,score,repaired,sandbox_exit1
+gemini-3.8-flash,gptgc_detect|D_lit_data|1,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h1,score,repaired,sandbox_exit1
+gemini-3.8-flash,gptgc_detect|D_lit_data|1,gptgc_detect,D_lit_data,1,gptgc_detect|D_lit_data|1|h7,score,repaired,sandbox_exit1
+gemini-3.8-flash,shp_matched|C_data|2,shp_matched,C_data,2,shp_matched|C_data|2|h7,score,repaired,nan_over_1pct(0.9983)
+gemini-3.8-flash,gptgc_detect|A_zeroshot|1,gptgc_detect,A_zeroshot,1,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 30 column 246 (char 4315)
+gemini-3.8-flash,gptgc_detect|A_zeroshot|2,gptgc_detect,A_zeroshot,2,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 30 column 248 (char 4430)
+gemini-3.8-flash,gptgc_detect|A_zeroshot|3,gptgc_detect,A_zeroshot,3,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 30 column 248 (char 4399)
+gemini-3.8-flash,gptgc_detect|B_literature|1,gptgc_detect,B_literature,1,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 30 column 259 (char 5071)
+gemini-3.8-flash,gptgc_detect|B_literature|2,gptgc_detect,B_literature,2,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 25 column 248 (char 3954)
+gemini-3.8-flash,gptgc_detect|B_literature|3,gptgc_detect,B_literature,3,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 30 column 248 (char 4876)
+gemini-3.8-flash,gptgc_detect|C_data|1,gptgc_detect,C_data,1,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 5 column 212 (char 457)
+gemini-3.8-flash,gptgc_detect|D_lit_data|1,gptgc_detect,D_lit_data,1,,call,strict,strict_parse_fail:JSONDecodeError: Invalid \escape: line 5 column 205 (char 496)
+gemini-3.8-flash,shp_matched|C_data|2,shp_matched,C_data,2,shp_matched|C_data|2|h7,score,strict,nan_over_1pct(0.9983)
+gpt-oss-120b,shp_upward_w4|C_data|2,shp_upward_w4,C_data,2,,call,repaired,repaired_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+gpt-oss-120b,shp_upward_w4|C_data|3,shp_upward_w4,C_data,3,,call,repaired,repaired_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+gpt-oss-120b,shp_upward_w4|D_lit_data|1,shp_upward_w4,D_lit_data,1,,call,repaired,repaired_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+gpt-oss-120b,shp_upward_w4|D_lit_data|2,shp_upward_w4,D_lit_data,2,,call,repaired,repaired_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+gpt-oss-120b,shp_upward_w4|D_lit_data|3,shp_upward_w4,D_lit_data,3,,call,repaired,repaired_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+gpt-oss-120b,shp_upward_w4|C_data|2,shp_upward_w4,C_data,2,,call,strict,strict_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+gpt-oss-120b,shp_upward_w4|C_data|3,shp_upward_w4,C_data,3,,call,strict,strict_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+gpt-oss-120b,shp_upward_w4|D_lit_data|1,shp_upward_w4,D_lit_data,1,,call,strict,strict_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+gpt-oss-120b,shp_upward_w4|D_lit_data|2,shp_upward_w4,D_lit_data,2,,call,strict,strict_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+gpt-oss-120b,shp_upward_w4|D_lit_data|3,shp_upward_w4,D_lit_data,3,,call,strict,strict_parse_fail:JSONDecodeError: Expecting value: line 1 column 1 (char 0)
