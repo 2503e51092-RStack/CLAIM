@@ -4,6 +4,8 @@
 
 > **Freeze & Scope Notice:** The frozen artifact for **Target: TMLR, Jan 2027** is `v2.6.2` (bug-fix-only): `src/claim_core.py` and `src/claim_fast.py` (SHA-256 hashes in `aux_files/FREEZE.md`). Any experimental **CLAIM-C** modules (AIPW, density-ratio/ESS, Gamma bounds, placebo/negative control, subgroup CATE, sequential early stopping) are **unfrozen** and excluded from the `v2.6.2` core.
 
+> **Warning (all v2.6.x): length adjustment.** `TextLengthSanitizer`, used by `claim-gate audit --score-col`, removes slope x (length difference - training mean), not slope x length difference. If one side is systematically longer, part or all of that length advantage survives and can be certified. Do not rely on length-adjusted verdicts from v2.6.x unless the training mean length difference is close to zero; recheck earlier results. A fix is planned as v2.7.0.
+
 [![PyPI version](https://img.shields.io/pypi/v/rstack-claim.svg)](https://pypi.org/project/rstack-claim/)
 [![Tests](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml/badge.svg)](https://github.com/2503e51092-RStack/CLAIM/actions/workflows/tests.yml)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25120854-blue)](https://doi.org/10.5281/zenodo.25120854)

@@ -1,5 +1,7 @@
 # Changelog
 
+> **Warning (all v2.6.x): length adjustment.** `TextLengthSanitizer`, used by `claim-gate audit --score-col`, removes slope x (length difference - training mean), not slope x length difference. If one side is systematically longer, part or all of that length advantage survives and can be certified. Do not rely on length-adjusted verdicts from v2.6.x unless the training mean length difference is close to zero; recheck earlier results. A fix is planned as v2.7.0.
+
 ## 2.6.2.post2 (2026-12-23) - TMLR 2027 alignment & docstring header fix
 
 - **Docstring fix:** Updated line 2 of `src/claim_fast.py` from `v2.6.1` to `v2.6.2` (no code or statistical rule changed; SHA-256 updated to `ebe2a67ef6e0d33ab8365763df3e87673bb8e9983f056d7286ac8cbbc616c8b4` in `src/claim_cli.py` and `aux_files/FREEZE.md`). `src/claim_core.py` (`c630e0b9...`) remains byte-identical.
