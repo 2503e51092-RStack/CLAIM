@@ -3,10 +3,11 @@
 
 Usage:
     sandbox_run.py code.py texts.json  -> prints JSON list of finite floats or nulls
+    sandbox_run.py --outer-container code.py texts.json
 
 Security design (fixes S1 from 2026-12-28 red-team):
   - Never executes untrusted code in-process with an AST denylist.
-  - Requires an OS-level isolation backend:
+  - Default mode requires an OS-level isolation backend:
       1. `docker` or `podman` (`--network=none --read-only --memory=1g --cpus=1
          --pids-limit=64 --user 65534:65534 --security-opt no-new-privileges
          --cap-drop ALL`, empty environment, read-only mounts for code.py and
@@ -14,7 +15,16 @@ Security design (fixes S1 from 2026-12-28 red-team):
       2. Linux `bwrap` (Bubblewrap) with `--unshare-all --die-with-parent
          --new-session --clearenv`, tmpfs `/tmp`, no host home/workspace mounts,
          and read-only binds for code.py and texts.json only.
-  - Fails closed (exit code 2) if no supported isolation backend is available.
+  - Fails closed (exit code 2) if no supported isolation backend is available,
+    unless the caller explicitly opts into `--outer-container` (or sets
+    `CLAIM_OUTER_CONTAINER=1`) for hosts that are themselves a disposable,
+    single-purpose container with internet disabled, zero secrets, and only
+    scoring inputs mounted (e.g., a Kaggle CPU notebook with `enable_internet: false`).
+  - Outer-container mode runs the hypothesis in a child `python -I` subprocess
+    with `env={}`, `start_new_session=True`, CPU/memory rlimits (POSIX), and
+    a wall-clock timeout. It does NOT provide filesystem isolation from the
+    outer container itself, so the outer container must hold zero secrets and
+    zero non-scoring files.
   - Enforces a wall-clock timeout, CPU/memory limits, and validates output
     length and numeric element types (finite float or null; booleans rejected).
 """
@@ -22,6 +32,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import pathlib
 import shutil
 import subprocess
@@ -81,7 +92,11 @@ def validate_output(raw_stdout: str, expected_len: int) -> list[float | None]:
     return clean
 
 
-def _build_command(code_path: pathlib.Path, texts_path: pathlib.Path) -> list[str]:
+def _build_command(
+    code_path: pathlib.Path,
+    texts_path: pathlib.Path,
+    outer_container: bool = False,
+) -> tuple[list[str], str]:
     for container_cli in ("docker", "podman"):
         exe = shutil.which(container_cli)
         if exe:
@@ -100,7 +115,7 @@ def _build_command(code_path: pathlib.Path, texts_path: pathlib.Path) -> list[st
                 "-v", f"{texts_path.resolve()}:/in/texts.json:ro",
                 CONTAINER_IMAGE,
                 "python3", "-I", "-c", _INNER_RUNNER, "/in/code.py", "/in/texts.json",
-            ]
+            ], container_cli
     bwrap = shutil.which("bwrap")
     py3 = shutil.which("python3") or sys.executable
     if bwrap and sys.platform.startswith("linux"):
@@ -120,19 +135,36 @@ def _build_command(code_path: pathlib.Path, texts_path: pathlib.Path) -> list[st
             "--proc", "/proc",
             "--dev", "/dev",
             py3, "-I", "-c", _INNER_RUNNER, "/in/code.py", "/in/texts.json",
-        ]
+        ], "bwrap"
+    if outer_container:
+        if os.name != "posix":
+            raise RuntimeError(
+                "Outer-container mode is POSIX-only (e.g., offline Kaggle CPU container); "
+                "refusing to run on non-POSIX hosts."
+            )
+        return [
+            sys.executable, "-I", "-c", _INNER_RUNNER,
+            str(code_path.resolve()), str(texts_path.resolve()),
+        ], "outer-container"
     raise RuntimeError(
         "No OS-level isolation backend found (requires docker, podman, or Linux bwrap). "
-        "Refusing to execute untrusted hypothesis code in-process."
+        "Refusing to execute untrusted hypothesis code in-process. "
+        "Pass --outer-container (or set CLAIM_OUTER_CONTAINER=1) ONLY inside a disposable "
+        "offline Linux container with zero secrets and only scoring inputs mounted."
     )
 
 
 def main() -> int:
-    if len(sys.argv) != 3:
-        sys.stderr.write("Usage: sandbox_run.py code.py texts.json\n")
+    args = sys.argv[1:]
+    outer_container = os.environ.get("CLAIM_OUTER_CONTAINER") == "1"
+    if args and args[0] == "--outer-container":
+        outer_container = True
+        args = args[1:]
+    if len(args) != 2:
+        sys.stderr.write("Usage: sandbox_run.py [--outer-container] code.py texts.json\n")
         return 2
-    code_path = pathlib.Path(sys.argv[1])
-    texts_path = pathlib.Path(sys.argv[2])
+    code_path = pathlib.Path(args[0])
+    texts_path = pathlib.Path(args[1])
     if not code_path.exists() or not texts_path.exists():
         sys.stderr.write("Input file missing.\n")
         return 2
@@ -142,10 +174,16 @@ def main() -> int:
         if not isinstance(texts, list):
             sys.stderr.write("texts.json must be a JSON list.\n")
             return 2
-        cmd = _build_command(code_path, texts_path)
+        cmd, backend = _build_command(code_path, texts_path, outer_container=outer_container)
     except Exception as exc:
         sys.stderr.write(f"SANDBOX_UNAVAILABLE: {exc}\n")
         return 2
+
+    if backend == "outer-container":
+        sys.stderr.write(
+            "[OUTER_CONTAINER_MODE] Running in child python -I subprocess with env={} and rlimits; "
+            "caller must ensure outer container has internet disabled, zero secrets, and scoring inputs only.\n"
+        )
 
     try:
         proc = subprocess.run(
@@ -154,6 +192,7 @@ def main() -> int:
             text=True,
             timeout=TIMEOUT_SECONDS,
             env={},
+            start_new_session=(os.name == "posix"),
         )
     except subprocess.TimeoutExpired:
         sys.stderr.write(f"SANDBOX_TIMEOUT after {TIMEOUT_SECONDS}s\n")
