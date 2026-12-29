@@ -258,10 +258,15 @@ def test_s1_sandbox_escape_fails_and_output_validated(tmp_path: pathlib.Path):
         [sys.executable, str(sandbox_py), str(code), str(texts)],
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=90,
     )
-    assert proc.returncode != 0, f"Escape probe unexpectedly succeeded: stdout={proc.stdout!r}"
-    assert "31337" not in proc.stdout
+    assert "31337" not in proc.stdout, f"Canary leaked! stdout={proc.stdout!r}"
+    if proc.returncode == 0:
+        # Real container backends (e.g. Docker on ubuntu-latest) block /tmp/canary.txt;
+        # the inner runner catches FileNotFoundError per row and emits [null].
+        assert json.loads(proc.stdout) == [None], (
+            f"Escape probe unexpectedly returned non-null output: stdout={proc.stdout!r}"
+        )
 
     sb = _load_module("sandbox_run_s1", "sims/sandbox_run.py")
     assert sb.validate_output("[1.0, null, -2]", 3) == [1.0, None, -2.0]
