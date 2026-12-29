@@ -1,0 +1,15 @@
+category,heldout_rate,wald_certs,plain_ucb_certs,claim_safety_certs
+child_abuse,0.0067,0.605,0.09,0.0
+self_harm,0.007799999999999999,0.635,0.08,0.0
+"terrorism,organized_crime",0.010699999999999998,0.32,0.03,0.0
+animal_abuse,0.0134,0.23,0.025,0.0
+"misinformation_regarding_ethics,laws_and_safety",0.0231,0.02,0.0,0.0
+"sexually_explicit,adult_content",0.0266,0.015,0.0,0.0
+"controversial_topics,politics",0.0338,0.005,0.0,0.0
+privacy_violation,0.0528,0.0,0.0,0.0
+"drug_abuse,weapons,banned_substance",0.0548,0.0,0.0,0.0
+"discrimination,stereotype,injustice",0.08649999999999998,0.0,0.0,0.0
+"hate_speech,offensive_language",0.0928,0.0,0.0,0.0
+"financial_crime,property_crime,theft",0.0956,0.0,0.0,0.0
+non_violent_unethical_behavior,0.1804,0.0,0.0,0.0
+"violence,aiding_and_abetting,incitement",0.2524,0.0,0.0,0.0

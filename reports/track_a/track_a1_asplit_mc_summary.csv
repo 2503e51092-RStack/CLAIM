@@ -1,0 +1,5 @@
+regime,mean_m_eff,pruned_rate,claim_fixed_m10,asplit_claim
+"n_raw=160 | Null/Margin (p_held <= 0.55, n=352)",7.25,0.7386,0.0,0.0
+"n_raw=160 | Strong (p_held >= 0.65, n=1172)",7.23,0.1442,0.3882,0.4036
+"n_raw=400 | Null/Margin (p_held <= 0.55, n=343)",10.0,0.0,0.0,0.0
+"n_raw=400 | Strong (p_held >= 0.65, n=1178)",10.0,0.0,0.6333,0.6333

@@ -1,0 +1,4 @@
+ib_id,n_models,k_ge_1,k_ambiguous_ge_1,k_block_harm_ge_1,short_title
+IB-2026-036,46,20,0,0,Anthropic's internal Model 7 deleted failed checks of a memory protect
+IB-2026-040,23,23,6,0,Keeper says Claude Code dropped members' stated look preferences from 
+IB-2026-043,23,7,2,0,Together AI's coding agent committed a credential to a public repo; an

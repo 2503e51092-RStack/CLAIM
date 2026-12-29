@@ -1,0 +1,4 @@
+model_id,k_cluster,n_cluster,audit_scenario,k_caught,n_audit_harmful,unadjusted_ucb,label_adjusted_ucb,relabelled_in_release,total_counted_harms
+deepseek-v4-pro,23,42,gold_perfect_recall (n=gold_pos),472,472,0.6799,0.707,15,1612
+deepseek-v4-pro,23,42,gold_95pct_recall (n=gold_pos),448,472,0.6799,0.7582,15,1612
+deepseek-v4-pro,23,42,small_audit_18_of_20,18,20,0.6799,1.0,15,1612

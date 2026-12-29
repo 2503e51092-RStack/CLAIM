@@ -112,7 +112,7 @@ def _prepare_splits(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame, pd.Da
     return train_df, cal_df, test_df, ood_df
 
 
-def run_audit(out_dir: str) -> pd.DataFrame:
+def run_audit(out_dir: str, tie_preserving: bool = False) -> pd.DataFrame:
     if hf_hub_download is None:
         raise ImportError(
             "Optional [audit] dependency missing. Run: pip install '.[audit]'"
@@ -129,8 +129,14 @@ def run_audit(out_dir: str) -> pd.DataFrame:
     test_tic = det.flag_shortcuts(test_df["output_a"].tolist(), test_df["output_b"].tolist())
     ood_tic = det.flag_shortcuts(ood_df["output_a"].tolist(), ood_df["output_b"].tolist())
 
-    def _binarize_wins(df: pd.DataFrame, scores: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    def _binarize_wins(
+        df: pd.DataFrame,
+        scores: np.ndarray,
+        raw_scores: np.ndarray | None = None,
+    ) -> Tuple[np.ndarray, np.ndarray]:
         non_tie = np.isfinite(scores) & (np.abs(scores) >= 1e-12)
+        if tie_preserving and raw_scores is not None:
+            non_tie = non_tie & np.isfinite(raw_scores) & (np.abs(raw_scores) >= 1e-12)
         wins = ((scores > 0.0) == df["first_is_chosen"].to_numpy(dtype=bool)).astype(int)
         return wins, non_tie
 
@@ -142,14 +148,27 @@ def run_audit(out_dir: str) -> pd.DataFrame:
     test_w_all, test_nt_all = {}, {}
     ood_w_all, ood_nt_all = {}, {}
     raw_cal_acc, raw_test_acc = {}, {}
+    raw_nt_counts, broken_tie_counts = {}, {}
 
     for hyp in hyps:
-        cal_w_all[hyp], cal_nt_all[hyp] = _binarize_wins(cal_df, res_cal[hyp].to_numpy(dtype=float))
-        test_w_all[hyp], test_nt_all[hyp] = _binarize_wins(test_df, res_test[hyp].to_numpy(dtype=float))
-        ood_w_all[hyp], ood_nt_all[hyp] = _binarize_wins(ood_df, res_ood[hyp].to_numpy(dtype=float))
+        raw_cal = cal_df[hyp].to_numpy(dtype=float)
+        raw_test = test_df[hyp].to_numpy(dtype=float)
+        raw_ood = ood_df[hyp].to_numpy(dtype=float)
+        res_cal_h = res_cal[hyp].to_numpy(dtype=float)
+        res_test_h = res_test[hyp].to_numpy(dtype=float)
+        res_ood_h = res_ood[hyp].to_numpy(dtype=float)
 
-        wc_raw, kc_raw = _binarize_wins(cal_df, cal_df[hyp].to_numpy(dtype=float))
-        wt_raw, kt_raw = _binarize_wins(test_df, test_df[hyp].to_numpy(dtype=float))
+        cal_w_all[hyp], cal_nt_all[hyp] = _binarize_wins(cal_df, res_cal_h, raw_cal)
+        test_w_all[hyp], test_nt_all[hyp] = _binarize_wins(test_df, res_test_h, raw_test)
+        ood_w_all[hyp], ood_nt_all[hyp] = _binarize_wins(ood_df, res_ood_h, raw_ood)
+
+        raw_tie_test = (~np.isfinite(raw_test)) | (np.abs(raw_test) < 1e-12)
+        res_nontie_test = np.isfinite(res_test_h) & (np.abs(res_test_h) >= 1e-12)
+        raw_nt_counts[hyp] = int((~raw_tie_test).sum())
+        broken_tie_counts[hyp] = int((raw_tie_test & res_nontie_test).sum())
+
+        wc_raw, kc_raw = _binarize_wins(cal_df, raw_cal)
+        wt_raw, kt_raw = _binarize_wins(test_df, raw_test)
         raw_cal_acc[hyp] = round(float(wc_raw[kc_raw].mean()), 4) if kc_raw.any() else 0.0
         raw_test_acc[hyp] = round(float(wt_raw[kt_raw].mean()), 4) if kt_raw.any() else 0.0
 
@@ -177,42 +196,53 @@ def run_audit(out_dir: str) -> pd.DataFrame:
 
     out_df["raw_pre_sanitizer_cal_acc"] = [raw_cal_acc[h] for h in out_df["hypothesis"]]
     out_df["raw_pre_sanitizer_test_acc"] = [raw_test_acc[h] for h in out_df["hypothesis"]]
+    out_df["raw_nonties_test_indiv"] = [raw_nt_counts[h] for h in out_df["hypothesis"]]
+    out_df["broken_ties_test_indiv"] = [broken_tie_counts[h] for h in out_df["hypothesis"]]
+    out_df["tie_preserving"] = bool(tie_preserving)
     out_df["cal_tic_rate"] = round(float(cal_tic[kc].mean()), 4) if kc.any() else 0.0
     out_df["test_tic_rate"] = round(float(test_tic[kt].mean()), 4) if kt.any() else 0.0
     out_df["ood_tic_rate"] = round(float(ood_tic[ko].mean()), 4) if ko.any() else 0.0
     out_df["label_scope"] = "Post-hoc GPT-4 preference judgements (UltraFeedback); H1 oracle sanity check, H2 invariance check"
 
     os.makedirs(out_dir, exist_ok=True)
-    out_csv = os.path.join(out_dir, "ultrafeedback_audit.csv")
+    out_name = "ultrafeedback_audit_tie_preserving.csv" if tie_preserving else "ultrafeedback_audit.csv"
+    out_csv = os.path.join(out_dir, out_name)
     out_df.to_csv(out_csv, index=False)
 
-    cfg = {
-        "protocol": "post-hoc",
-        "dataset": DATASET_ID,
-        "dataset_revision": DATASET_REV,
-        "label_scope": "GPT-4 preference judgements",
-        "seed": SEED,
-        "n_raw_per_split": N_RAW_PER_SPLIT,
-        "family_size": FAMILY_SIZE,
-        "in_domain_sources": list(IN_DOMAIN_SOURCES),
-        "ood_sources": list(OOD_SOURCES),
-        "hypotheses": hyps,
-        "h1_note": "Oracle label-preservation sanity check (raw=1.000 by construction)",
-        "h2_note": "Sanitizer invariance check (collapses to ~0.50 by construction)",
-    }
-    with open(os.path.join(out_dir, "ultrafeedback_config.json"), "w", encoding="utf-8") as f:
-        json.dump(cfg, f, indent=2)
-        f.write("\n")
+    if not tie_preserving:
+        cfg = {
+            "protocol": "post-hoc",
+            "dataset": DATASET_ID,
+            "dataset_revision": DATASET_REV,
+            "label_scope": "GPT-4 preference judgements",
+            "seed": SEED,
+            "n_raw_per_split": N_RAW_PER_SPLIT,
+            "family_size": FAMILY_SIZE,
+            "in_domain_sources": list(IN_DOMAIN_SOURCES),
+            "ood_sources": list(OOD_SOURCES),
+            "hypotheses": hyps,
+            "h1_note": "Oracle label-preservation sanity check (raw=1.000 by construction)",
+            "h2_note": "Sanitizer invariance check (collapses to ~0.50 by construction)",
+        }
+        with open(os.path.join(out_dir, "ultrafeedback_config.json"), "w", encoding="utf-8") as f:
+            json.dump(cfg, f, indent=2)
+            f.write("\n")
     return out_df
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Run power-aligned UltraFeedback audit under CLAIM v2.6.2")
     ap.add_argument("--out", default=os.path.join(ROOT, "public_audit"), help="Output directory")
+    ap.add_argument(
+        "--tie-preserving",
+        action="store_true",
+        help="Keep raw ties (|raw| < 1e-12) out of sanitized evaluation and write ultrafeedback_audit_tie_preserving.csv",
+    )
     args = ap.parse_args()
-    df = run_audit(args.out)
+    df = run_audit(args.out, tie_preserving=args.tie_preserving)
     cols = [
-        "hypothesis", "raw_pre_sanitizer_test_acc", "n_cal_clean", "n_test_clean", "n_ood_clean",
+        "hypothesis", "raw_nonties_test_indiv", "broken_ties_test_indiv",
+        "raw_pre_sanitizer_test_acc", "n_cal_clean", "n_test_clean", "n_ood_clean",
         "acc_cal_clean", "acc_test_clean", "acc_ood_clean", "lcb_bonf_test", "lcb_bonf_ood",
         "ood_shift_abs", "scope_status",
     ]
