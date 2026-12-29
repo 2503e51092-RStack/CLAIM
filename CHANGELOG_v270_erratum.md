@@ -32,10 +32,16 @@ Auditing `v2.6.2` (`src/claim_core.py`) on real LLM hypothesis evaluations and u
 
 1. **Bug A — Sparse-feature pairwise tie-breaking (`|raw_diff| == 0`):**  
    In `v2.6.2` (`src/claim_core.py:222,229`), `TextLengthSanitizer.transform` subtracts `Z_centered @ slope` from every row, including raw pairwise ties (`score_A == score_B`, i.e., `raw_diff == 0`), where `Z_centered = Z - mean(Z_train)` using train-standardized confounders. When a sparse regex/keyword feature ties on >= 50% of pairs and has a non-zero fitted length slope, residualization converts every raw tie into `-(Z_centered @ slope)`, injecting a pure length signal into rows where the hypothesis abstained.
-   - **Impact on Layer 2 HypoBench strict `claim_v262_2sided` counts (`m = arm * task`, unverified here; data not in repo):**
-     - **Muse Spark 1.3:** `24/384` (legacy `v1` tie-breaking) -> **`18/384`** (pair-only raw-tie preservation, `clip=False`).
-     - **Gemini 3.5 Flash:** `8/384` (legacy `v1` tie-breaking) -> **`1/384`** (pair-only raw-tie preservation, `clip=False`).
-   - **Manuscript rule:** Do not cite `18/384` or `1/384` until reproduced from `responses.jsonl` and `hypobench_real.zip`.
+   - **Impact on Layer 2 HypoBench strict `claim_v262_2sided` counts (`m = arm * task`, independently reproduced `2026-12-29` against `D:\CLAIM-git\work\cache_muse` and `cache_gemini` under both `clip=True` and `clip=False`, byte-for-byte identical CSVs):**
+     - **Muse Spark 1.3:** `24/384` (legacy `v1` tie-breaking) -> **`18/384`** (`persuasive_pairs`: `9 -> 3`; `deceptive_reviews`: `15 -> 15`; `headline_binary`/`retweet`: `0 -> 0`).
+     - **Gemini 3.5 Flash:** `8/384` (legacy `v1` tie-breaking) -> **`1/384`** (`persuasive_pairs`: `7 -> 0`; `deceptive_reviews`: `1 -> 1`; `headline_binary`/`retweet`: `0 -> 0`).
+     - **Verified hashes:** `v2_pair_tie_preserving.py` (`DCF31AF2ED97`), `pair_tie_preserving_summary.csv` (`8C6F96D477EF`), `pair_tie_preserving_by_task.csv` (`6DB68DE08424`).
+   - **Layer-2 & UltraFeedback `mean_words_diff` balance check (`2026-12-29`, for Bug B impact):**
+     - `persuasive_pairs` `train` (`n=200`): `mean_wd=-0.435`, `sd=5.601` (`abs_z=0.078`); `test` `-0.098` (`0.015`); `ood` `+0.062` (`0.008`).
+     - `headline_binary` `train` (`n=200`): `mean_wd=+0.675`, `sd=3.351` (`abs_z=0.201`, stayed `0/384` certified); `test` `-0.132` (`0.036`); `ood` `-0.254` (`0.064`).
+     - `retweet` `train` (`n=200`): `mean_wd=-0.335`, `sd=5.572` (`abs_z=0.060`); `test` `-0.104` (`0.018`); `ood` `-0.368` (`0.059`).
+     - `ultrafeedback_ledger.jsonl.gz` (`n=2000`): `ALL` `mean_diff=5.617`, `sd=140.859` (`0.040 SD`, `mean_y=0.0`); `IND` (`n=1344`) `6.175`, `sd=149.033`; `OOD` (`n=656`) `4.476`, `sd=122.41`.
+   - **Manuscript rule:** Retire legacy `24/384` and `8/384` as headline counts; report them strictly side-by-side with `18/384` and `1/384` in the erratum/ablation table.
 
 2. **Bug B — Centered-confounder subtraction leaves `E[Z_train] @ slope` under unequal lengths (and retaining raw ties biases the slope):**  
    In `src/claim_core.py:197,222,229`, `fit()` fits L2-penalized slopes (`RIDGE_ALPHA = 1.0`, line 46) against `Z_centered = Z - mean(Z_train)` and `vals - mean(vals)`, and `transform()` returns `vals - (Z_centered @ slope)` with default `clip=True` (no intercept subtraction). Under equal lengths (`E[words_diff] = 0`, Regime 2 `2_equal_len_edge04`), `v2.6.2` preserves the true quality edge (`1.00` rejection rate, mean win share `0.6574`). Under unequal lengths (`E[words_diff] = 10.0`, Regime 3 `3_unequal_len_null`), subtracting `Z_centered @ slope` leaves the full length-mean bias `E[Z_train] @ slope` inside every residual, producing `1.00` false rejections (mean win share `1.0000`). Measured sweep (`claude_step2_probe.py`, pure length score, no edge): `mu=0 -> 0.487`, `mu=2 -> 0.831` (certifies), `mu=5 -> 0.993` (certifies), `mu=10 -> 1.000` (certifies).
