@@ -546,3 +546,314 @@ def test_t16_ridge_alpha_positive_refused_for_certification():
     assert san_r.params_["score"].certifiable is False
     with pytest.raises(ValueError, match="certifiable"):
         san_r.transform(df)
+
+
+def test_t17_complex_dtype_rejected_in_fit_and_transform():
+    """Complex128 must be rejected instead of silently dropping imaginary parts."""
+    from claim_v270 import TextLengthSanitizerV270
+
+    rng = np.random.default_rng(17)
+    n = 1200
+    wd = rng.normal(0.0, 40.0, n)
+    sc = 0.01 * wd + rng.normal(0.0, 0.5, n)
+
+    df_complex_sc = pd.DataFrame({"words_diff": wd, "score": sc + 1j * 5.0})
+    with pytest.raises(TypeError, match="non-boolean numeric"):
+        TextLengthSanitizerV270(("words_diff",)).fit(df_complex_sc, feature_cols=("score",))
+
+    df_complex_c = pd.DataFrame({"words_diff": wd + 1j * 2.0, "score": sc})
+    with pytest.raises(TypeError, match="non-boolean numeric"):
+        TextLengthSanitizerV270(("words_diff",)).fit(df_complex_c, feature_cols=("score",))
+
+    df_ok = pd.DataFrame({"words_diff": wd, "score": sc})
+    san = TextLengthSanitizerV270(("words_diff",)).fit(df_ok, feature_cols=("score",))
+    with pytest.raises(TypeError, match="non-boolean numeric"):
+        san.transform(df_complex_sc.iloc[:20])
+
+
+def test_t18_binarize_pairwise_v270_returns_minus_one_for_dropped_ties():
+    """Dropped ties (non_tie=False) must return sentinel -1 so unmasked callers fail closed."""
+    from claim_v270 import binarize_pairwise_v270
+
+    raw = np.array([0.0, 1.0, -1.0, np.nan, 0.5])
+    san = np.array([0.2, 0.3, -0.4, 0.1, np.nan])
+    first = np.array([True, True, False, True, False])
+    wins, non_tie = binarize_pairwise_v270(raw, san, first)
+
+    assert non_tie.tolist() == [False, True, True, False, False]
+    assert wins.tolist() == [-1, 1, 1, -1, -1]
+    assert wins[non_tie].tolist() == [1, 1]
+    with pytest.raises(ValueError):
+        C._validate_binary_wins(wins, len(wins), "h_unmasked", "test")
+
+
+def test_t19_validation_ledger_v270_canonical_ids_and_strict_from_dict():
+    """Fix #6: int 1 and float 1.0 must collide; malformed from_dict must fail closed."""
+    from claim_v270 import ValidationLedgerV270
+
+    led = ValidationLedgerV270("t19")
+    with pytest.raises(ValueError, match="overlapping"):
+        led.verify_and_lock_splits(cal_ids=[1, 2, 3], test_ids=[1.0, 2.0, 3.0])
+
+    with pytest.raises(ValueError, match="overlapping"):
+        led.verify_and_lock_splits(cal_ids=["1.0", "2"], test_ids=[1, 99])
+
+    for bad in [{}, {"ledger_id": "x"}, {"ledger_id": "x", "evaluated_eval_id_hashes": ["not-a-hash"], "seen_train_id_hashes": []}]:
+        with pytest.raises(ValueError):
+            ValidationLedgerV270.from_dict(bad)
+
+    led_ok = ValidationLedgerV270("t19-ok")
+    led_ok.verify_and_lock_splits(cal_ids=[10, 11], test_ids=[12, 13])
+    restored = ValidationLedgerV270.from_dict(led_ok.to_dict())
+    with pytest.raises(RuntimeError, match="fishing"):
+        restored.verify_and_lock_splits(cal_ids=[10.0, 20], test_ids=[21, 22])
+
+
+def test_t20_evaluate_hypotheses_v270_ood_effective_threshold():
+    """Fix #1: OOD leakage/selection guards must use thr - ni_margin (0.50), not thr (0.55)."""
+    from claim_v270 import ValidationLedgerV270, evaluate_hypotheses_v270
+
+    cal_w = np.array([1] * 80 + [0] * 20)
+    test_w = np.array([1] * 80 + [0] * 20)
+
+    # Selection flip crossing 0.50 (0.49 -> 0.5213)
+    ood_w1 = np.array([1] * 49 + [0] * 51)
+    ood_f1 = np.zeros(100, dtype=bool)
+    ood_f1[94:100] = True
+    r1 = evaluate_hypotheses_v270(
+        {"H1": cal_w}, {"H1": test_w},
+        [f"c{i}" for i in range(100)], [f"t{i}" for i in range(100)],
+        ood_wins={"H1": ood_w1}, ood_ids=[f"o{i}" for i in range(100)],
+        ood_leakage_flag=ood_f1, ledger=ValidationLedgerV270("t20-sel"),
+    ).iloc[0]
+    assert bool(r1["selection_bias_blocked"]) is True
+    assert r1["scope_status"].startswith("REJECTED_OOD_SELECTION_BIAS")
+
+    # Leakage drop crossing 0.50 (0.54 -> 0.425, drop = 0.115 > 0.05)
+    ood_w2 = np.array([1] * 54 + [0] * 46)
+    ood_f2 = np.zeros(100, dtype=bool)
+    ood_f2[:20] = True
+    r2 = evaluate_hypotheses_v270(
+        {"H1": cal_w}, {"H1": test_w},
+        [f"c{i}" for i in range(100)], [f"t{i}" for i in range(100)],
+        ood_wins={"H1": ood_w2}, ood_ids=[f"o{i}" for i in range(100)],
+        ood_leakage_flag=ood_f2, ledger=ValidationLedgerV270("t20-leak"),
+    ).iloc[0]
+    assert bool(r2["leakage_blocked"]) is True
+    assert r2["scope_status"] == "REJECTED_OOD_LEAKAGE"
+
+
+def test_t21_evaluate_hypotheses_v270_one_sided_ood_drop_and_metadata():
+    """Fixes #3, #4, #7: better OOD is not blocked by default; frozen_parameters tracks all options; gaps logged."""
+    from claim_v270 import ValidationLedgerV270, evaluate_hypotheses_v270
+
+    cal_w = np.array([1] * 70 + [0] * 30)
+    test_w = np.array([1] * 70 + [0] * 30)
+    ood_better = np.array([1] * 85 + [0] * 15)
+
+    r_one = evaluate_hypotheses_v270(
+        {"H1": cal_w}, {"H1": test_w},
+        [f"c{i}" for i in range(100)], [f"t{i}" for i in range(100)],
+        ood_wins={"H1": ood_better}, ood_ids=[f"o{i}" for i in range(100)],
+        ledger=ValidationLedgerV270("t21-one"),
+    ).iloc[0]
+    assert bool(r_one["cross_domain_confirmed"]) is True
+    assert r_one["scope_status"] == "CONFIRMED_CROSS_DOMAIN"
+    assert r_one["ood_drop"] == pytest.approx(-0.15)
+    assert bool(r_one["frozen_parameters"]) is True
+    assert r_one["test_selection_gap"] == 0.0
+    assert r_one["ood_selection_gap"] == 0.0
+
+    r_two = evaluate_hypotheses_v270(
+        {"H1": cal_w}, {"H1": test_w},
+        [f"c{i}" for i in range(100)], [f"t{i}" for i in range(100)],
+        ood_wins={"H1": ood_better}, ood_ids=[f"o{i}" for i in range(100)],
+        ledger=ValidationLedgerV270("t21-two"),
+        two_sided_ood_shift=True,
+    ).iloc[0]
+    assert bool(r_two["ood_blocked"]) is True
+    assert "SHIFT" in r_two["scope_status"]
+    assert bool(r_two["frozen_parameters"]) is False
+
+    r_no_ood = evaluate_hypotheses_v270(
+        {"H1": cal_w}, {"H1": test_w},
+        [f"c{i}" for i in range(100)], [f"t{i}" for i in range(100)],
+        ledger=ValidationLedgerV270("t21-noood"),
+        require_ood=False,
+    ).iloc[0]
+    assert r_no_ood["scope_status"] == "IN_DOMAIN_ONLY"
+    assert bool(r_no_ood["frozen_parameters"]) is False
+
+
+def test_t22_validation_ledger_reload_preserves_train_ids():
+    """Critical regression: from_dict must restore _seen_train_ids, not a misspelled attribute."""
+    from claim_v270 import ValidationLedgerV270
+
+    led = ValidationLedgerV270("t22")
+    led.verify_and_lock_splits(
+        cal_ids=["c1", "c2"], test_ids=["t1", "t2"], train_ids=["tr1", "tr2"]
+    )
+    restored = ValidationLedgerV270.from_dict(led.to_dict())
+    with pytest.raises(RuntimeError, match="TRAIN"):
+        restored.verify_and_lock_splits(cal_ids=["tr1", "c3"], test_ids=["t3", "t4"])
+    with pytest.raises(RuntimeError, match="TRAIN"):
+        restored.verify_and_lock_splits(cal_ids=["c3", "c4"], test_ids=["tr2", "t4"])
+
+
+def test_t23_binarize_strict_bool_and_tol_zero_drops_ties():
+    """High regressions: reject non-bool first_is_a; tol=0 must still drop exact raw ties."""
+    from claim_v270 import TextLengthSanitizerV270, binarize_pairwise_v270
+
+    for bad_first in (["False"], [None], [np.nan], [1]):
+        with pytest.raises(TypeError, match="boolean"):
+            binarize_pairwise_v270([1.0], [1.0], bad_first)
+
+    wins, non_tie = binarize_pairwise_v270([0.0, 1.0], [0.5, 0.0], [True, True], tol=0.0)
+    assert non_tie.tolist() == [False, False]
+    assert wins.tolist() == [-1, -1]
+
+    rng = np.random.default_rng(23)
+    wd = rng.normal(0.0, 5.0, 1500)
+    sc = 0.2 * wd + rng.normal(0.0, 1.0, 1500)
+    sc[:50] = 0.0
+    df = pd.DataFrame({"words_diff": wd, "score": sc})
+    san = TextLengthSanitizerV270(("words_diff",), tie_tol=0.0).fit(df, feature_cols=("score",))
+    assert san.params_["score"].n_ties_dropped == 50
+    res = san.transform(df.iloc[:60])["score"].to_numpy()
+    assert np.isnan(res[:50]).all()
+
+
+def test_t24_canonicalize_id_exact_and_no_long_string_collision():
+    """Medium regressions: bytes/zero-padded/sci notation collide; >2^53 strings stay distinct."""
+    from claim_v270 import ValidationLedgerV270, _canonicalize_id_v270
+
+    assert _canonicalize_id_v270(b"3") == "3"
+    assert _canonicalize_id_v270("003") == "3"
+    assert _canonicalize_id_v270("3e0") == "3"
+    assert _canonicalize_id_v270("-0.0") == "0"
+
+    id1 = "100000000000000000001.0"
+    id2 = "100000000000000000002.0"
+    assert _canonicalize_id_v270(id1) == "100000000000000000001"
+    assert _canonicalize_id_v270(id2) == "100000000000000000002"
+    assert _canonicalize_id_v270(id1) != _canonicalize_id_v270(id2)
+
+    led = ValidationLedgerV270("t24")
+    led.verify_and_lock_splits(cal_ids=[id1, b"3"], test_ids=[id2, "4"])
+    for alias in (3, "003", "3e0", b"3"):
+        with pytest.raises(RuntimeError, match="fishing"):
+            led.check_splits(cal_ids=[alias, "99"], test_ids=["100", "101"])
+
+
+def test_t25_lattice_guard_threshold_stays_099():
+    """Verify INT_LATTICE_FRAC remains at 0.99 (un-tuned) and still catches 0.5% jitter."""
+    from claim_v270 import INT_LATTICE_FRAC, TextLengthSanitizerV270
+
+    assert INT_LATTICE_FRAC == 0.99
+    rng = np.random.default_rng(42)
+    lb = np.maximum(10.0, rng.normal(50.0, 15.0, 2000))
+    wd = rng.normal(0.0, 8.0, 2000)
+    la = np.maximum(10.0, lb + wd)
+    sc = (rng.poisson(0.05 * la) - rng.poisson(0.05 * lb)).astype(float)
+    jit = rng.random(2000) < 0.005
+    sc[jit] += rng.normal(0.0, 0.01, int(jit.sum()))
+    with pytest.raises(ValueError, match="discrete|lattice"):
+        TextLengthSanitizerV270(("words_diff",)).fit(
+            pd.DataFrame({"words_diff": la - lb, "score": sc}), feature_cols=("score",)
+        )
+
+
+def test_t26_exact_ood_drop_010_not_rejected_by_float_rounding():
+    """Medium regression: 0.73 - 0.63 = 0.10000000000000009 must pass ood_max_shift=0.10."""
+    from claim_v270 import ValidationLedgerV270, evaluate_hypotheses_v270
+
+    cal_w = np.array([1] * 73 + [0] * 27)
+    test_w = np.array([1] * 73 + [0] * 27)
+    ood_w = np.array([1] * 63 + [0] * 37)
+    r = evaluate_hypotheses_v270(
+        {"H1": cal_w}, {"H1": test_w},
+        [f"c{i}" for i in range(100)], [f"t{i}" for i in range(100)],
+        ood_wins={"H1": ood_w}, ood_ids=[f"o{i}" for i in range(100)],
+        ledger=ValidationLedgerV270("t26"),
+    ).iloc[0]
+    assert bool(r["ood_blocked"]) is False
+    assert r["scope_status"] == "CONFIRMED_CROSS_DOMAIN"
+
+
+def test_t27_option_a_opt_in_skew_and_shift_guards():
+    """Option A: skew & shift refusals are opt-in; shifted eval still marks non-certifiable."""
+    from claim_v270 import TextLengthSanitizerV270
+
+    rng = np.random.default_rng(27)
+    wd = rng.normal(0.0, 10.0, 2000)
+    eps_skew = -(rng.exponential(1.0, 2000) - 1.0)
+    df_skew = pd.DataFrame({"words_diff": wd, "score": 0.2 * wd + eps_skew})
+
+    # Default (win-share null): records skewed_resid_warning=True without refusing.
+    san_default = TextLengthSanitizerV270(("words_diff",)).fit(df_skew, feature_cols=("score",))
+    assert san_default.params_["score"].skewed_resid_warning is True
+    assert san_default.params_["score"].certifiable is True
+
+    # Opt-in strict refusal: reject_skewed=True raises ValueError.
+    with pytest.raises(ValueError, match="symmetry|skew"):
+        TextLengthSanitizerV270(("words_diff",)).fit(
+            df_skew, feature_cols=("score",), reject_skewed=True
+        )
+
+    # Small unflagged curve (0.00015 keeps train nonlin_rms_z < 0.05) + shifted eval (mean=10 keeps eval_bias_z < 0.05).
+    wd_tr = rng.normal(0.0, 10.0, 2000)
+    sc_tr = 0.02 * wd_tr + 0.00015 * (wd_tr ** 2) + rng.normal(0.0, 1.0, 2000)
+    san_c = TextLengthSanitizerV270(("words_diff",)).fit(
+        pd.DataFrame({"words_diff": wd_tr, "score": sc_tr}), feature_cols=("score",)
+    )
+    wd_te = rng.normal(10.0, 10.0, 1000)
+    sc_te = 0.02 * wd_te + 0.00015 * (wd_te ** 2) + rng.normal(0.0, 1.0, 1000)
+    df_te = pd.DataFrame({"words_diff": wd_te, "score": sc_te})
+
+    # Default (Option A safeguard): returns output with warning AND records last_transform_certifiable_=False.
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        out_df = san_c.transform(df_te)
+    assert len(out_df) == 1000
+    assert san_c.last_transform_certifiable_["score"] is False
+    assert any("eval_confounder_shift" in str(w.message) for w in caught)
+
+    # Opt-in strict refusal: reject_eval_shift=True raises ValueError.
+    with pytest.raises(ValueError, match="confounder-shift"):
+        san_c.transform(df_te, reject_eval_shift=True)
+
+
+def test_t28_cal_screen_passed_replaces_claim_column():
+    """Rename claim -> cal_screen_passed and remove claim so callers fail loudly."""
+    from claim_v270 import ValidationLedgerV270, evaluate_hypotheses_v270
+
+    cal_pass = np.array([1] * 80 + [0] * 20)
+    test_fail = np.array([1] * 50 + [0] * 50)
+    test_pass = np.array([1] * 80 + [0] * 20)
+    ood_fail = np.array([1] * 40 + [0] * 60)
+
+    df_test_fail = evaluate_hypotheses_v270(
+        {"H1": cal_pass}, {"H1": test_fail},
+        [f"c{i}" for i in range(100)], [f"t{i}" for i in range(100)],
+        ood_wins={"H1": test_pass}, ood_ids=[f"o{i}" for i in range(100)],
+        ledger=ValidationLedgerV270("t28-testfail"),
+    )
+    assert "claim" not in df_test_fail.columns
+    assert "cal_screen_passed" in df_test_fail.columns
+    r1 = df_test_fail.iloc[0]
+    assert bool(r1["cal_screen_passed"]) is True
+    assert bool(r1["in_domain_confirmed"]) is False
+    assert bool(r1["cross_domain_confirmed"]) is False
+    assert r1["scope_status"].startswith("REJECTED_TEST_STAT")
+
+    df_ood_fail = evaluate_hypotheses_v270(
+        {"H1": cal_pass}, {"H1": test_pass},
+        [f"c{i}" for i in range(100)], [f"t{i}" for i in range(100)],
+        ood_wins={"H1": ood_fail}, ood_ids=[f"o{i}" for i in range(100)],
+        ledger=ValidationLedgerV270("t28-oodfail"),
+    )
+    r2 = df_ood_fail.iloc[0]
+    assert bool(r2["cal_screen_passed"]) is True
+    assert bool(r2["in_domain_confirmed"]) is True
+    assert bool(r2["cross_domain_confirmed"]) is False
+    assert r2["scope_status"].startswith("REJECTED_OOD")

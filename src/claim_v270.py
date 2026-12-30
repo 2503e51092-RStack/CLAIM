@@ -50,18 +50,23 @@ Implements uncentered slope-only linear residualization with fail-closed guards:
   6. Heavy-tail / outlier scale guard (Guard #4, deliberately conservative
      refusal): checks `tail_scale_ratio = resid_sd / mad_sd <= MAX_TAIL_SCALE_RATIO`
      (`1.50`), where `mad_sd = 1.4826 * median(|r - median(r)|)`.
+     Residual skewness telemetry (`resid_skewness`, `resid_mean_med_gap_z`,
+     `skewed_resid_warning`) is always recorded; hard refusal is opt-in via
+     `fit(..., reject_skewed=True)` under the locked 2026-12-29 win-share null.
   7. Residual-SD-scaled nonlinearity guard (Guard #3, deliberately conservative
      refusal / interpretation guard): tests `[1, C]` vs
      `[1, C, c_std^2, sign(c)*log1p(|c|)]` via F-test and measures
      `nonlin_rms_z = sqrt(mean((yhat_nl - yhat_lin)^2)) / min(resid_sd, mad_sd)`.
   8. Eval confounder missingness & distribution-shift guard (V4 fail-closed +
-     V1 interpretation warning):
+     V1 interpretation safeguard):
      - `transform()` refuses missing/non-finite eval confounders unless
        `allow_missing_confounders=True`.
-     - `transform()` emits a `UserWarning` and records shift telemetry in
-       `last_transform_warnings_` if `eval_C` shifts in mean (`|z| > 0.50`) or
-       exceeds train `[q01, q99]` on `> 5%` of rows (because mild curvature plus
-       length shift can still reflect length even under the win-share null).
+     - If `eval_C` shifts in mean (`|z| > 0.50`) or exceeds train `[q01, q99]`
+       on `> 5%` of rows, `transform()` still returns the output (with a
+       `UserWarning`), records `last_transform_warnings_[col]`, and marks
+       `last_transform_certifiable_[col] = False` (because mild unflagged
+       curvature plus length shift can still reflect length under the null).
+       Hard refusal is opt-in via `transform(..., reject_eval_shift=True)`.
   9. Strict type & fail-closed `transform()` guard (Code Bug 9 fix):
      Enforces `_is_valid_numeric_series` on every feature in `transform()` and
      refuses any feature with `certifiable=False` unless `allow_uncertifiable=True`.
@@ -78,9 +83,11 @@ Explicit Scope & Non-Claims:
 """
 from __future__ import annotations
 
+import decimal
+import re
 import warnings
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
@@ -97,12 +104,15 @@ MAX_TOP2_VALUE_MASS = 0.50
 INT_LATTICE_FRAC = 0.99
 INT_LATTICE_MIN_STEP_Z = 0.15
 MAX_TAIL_SCALE_RATIO = 1.50
+MAX_RESID_SKEWNESS = 0.50
+MAX_MEAN_MED_GAP_Z = 0.15
 MAD_TO_SD = 1.482602218505602
 RIDGE_ALPHA = 0.0
 WINSOR_Q_LOW = 0.01
 WINSOR_Q_HIGH = 0.99
 NONLIN_ALPHA = 0.001
 NONLIN_MIN_RMS_Z = 0.05
+FLOAT_CMP_TOL = 1e-12
 
 
 @dataclass
@@ -114,6 +124,8 @@ class SanitizerV270Params:
     resid_sd: float
     mad_sd: float
     tail_scale_ratio: float
+    resid_skewness: float
+    resid_mean_med_gap_z: float
     slope_leverage_bias_z: float
     median_impute: float
     res_low_cap: float
@@ -127,6 +139,7 @@ class SanitizerV270Params:
     small_train_warning: bool
     leverage_warning: bool
     heavy_tail_warning: bool
+    skewed_resid_warning: bool
     unidentifiable_confounder_warning: bool
     ridge_warning: bool
     nonlin_f_stat: float
@@ -168,8 +181,8 @@ class TextLengthSanitizerV270:
             raise ValueError("`ridge_alpha` must be >= 0.")
         if not (0.0 <= q_low < q_high <= 1.0):
             raise ValueError("`q_low` and `q_high` must satisfy 0.0 <= q_low < q_high <= 1.0.")
-        if tie_tol < 0.0:
-            raise ValueError("`tie_tol` must be >= 0.")
+        if not np.isfinite(tie_tol) or tie_tol < 0.0:
+            raise ValueError("`tie_tol` must be finite and >= 0.")
         if min_fit_n < 4:
             raise ValueError("`min_fit_n` must be >= 4.")
         if max_slope_shift_z <= 0.0:
@@ -192,11 +205,16 @@ class TextLengthSanitizerV270:
         self.feature_cols_: List[str] = []
         self.params_: Dict[str, SanitizerV270Params] = {}
         self.last_transform_warnings_: Dict[str, List[str]] = {}
+        self.last_transform_certifiable_: Dict[str, bool] = {}
         self.fitted_: bool = False
 
     @staticmethod
     def _is_valid_numeric_series(s: pd.Series) -> bool:
-        return bool(pd.api.types.is_numeric_dtype(s.dtype) and not pd.api.types.is_bool_dtype(s.dtype))
+        return bool(
+            pd.api.types.is_numeric_dtype(s.dtype)
+            and not pd.api.types.is_bool_dtype(s.dtype)
+            and not pd.api.types.is_complex_dtype(s.dtype)
+        )
 
     @staticmethod
     def _impute(arr: np.ndarray, fallback: float) -> np.ndarray:
@@ -349,6 +367,7 @@ class TextLengthSanitizerV270:
         allow_discrete: bool = False,
         allow_nonlinear: bool = False,
         allow_heavy_tails: bool = False,
+        reject_skewed: bool = False,
         allow_ridge: bool = False,
     ) -> "TextLengthSanitizerV270":
         if len(X_train) == 0:
@@ -427,7 +446,7 @@ class TextLengthSanitizerV270:
                 raise ValueError(f"Feature column '{col}' has zero finite values in X_train.")
 
             if drop_raw_ties:
-                fit_mask = finite_mask & (np.abs(raw_vals) >= self.tie_tol)
+                fit_mask = finite_mask & (np.abs(raw_vals) > 0.0) & (np.abs(raw_vals) >= self.tie_tol)
                 n_ties_dropped = int((finite_mask & ~fit_mask).sum())
             else:
                 fit_mask = finite_mask
@@ -580,6 +599,33 @@ class TextLengthSanitizerV270:
                     stacklevel=2,
                 )
 
+            # Guard #4b: residual symmetry telemetry (opt-in refusal under the locked
+            # 2026-12-29 win-share null; pass reject_skewed=True to refuse skewed residuals).
+            resid_mean = float(np.mean(resid_lin))
+            resid_med = float(np.median(resid_lin))
+            pop_sd = float(np.std(resid_lin))
+            resid_skew = (
+                float(np.mean(((resid_lin - resid_mean) / pop_sd) ** 3))
+                if pop_sd > 1e-18
+                else 0.0
+            )
+            mean_med_gap_z = (
+                float(abs(resid_mean - resid_med) / scale_eff)
+                if scale_eff > 1e-18
+                else 0.0
+            )
+            skewed_warn = bool(
+                (not discrete_warn)
+                and pop_sd > 1e-18
+                and (abs(resid_skew) > MAX_RESID_SKEWNESS or mean_med_gap_z > MAX_MEAN_MED_GAP_Z)
+            )
+            if skewed_warn and reject_skewed:
+                raise ValueError(
+                    f"Feature '{col}' fails the opt-in residual symmetry guard "
+                    f"(skewness={resid_skew:.3f}, |mean-median|/scale={mean_med_gap_z:.3f}). "
+                    "Skewed mean-zero residuals can shift the pairwise win share past 0.55 without a mean edge."
+                )
+
             # Guard #2b: leverage-adjusted slope uncertainty bound on train (using scale_eff).
             bias_z = self._leverage_bias_z(C_fit, slope_se, scale_eff)
             lev_warn = bias_z > self.max_slope_shift_z
@@ -638,6 +684,8 @@ class TextLengthSanitizerV270:
                 resid_sd=resid_sd,
                 mad_sd=mad_sd,
                 tail_scale_ratio=tail_ratio,
+                resid_skewness=resid_skew,
+                resid_mean_med_gap_z=mean_med_gap_z,
                 slope_leverage_bias_z=bias_z,
                 median_impute=med_val,
                 res_low_cap=res_lo,
@@ -651,6 +699,7 @@ class TextLengthSanitizerV270:
                 small_train_warning=small_warn,
                 leverage_warning=lev_warn,
                 heavy_tail_warning=heavy_tail_warn,
+                skewed_resid_warning=skewed_warn,
                 unidentifiable_confounder_warning=unident_nonzero,
                 ridge_warning=ridge_warn,
                 nonlin_f_stat=f_stat,
@@ -676,6 +725,7 @@ class TextLengthSanitizerV270:
         preserve_raw_ties: bool = True,
         allow_uncertifiable: bool = False,
         allow_missing_confounders: bool = False,
+        reject_eval_shift: bool = False,
     ) -> pd.DataFrame:
         """Return `score - confounder @ slope` (keeping the intercept)."""
         if not self.fitted_:
@@ -683,6 +733,7 @@ class TextLengthSanitizerV270:
         if X.columns.duplicated().any():
             raise ValueError("Input DataFrame contains duplicate column names.")
         self.last_transform_warnings_ = {}
+        self.last_transform_certifiable_ = {}
         if len(X) == 0:
             return pd.DataFrame(index=X.index, columns=list(self.params_.keys()), dtype=float)
 
@@ -718,7 +769,7 @@ class TextLengthSanitizerV270:
                 )
 
             raw_vals = np.asarray(X[col].to_numpy(), dtype=float)
-            raw_tie_or_nan = (~np.isfinite(raw_vals)) | (np.abs(raw_vals) < self.tie_tol)
+            raw_tie_or_nan = (~np.isfinite(raw_vals)) | (np.abs(raw_vals) == 0.0) | (np.abs(raw_vals) < self.tie_tol)
             eval_C = C_raw[~raw_tie_or_nan] if (preserve_raw_ties and (~raw_tie_or_nan).any()) else C_raw
 
             # If a confounder was constant (e.g. 0.0) in train, slope was unidentifiable;
@@ -761,9 +812,16 @@ class TextLengthSanitizerV270:
                         )
                         shift_msgs.append(msg)
             self.last_transform_warnings_[col] = shift_msgs
+            self.last_transform_certifiable_[col] = bool(p.certifiable and not shift_msgs)
             if shift_msgs:
+                if reject_eval_shift and not allow_uncertifiable:
+                    raise ValueError(
+                        f"Feature '{col}' eval split fails opt-in confounder-shift guard: {'; '.join(shift_msgs)}. "
+                        "A mild unflagged nonlinear length effect plus eval shift can still bias the adjusted win share."
+                    )
                 warnings.warn(
-                    f"Feature '{col}' interpretation warning: {'; '.join(shift_msgs)}. "
+                    f"Feature '{col}' interpretation warning (marked non-certifiable in last_transform_certifiable_): "
+                    f"{'; '.join(shift_msgs)}. "
                     "A mild nonlinear length effect may still influence the adjusted win share.",
                     UserWarning,
                     stacklevel=2,
@@ -787,15 +845,526 @@ def binarize_pairwise_v270(
     tol: float = TIE_TOL,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Binarize pairwise residualized scores while keeping every raw tie missing."""
+    if not np.isfinite(tol) or tol < 0.0:
+        raise ValueError("`tol` must be finite and >= 0.")
     raw = np.asarray(raw_scores, dtype=float)
     san = np.asarray(sanitized_scores, dtype=float)
-    first = np.asarray(first_is_a, dtype=bool)
+    if isinstance(first_is_a, np.ndarray) and first_is_a.dtype == np.bool_:
+        first = first_is_a
+    else:
+        first_obj = np.asarray(first_is_a, dtype=object)
+        if first_obj.shape != raw.shape:
+            raise ValueError(
+                f"Shape mismatch: raw={raw.shape}, sanitized={san.shape}, first_is_a={first_obj.shape}."
+            )
+        for item in first_obj.flat:
+            if not isinstance(item, (bool, np.bool_)):
+                raise TypeError(
+                    f"`first_is_a` must contain strictly boolean values, got {type(item).__name__}: {item!r}."
+                )
+        first = first_obj.astype(bool)
     if not (raw.shape == san.shape == first.shape):
         raise ValueError(
             f"Shape mismatch: raw={raw.shape}, sanitized={san.shape}, first_is_a={first.shape}."
         )
-    raw_ok = np.isfinite(raw) & (np.abs(raw) >= tol)
-    san_ok = np.isfinite(san) & (np.abs(san) >= tol)
+    raw_ok = np.isfinite(raw) & (np.abs(raw) > 0.0) & (np.abs(raw) >= tol)
+    san_ok = np.isfinite(san) & (np.abs(san) > 0.0) & (np.abs(san) >= tol)
     non_tie = raw_ok & san_ok
-    wins = ((san > 0.0) == first).astype(int)
+    wins = np.where(non_tie, ((san > 0.0) == first).astype(int), -1)
     return wins, non_tie
+
+
+# ------------------------------------------------------------------------------
+# Hardened v2.7.0 ValidationLedger & Gate Helpers (Fixes #1, #3, #4, #6, #7)
+# ------------------------------------------------------------------------------
+_SHA256_HEX_CHARS = frozenset("0123456789abcdef")
+
+
+_NUMERIC_ID_RE = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$")
+
+
+def _canonicalize_id_v270(value: Any) -> str:
+    """Canonicalize IDs with arbitrary-precision exactness (no float collisions)."""
+    if value is None or isinstance(value, (bool, np.bool_)):
+        if value is None:
+            raise ValueError("ID cannot be None.")
+        return f"bool:{value}"
+    if isinstance(value, (bytes, bytearray)):
+        try:
+            value = value.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise ValueError("Byte ID must be valid UTF-8.") from exc
+    if isinstance(value, (int, np.integer)):
+        return str(int(value))
+    if isinstance(value, (float, np.floating)):
+        fval = float(value)
+        if not np.isfinite(fval):
+            raise ValueError("ID cannot be non-finite float.")
+        if fval == 0.0:
+            return "0"
+        if fval.is_integer():
+            return str(int(fval))
+        return repr(fval)
+    text = str(value).strip()
+    if not text or text.lower() in {"nan", "none", "<na>", "inf", "-inf"}:
+        raise ValueError("ID cannot be empty or missing.")
+    # Exact arbitrary-precision canonicalization for numeric strings (handles
+    # zero-padding "003", scientific notation "3e0", and >2^53 long strings).
+    if _NUMERIC_ID_RE.match(text):
+        try:
+            with decimal.localcontext() as ctx:
+                ctx.prec = max(64, len(text) + 16)
+                d = decimal.Decimal(text)
+            if d.is_finite():
+                if d == 0:
+                    return "0"
+                if abs(d.adjusted()) <= 1000:
+                    with decimal.localcontext() as ctx:
+                        ctx.prec = max(64, len(text) + abs(d.adjusted()) + 16)
+                        if d == d.to_integral_value():
+                            return format(d.quantize(decimal.Decimal(1)), "f")
+                        return format(d.normalize(), "f")
+                return str(d.normalize())
+        except (decimal.InvalidOperation, ValueError, OverflowError):
+            pass
+    return text
+
+
+class ValidationLedgerV270:
+    """Hardened v2.7.0 single-shot split lock (fixes int/float bypass and strict from_dict)."""
+
+    def __init__(self, ledger_id: Optional[str] = None) -> None:
+        import uuid
+
+        self.ledger_id = str(ledger_id) if ledger_id is not None else uuid.uuid4().hex
+        if not self.ledger_id.strip():
+            raise ValueError("ledger_id cannot be empty.")
+        self._evaluated_eval_ids: set[str] = set()
+        self._seen_train_ids: set[str] = set()
+
+    @staticmethod
+    def _hash_canonical(text: str) -> str:
+        import hashlib
+
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+    @classmethod
+    def _validate_id_list(cls, ids: Sequence[Any], name: str) -> set[str]:
+        if isinstance(ids, (str, bytes)):
+            raise TypeError(f"{name} must be a sequence of IDs, not a single string.")
+        if len(ids) == 0:
+            raise ValueError(f"{name} cannot be empty.")
+        hashed: List[str] = []
+        for x in ids:
+            canon = _canonicalize_id_v270(x)
+            hashed.append(cls._hash_canonical(canon))
+        s = set(hashed)
+        if len(s) != len(hashed):
+            raise ValueError(f"Duplicate IDs detected within {name}.")
+        return s
+
+    @staticmethod
+    def _hash_ids(ids: Sequence[Any]) -> str:
+        import hashlib
+        import json
+
+        canonical = json.dumps(sorted(_canonicalize_id_v270(x) for x in ids), separators=(",", ":"))
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+
+    @staticmethod
+    def _validate_hash_list(raw: Any, key: str) -> set[str]:
+        if not isinstance(raw, list):
+            raise ValueError(f"Ledger field '{key}' must be a list of SHA-256 hex strings.")
+        out: set[str] = set()
+        for item in raw:
+            if not isinstance(item, str) or len(item) != 64 or not set(item.lower()).issubset(_SHA256_HEX_CHARS):
+                raise ValueError(f"Ledger field '{key}' contains an invalid SHA-256 hash: {item!r}.")
+            out.add(item.lower())
+        return out
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "ledger_id": self.ledger_id,
+            "evaluated_eval_id_hashes": sorted(self._evaluated_eval_ids),
+            "seen_train_id_hashes": sorted(self._seen_train_ids),
+        }
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "ValidationLedgerV270":
+        if not isinstance(data, dict):
+            raise ValueError("Ledger JSON must be a dictionary.")
+        required = ("ledger_id", "evaluated_eval_id_hashes", "seen_train_id_hashes")
+        missing = [k for k in required if k not in data]
+        if missing:
+            raise ValueError(f"Ledger JSON missing required key(s): {', '.join(missing)}.")
+        lid = data["ledger_id"]
+        if not isinstance(lid, str) or not lid.strip():
+            raise ValueError("Ledger field 'ledger_id' must be a non-empty string.")
+        ledger = cls(ledger_id=lid)
+        ledger._evaluated_eval_ids = cls._validate_hash_list(
+            data["evaluated_eval_id_hashes"], "evaluated_eval_id_hashes"
+        )
+        ledger._seen_train_ids = cls._validate_hash_list(
+            data["seen_train_id_hashes"], "seen_train_id_hashes"
+        )
+        return ledger
+
+    def save(self, path: str) -> None:
+        import json
+
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(self.to_dict(), f, indent=2, sort_keys=True)
+            f.write("\n")
+
+    @classmethod
+    def load(cls, path: str) -> "ValidationLedgerV270":
+        import json
+
+        with open(path, encoding="utf-8") as f:
+            return cls.from_dict(json.load(f))
+
+    def check_splits(
+        self,
+        cal_ids: Sequence[Any],
+        test_ids: Sequence[Any],
+        train_ids: Optional[Sequence[Any]] = None,
+        ood_ids: Optional[Sequence[Any]] = None,
+    ) -> Tuple[set[str], set[str], set[str], set[str], str]:
+        s_cal = self._validate_id_list(cal_ids, "cal_ids")
+        s_test = self._validate_id_list(test_ids, "test_ids")
+        if s_cal & s_test:
+            raise ValueError(f"Split leakage: {len(s_cal & s_test)} overlapping IDs between CAL and TEST.")
+
+        s_ood: set[str] = set()
+        if ood_ids is not None:
+            s_ood = self._validate_id_list(ood_ids, "ood_ids")
+            if (s_ood & s_cal) or (s_ood & s_test):
+                raise ValueError("Split leakage: OOD overlaps with CAL or TEST.")
+
+        s_tr: set[str] = set()
+        if train_ids is not None:
+            s_tr = self._validate_id_list(train_ids, "train_ids")
+            if (s_tr & s_cal) or (s_tr & s_test) or (s_tr & s_ood):
+                raise ValueError("Split leakage: TRAIN overlaps with CAL, TEST, or OOD.")
+            if s_tr & self._evaluated_eval_ids:
+                raise RuntimeError("Split leakage: TRAIN overlaps previously evaluated IDs.")
+
+        all_new_eval = s_cal | s_test | s_ood
+        if all_new_eval & self._seen_train_ids:
+            raise RuntimeError("Split leakage: evaluation IDs overlap previously registered TRAIN IDs.")
+        if all_new_eval & self._evaluated_eval_ids:
+            raise RuntimeError("Evaluation split fishing detected: IDs already evaluated in a prior call.")
+
+        ood_token = self._hash_ids(ood_ids) if ood_ids is not None else "NO_OOD"
+        token = f"{self._hash_ids(cal_ids)}:{self._hash_ids(test_ids)}:{ood_token}"
+        return s_cal, s_test, s_ood, s_tr, token
+
+    def verify_and_lock_splits(
+        self,
+        cal_ids: Sequence[Any],
+        test_ids: Sequence[Any],
+        train_ids: Optional[Sequence[Any]] = None,
+        ood_ids: Optional[Sequence[Any]] = None,
+    ) -> str:
+        s_cal, s_test, s_ood, s_tr, token = self.check_splits(cal_ids, test_ids, train_ids, ood_ids)
+        self._evaluated_eval_ids |= (s_cal | s_test | s_ood)
+        self._seen_train_ids |= s_tr
+        return token
+
+
+@dataclass
+class ClaimResultV270:
+    hypothesis: str
+    n_cal_total: int
+    n_cal_clean: int
+    k_cal_clean: int
+    acc_cal_raw: float
+    acc_cal_clean: float
+    cal_selection_gap: float
+    p_exact_cal: float
+    alpha_bonf: float
+    lcb_bonf_cal: float
+    n_test_clean: int
+    acc_test_raw: float
+    acc_test_clean: float
+    test_selection_gap: float
+    p_exact_test: float
+    lcb_bonf_test: float
+    n_ood_clean: Optional[int]
+    acc_ood_raw: Optional[float]
+    acc_ood_clean: Optional[float]
+    ood_selection_gap: Optional[float]
+    lcb_bonf_ood: Optional[float]
+    ood_drop: Optional[float]
+    ood_shift_abs: Optional[float]
+    leakage_blocked: bool
+    selection_bias_blocked: bool
+    ood_blocked: bool
+    cal_screen_passed: bool
+    in_domain_confirmed: bool
+    cross_domain_confirmed: bool
+    scope_status: str
+    thr: float
+    alpha: float
+    family_size: int
+    min_clean_n: int
+    max_difficulty_gap: float
+    ood_max_shift: float
+    ood_ni_margin: float
+    two_sided_ood_shift: bool
+    require_ood: bool
+    ood_evaluated: bool
+    frozen_parameters: bool
+    ledger_id: str
+    ledger_token: str
+
+
+def _eval_split_stats_v270(
+    wins: np.ndarray,
+    clean_mask: np.ndarray,
+    thr: float,
+    alpha_m: float,
+    min_clean_n: int,
+    ni_margin: float = 0.0,
+    max_difficulty_gap: float = 0.05,
+) -> Tuple[int, int, float, float, float, float, float, bool, bool, bool]:
+    import claim_core as _C
+
+    wins = np.asarray(wins, dtype=int)
+    clean_mask = np.asarray(clean_mask, dtype=bool)
+    acc_raw = float(wins.mean())
+    w_clean = wins[clean_mask]
+    n_clean = int(clean_mask.sum())
+    k_clean = int(w_clean.sum()) if n_clean > 0 else 0
+    acc_clean = (k_clean / n_clean) if n_clean > 0 else 0.0
+    sel_gap = acc_clean - acc_raw
+
+    if n_clean < min_clean_n:
+        return n_clean, k_clean, acc_raw, acc_clean, sel_gap, 1.0, 0.0, False, False, False
+
+    # Fix #1: use the effective threshold (thr - ni_margin) consistently across stat, leakage, and selection guards.
+    eff_thr = thr - ni_margin
+    p_exact = _C.exact_binom_pval_composite(k_clean, n_clean, eff_thr)
+    lcb = _C.clopper_pearson_lcb(k_clean, n_clean, alpha_m)
+    stat_pass = (lcb >= eff_thr) and (p_exact <= alpha_m)
+
+    leak_blocked = bool(
+        (acc_raw >= eff_thr)
+        and (acc_clean < eff_thr)
+        and ((acc_raw - acc_clean) > max_difficulty_gap)
+    )
+    sel_blocked = bool((sel_gap > max_difficulty_gap) or (acc_raw < eff_thr <= acc_clean))
+    return n_clean, k_clean, acc_raw, acc_clean, sel_gap, p_exact, lcb, stat_pass, leak_blocked, sel_blocked
+
+
+def evaluate_hypotheses_v270(
+    cal_wins: Dict[str, Any],
+    test_wins: Dict[str, Any],
+    cal_ids: Sequence[Any],
+    test_ids: Sequence[Any],
+    leakage_flag: Optional[Sequence[bool]] = None,
+    test_leakage_flag: Optional[Sequence[bool]] = None,
+    ood_leakage_flag: Optional[Sequence[bool]] = None,
+    train_ids: Optional[Sequence[Any]] = None,
+    ood_wins: Optional[Dict[str, Any]] = None,
+    ood_ids: Optional[Sequence[Any]] = None,
+    ledger: Optional[ValidationLedgerV270] = None,
+    require_ood: bool = True,
+    thr: float = 0.55,
+    alpha: float = 0.05,
+    min_clean_n: int = 50,
+    family_size: Optional[int] = None,
+    max_difficulty_gap: float = 0.05,
+    ood_max_shift: float = 0.10,
+    ood_ni_margin: float = 0.05,
+    two_sided_ood_shift: bool = False,
+) -> pd.DataFrame:
+    """Hardened v2.7.0 gate fixing #1 (OOD guard threshold), #3 (one-sided drop), #4 (frozen_parameters), #6 (ledger), and #7 (all selection gaps)."""
+    from dataclasses import asdict
+    import claim_core as _C
+
+    if ledger is None:
+        raise ValueError("ledger must be supplied explicitly (ValidationLedgerV270).")
+    if not isinstance(ledger, ValidationLedgerV270):
+        raise TypeError("ledger must be a ValidationLedgerV270 instance.")
+    if not np.isfinite(thr) or not np.isfinite(alpha) or not (0.0 < thr < 1.0) or not (0.0 < alpha < 1.0):
+        raise ValueError("Invalid thr or alpha.")
+    min_clean_n = _C._validate_count(min_clean_n, "min_clean_n")
+    if min_clean_n < 1:
+        raise ValueError("min_clean_n must be at least 1.")
+    if (ood_wins is not None) != (ood_ids is not None):
+        raise ValueError("`ood_wins` and `ood_ids` must either both be provided or both be None.")
+
+    hypotheses = list(cal_wins.keys())
+    if len(hypotheses) == 0 or set(test_wins.keys()) != set(hypotheses):
+        raise ValueError("`cal_wins` must be non-empty and match `test_wins` keys.")
+    if ood_wins is not None and set(ood_wins.keys()) != set(hypotheses):
+        raise ValueError("`ood_wins` keys must match `cal_wins` keys.")
+    m = len(hypotheses) if family_size is None else _C._validate_count(family_size, "family_size")
+    if m < len(hypotheses):
+        raise ValueError("family_size must be at least the number of hypotheses in this call.")
+
+    ledger.check_splits(cal_ids=cal_ids, test_ids=test_ids, train_ids=train_ids, ood_ids=ood_ids)
+
+    n_cal_total, n_test_total = len(cal_ids), len(test_ids)
+    n_ood_total = len(ood_ids) if ood_ids is not None else 0
+
+    cal_clean_mask = ~_C._validate_flag_array(leakage_flag, n_cal_total, "leakage_flag")
+    test_clean_mask = ~_C._validate_flag_array(test_leakage_flag, n_test_total, "test_leakage_flag")
+    ood_clean_mask = (
+        ~_C._validate_flag_array(ood_leakage_flag, n_ood_total, "ood_leakage_flag")
+        if ood_ids is not None
+        else np.zeros(0, dtype=bool)
+    )
+
+    v_cal = {h: _C._validate_binary_wins(cal_wins[h], n_cal_total, h, "cal") for h in hypotheses}
+    v_test = {h: _C._validate_binary_wins(test_wins[h], n_test_total, h, "test") for h in hypotheses}
+    v_ood = (
+        {h: _C._validate_binary_wins(ood_wins[h], n_ood_total, h, "ood") for h in hypotheses}
+        if ood_wins is not None
+        else {}
+    )
+
+    ledger_token = ledger.verify_and_lock_splits(
+        cal_ids=cal_ids, test_ids=test_ids, train_ids=train_ids, ood_ids=ood_ids
+    )
+
+    # Fix #4: include every gate threshold/option in frozen_parameters.
+    frozen_parameters = bool(
+        thr == _C.THR
+        and alpha == _C.ALPHA
+        and min_clean_n == _C.MIN_CLEAN_N
+        and max_difficulty_gap == _C.MAX_DIFFICULTY_GAP
+        and ood_max_shift == _C.OOD_MAX_SHIFT
+        and ood_ni_margin == _C.OOD_NI_MARGIN
+        and require_ood is True
+        and two_sided_ood_shift is False
+    )
+
+    alpha_m = alpha / m
+    results: List[ClaimResultV270] = []
+
+    for hyp in hypotheses:
+        n_cal_c, k_cal_c, acc_cal_r, acc_cal_c, cal_gap, p_cal, lcb_cal, cal_pass, cal_leak, cal_sel = _eval_split_stats_v270(
+            v_cal[hyp], cal_clean_mask, thr, alpha_m, min_clean_n, max_difficulty_gap=max_difficulty_gap
+        )
+        n_test_c, _, acc_test_r, acc_test_c, test_gap, p_test, lcb_test, test_pass, test_leak, test_sel = _eval_split_stats_v270(
+            v_test[hyp], test_clean_mask, thr, alpha_m, min_clean_n, max_difficulty_gap=max_difficulty_gap
+        )
+
+        has_ood = ood_wins is not None
+        if has_ood:
+            n_ood_c, _, acc_ood_r, acc_ood_c, ood_gap, _, lcb_ood, ood_ni, ood_leak, ood_sel = _eval_split_stats_v270(
+                v_ood[hyp],
+                ood_clean_mask,
+                thr,
+                alpha_m,
+                min_clean_n,
+                ni_margin=ood_ni_margin,
+                max_difficulty_gap=max_difficulty_gap,
+            )
+            # Fix #3: one-sided drop (acc_cal_c - acc_ood_c) by default, matching docstring contract.
+            ood_drop = acc_cal_c - acc_ood_c
+            ood_shift_abs = abs(ood_drop)
+            shift_metric = ood_shift_abs if two_sided_ood_shift else ood_drop
+            ood_blocked = bool(
+                not (
+                    ood_ni
+                    and (shift_metric <= ood_max_shift + FLOAT_CMP_TOL)
+                    and not ood_leak
+                    and not ood_sel
+                )
+            )
+        else:
+            n_ood_c, acc_ood_r, acc_ood_c, ood_gap, lcb_ood = None, None, None, None, None
+            ood_drop, ood_shift_abs = None, None
+            ood_leak, ood_sel = False, False
+            ood_blocked = bool(require_ood)
+
+        cal_screen_passed = bool(cal_pass and not cal_leak and not cal_sel)
+        in_dom = bool(cal_screen_passed and test_pass and not test_leak and not test_sel)
+        cross_dom = bool(in_dom and has_ood and not ood_blocked)
+
+        if n_cal_c < min_clean_n:
+            scope = f"REJECTED_CAL_INSUFFICIENT_CLEAN_N ({n_cal_c} < {min_clean_n})"
+        elif cal_leak:
+            scope = "REJECTED_CAL_LEAKAGE"
+        elif cal_sel:
+            scope = f"REJECTED_CAL_SELECTION_BIAS (gap {cal_gap:.3f})"
+        elif not cal_pass:
+            scope = "REJECTED_CAL_STAT"
+        elif n_test_c < min_clean_n:
+            scope = f"REJECTED_TEST_INSUFFICIENT_CLEAN_N ({n_test_c} < {min_clean_n})"
+        elif test_leak:
+            scope = "REJECTED_TEST_LEAKAGE"
+        elif test_sel:
+            scope = f"REJECTED_TEST_SELECTION_BIAS (gap {test_gap:.3f})"
+        elif not test_pass:
+            scope = f"REJECTED_TEST_STAT (LCB {lcb_test:.3f} < {thr:.2f})"
+        elif not has_ood:
+            scope = "REJECTED_OOD (OOD_MISSING)" if require_ood else "IN_DOMAIN_ONLY"
+        elif ood_blocked:
+            if n_ood_c is not None and n_ood_c < min_clean_n:
+                scope = f"REJECTED_OOD_INSUFFICIENT_CLEAN_N ({n_ood_c} < {min_clean_n})"
+            elif ood_leak:
+                scope = "REJECTED_OOD_LEAKAGE"
+            elif ood_sel:
+                scope = f"REJECTED_OOD_SELECTION_BIAS (gap {ood_gap:.3f})"
+            elif two_sided_ood_shift and ood_shift_abs is not None and ood_shift_abs > ood_max_shift + FLOAT_CMP_TOL:
+                scope = f"REJECTED_OOD (SHIFT {ood_shift_abs:.3f} > {ood_max_shift})"
+            elif not two_sided_ood_shift and ood_drop is not None and ood_drop > ood_max_shift + FLOAT_CMP_TOL:
+                scope = f"REJECTED_OOD (DROP {ood_drop:.3f} > {ood_max_shift})"
+            else:
+                scope = f"REJECTED_OOD (LCB_OOD {lcb_ood:.3f} < {thr - ood_ni_margin:.2f})"
+        else:
+            scope = "CONFIRMED_CROSS_DOMAIN"
+
+        results.append(
+            ClaimResultV270(
+                hypothesis=hyp,
+                n_cal_total=n_cal_total,
+                n_cal_clean=n_cal_c,
+                k_cal_clean=k_cal_c,
+                acc_cal_raw=round(acc_cal_r, 4),
+                acc_cal_clean=round(acc_cal_c, 4),
+                cal_selection_gap=round(cal_gap, 4),
+                p_exact_cal=round(p_cal, 6),
+                alpha_bonf=round(alpha_m, 6),
+                lcb_bonf_cal=round(lcb_cal, 4),
+                n_test_clean=n_test_c,
+                acc_test_raw=round(acc_test_r, 4),
+                acc_test_clean=round(acc_test_c, 4),
+                test_selection_gap=round(test_gap, 4),
+                p_exact_test=round(p_test, 6),
+                lcb_bonf_test=round(lcb_test, 4),
+                n_ood_clean=n_ood_c,
+                acc_ood_raw=round(acc_ood_r, 4) if acc_ood_r is not None else None,
+                acc_ood_clean=round(acc_ood_c, 4) if acc_ood_c is not None else None,
+                ood_selection_gap=round(ood_gap, 4) if ood_gap is not None else None,
+                lcb_bonf_ood=round(lcb_ood, 4) if lcb_ood is not None else None,
+                ood_drop=round(ood_drop, 4) if ood_drop is not None else None,
+                ood_shift_abs=round(ood_shift_abs, 4) if ood_shift_abs is not None else None,
+                leakage_blocked=bool(cal_leak or test_leak or ood_leak),
+                selection_bias_blocked=bool(cal_sel or test_sel or ood_sel),
+                ood_blocked=ood_blocked,
+                cal_screen_passed=cal_screen_passed,
+                in_domain_confirmed=in_dom,
+                cross_domain_confirmed=cross_dom,
+                scope_status=scope,
+                thr=float(thr),
+                alpha=float(alpha),
+                family_size=int(m),
+                min_clean_n=int(min_clean_n),
+                max_difficulty_gap=float(max_difficulty_gap),
+                ood_max_shift=float(ood_max_shift),
+                ood_ni_margin=float(ood_ni_margin),
+                two_sided_ood_shift=bool(two_sided_ood_shift),
+                require_ood=bool(require_ood),
+                ood_evaluated=bool(has_ood),
+                frozen_parameters=frozen_parameters,
+                ledger_id=ledger.ledger_id,
+                ledger_token=ledger_token,
+            )
+        )
+
+    return pd.DataFrame([asdict(r) for r in results])
