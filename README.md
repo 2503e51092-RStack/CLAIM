@@ -51,6 +51,8 @@
 
 `TextLengthSanitizer` fits on a dedicated `train` split to residualize continuous scores before binarization (used in `sims/layer2_audit.py` and in `claim-gate audit --score-col`). When auditing pre-computed binary judge labels without continuous scores, length confounding must be controlled upstream before gating.
 
+> **Output column warning (`v2.6.2`):** The `claim` column in `evaluate_hypotheses()` reflects the **calibration screen only** and can be `True` even when `scope_status` is `REJECTED_TEST_STAT` or `REJECTED_OOD`. Always filter on **`in_domain_confirmed`** for in-domain claims and **`cross_domain_confirmed`** for cross-domain claims. (In `v2.7.0`, `claim` is renamed to `cal_screen_passed` and removed.)
+
 ## Public Leaderboard Audit (post-hoc `v2.6.2` cut)
 
 ![Public leaderboard survival and verdict breakdown under CLAIM v2.6.2](aux_files/docs/fig_public_audit.png)
